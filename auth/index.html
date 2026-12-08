@@ -33,7 +33,7 @@
     --glass: rgba(20,20,20,.7);
     --glass-border: rgba(255,255,255,.08);
   }
-  html, body { height: 100%; overflow: hidden; }
+  html, body { height: 100%; overflow-x: hidden; overflow-y: auto; }
   body {
     font-family: var(--font);
     background: var(--bg);
@@ -43,7 +43,7 @@
     position: relative;
   }
 
-  /* ===== АНИМИРОВАННЫЙ ФОН ===== */
+  /* ===== ФОН ===== */
   .bg-blobs {
     position: fixed;
     inset: 0;
@@ -64,7 +64,6 @@
   @keyframes float1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(60px,80px) scale(1.1)} }
   @keyframes float2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-60px,-80px) scale(1.15)} }
   @keyframes float3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,-60px) scale(1.05)} }
-
   [data-theme="light"] .blob { opacity: .3; }
 
   /* ===== ТЕМА ===== */
@@ -100,7 +99,7 @@
   /* ===== КАРТОЧКА ===== */
   .card {
     width: 100%;
-    max-width: 460px;
+    max-width: 480px;
     background: var(--glass);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
@@ -109,23 +108,19 @@
     padding: 40px 32px;
     box-shadow: var(--shadow-lg);
     animation: fadeUp .6s cubic-bezier(.32,.72,0,1);
+    margin: 20px 0;
   }
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Логотип с пульсацией */
-  .logo-wrap {
-    text-align: center;
-    margin-bottom: 28px;
-  }
+  .logo-wrap { text-align: center; margin-bottom: 24px; }
   .logo {
     width: 80px; height: 80px;
     border-radius: 20px;
     overflow: hidden;
     margin: 0 auto 16px;
-    position: relative;
     animation: pulse-glow 2.5s ease-in-out infinite;
   }
   .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -139,21 +134,22 @@
     letter-spacing: -1px;
     margin-bottom: 8px;
     line-height: 1.15;
+    text-align: center;
   }
   .sub {
     font-size: 14px;
     color: var(--dim);
     line-height: 1.55;
-    max-width: 340px;
-    margin: 0 auto;
+    max-width: 360px;
+    margin: 0 auto 24px;
+    text-align: center;
   }
 
-  /* ===== ВХОД ===== */
   .login-view { display: block; }
   .profile-view { display: none; }
   .profile-view.show { display: block; }
-  .login-view.hide { display: none; }
 
+  /* Discord-кнопка */
   .btn-discord {
     width: 100%;
     padding: 15px 24px;
@@ -215,6 +211,39 @@
     cursor: pointer;
     font-family: inherit;
   }
+  .error-code {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    font-family: ui-monospace, monospace;
+    color: var(--dim-2);
+    opacity: .7;
+  }
+
+  /* Почему Discord */
+  .why-discord {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  .why-discord-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .why-discord-title svg { width: 16px; height: 16px; }
+  .why-discord p {
+    font-size: 12.5px;
+    color: var(--dim);
+    line-height: 1.6;
+    margin: 0;
+  }
 
   .note {
     font-size: 12px;
@@ -225,9 +254,21 @@
   }
   .note a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 
+  .disclaimer {
+    font-size: 11px;
+    color: var(--dim-2);
+    line-height: 1.55;
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .disclaimer strong { color: var(--dim); }
+  .disclaimer a { color: var(--dim); text-decoration: underline; }
+
   .back-link {
     display: inline-block;
-    margin-top: 24px;
+    margin-top: 20px;
     font-size: 13px;
     color: var(--dim);
     text-decoration: none;
@@ -236,10 +277,7 @@
   .back-link:hover { color: var(--text); }
 
   /* ===== ПРОФИЛЬ ===== */
-  .profile-top {
-    text-align: center;
-    margin-bottom: 24px;
-  }
+  .profile-top { text-align: center; margin-bottom: 24px; }
   .avatar {
     width: 96px; height: 96px;
     border-radius: 50%;
@@ -300,12 +338,11 @@
     margin-bottom: 24px;
   }
 
-  /* Кнопки профиля */
   .profile-actions {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
   .btn-action {
     display: flex;
@@ -351,7 +388,6 @@
     gap: 6px;
   }
   .info-block h3 svg { width: 14px; height: 14px; }
-
   .info-row {
     display: flex;
     justify-content: space-between;
@@ -361,7 +397,7 @@
     border-bottom: 1px solid var(--border);
     gap: 12px;
   }
-  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-row:last-of-type { border-bottom: none; padding-bottom: 0; }
   .info-row:first-of-type { padding-top: 0; }
   .info-row-label { color: var(--dim); flex-shrink: 0; }
   .info-row-value {
@@ -399,7 +435,7 @@
 
   /* ===== АДАПТАЦИЯ ===== */
   @media (max-width: 520px) {
-    .container { padding: 0; }
+    .container { padding: 0; place-items: stretch; }
     .card {
       max-width: 100%;
       border-radius: 0;
@@ -412,6 +448,8 @@
       background: var(--bg);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
+      margin: 0;
+      animation: none;
     }
     .theme-toggle { top: 16px; right: 16px; width: 40px; height: 40px; }
     h1 { font-size: 22px; }
@@ -468,8 +506,8 @@
 
     <!-- ВХОД -->
     <div class="login-view" id="loginView">
-      <h1 style="text-align:center">Вход в аккаунт</h1>
-      <p class="sub" style="text-align:center;margin-bottom:28px">Войди через Discord, чтобы управлять профилем и серверами. Каталог доступен и без входа.</p>
+      <h1>Вход в аккаунт</h1>
+      <p class="sub">Войди через Discord, чтобы управлять профилем и серверами. Каталог доступен и без входа.</p>
 
       <div class="error" id="errorBox"></div>
 
@@ -479,8 +517,24 @@
         <div class="spinner"></div>
       </button>
 
+      <!-- Почему Discord -->
+      <div class="why-discord">
+        <div class="why-discord-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Почему Discord?
+        </div>
+        <p>Мы не храним пароли. Вход только через Discord OAuth2 — Discord подтверждает вашу личность, а мы получаем только базовые данные (ник, аватар, ID). Это безопаснее, чем логин с паролем.</p>
+      </div>
+
       <p class="note">Продолжая, ты соглашаешься с <a href="https://kirill12633.github.io/partnership.metro.new/terms/">соглашением</a> и <a href="https://kirill12633.github.io/partnership.metro.new/privacy/">политикой конфиденциальности</a>.</p>
-      <a class="back-link" href="https://kirill12633.github.io/partnership.metro.new/">← Вернуться в каталог</a>
+
+      <p class="disclaimer">
+        Согласен на момент <strong>08.12.2026</strong>. Данные от Metro New Partnership <strong>не передаются</strong> в официальный сайт Metro New. Это информационный блок — актуальная информация в юридических документах: <a href="https://kirill12633.github.io/partnership.metro.new/privacy/">Политика конфиденциальности</a>, <a href="https://kirill12633.github.io/partnership.metro.new/terms/">Пользовательское соглашение</a>.
+      </p>
+
+      <div style="text-align:center">
+        <a class="back-link" href="https://kirill12633.github.io/partnership.metro.new/">← Вернуться в каталог</a>
+      </div>
     </div>
 
     <!-- ПРОФИЛЬ -->
@@ -544,6 +598,10 @@
           Выйти из аккаунта
         </button>
       </div>
+
+      <p class="disclaimer">
+        Согласен на момент <strong>08.12.2026</strong>. Данные от Metro New Partnership <strong>не передаются</strong> в официальный сайт Metro New. Актуальная информация — в <a href="https://kirill12633.github.io/partnership.metro.new/privacy/">Политике конфиденциальности</a> и <a href="https://kirill12633.github.io/partnership.metro.new/terms/">Пользовательском соглашении</a>.
+      </p>
     </div>
 
   </div>
@@ -555,6 +613,8 @@
   const SUPABASE_URL = 'https://bwuozoqhdklbucjqmydj.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_UjwfHz_j8SSpkqaTpqR87w_HSlswxaQ';
   const SITE_URL = 'https://kirill12633.github.io/partnership.metro.new';
+  const SESSION_MAX_AGE = 30 * 24 * 60 * 60 * 1000; // 30 дней
+  const SESSION_START_KEY = 'metro_session_start';
 
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
   const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -594,7 +654,6 @@
 
   let currentUser = null;
   let profile = null;
-  let serverCount = 0;
 
   function showToast(msg, type = '') {
     toast.textContent = msg;
@@ -627,6 +686,7 @@
     const msg = errorMap[err] || ('Не удалось войти: ' + (errDesc || err));
     errorBox.innerHTML = `
       ${escapeHtml(msg)}
+      <span class="error-code">error: ${escapeHtml(err)}</span>
       <br><button onclick="location.href=location.pathname">Попробовать снова</button>
     `;
     errorBox.classList.add('show');
@@ -635,14 +695,44 @@
     }
   }
 
-  // Сеть
   window.addEventListener('offline', () => {
-    errorBox.textContent = 'Нет соединения. Проверьте интернет.';
+    errorBox.innerHTML = `Нет соединения. Проверьте интернет.<span class="error-code">error: offline</span>`;
     errorBox.classList.add('show');
   });
   window.addEventListener('online', () => {
     errorBox.classList.remove('show');
   });
+
+  // ===== АВТОВЫХОД ЧЕРЕЗ 30 ДНЕЙ =====
+  async function checkSessionAge() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.user) return true;
+
+    const start = localStorage.getItem(SESSION_START_KEY);
+    if (!start) {
+      localStorage.setItem(SESSION_START_KEY, Date.now().toString());
+      return true;
+    }
+
+    const age = Date.now() - parseInt(start);
+    if (age > SESSION_MAX_AGE) {
+      await supabase.auth.signOut();
+      localStorage.removeItem(SESSION_START_KEY);
+      errorBox.innerHTML = `
+        Сессия истекла (старше 30 дней). Войдите заново.
+        <span class="error-code">error: session_expired</span>
+      `;
+      errorBox.classList.add('show');
+      loginView.style.display = 'block';
+      profileView.classList.remove('show');
+      return false;
+    }
+    return true;
+  }
+
+  async function resetSessionTimer() {
+    localStorage.setItem(SESSION_START_KEY, Date.now().toString());
+  }
 
   // ===== ВХОД =====
   loginBtn.addEventListener('click', async () => {
@@ -651,7 +741,7 @@
     errorBox.classList.remove('show');
 
     if (!navigator.onLine) {
-      errorBox.textContent = 'Нет соединения. Проверьте интернет.';
+      errorBox.innerHTML = `Нет соединения. Проверьте интернет.<span class="error-code">error: offline</span>`;
       errorBox.classList.add('show');
       loginBtn.classList.remove('loading');
       loginBtn.disabled = false;
@@ -667,7 +757,10 @@
     });
 
     if (error) {
-      errorBox.textContent = 'Не удалось подключиться к Discord: ' + error.message;
+      errorBox.innerHTML = `
+        Не удалось подключиться к Discord: ${escapeHtml(error.message)}
+        <span class="error-code">error: ${escapeHtml(error.message)}</span>
+      `;
       errorBox.classList.add('show');
       loginBtn.classList.remove('loading');
       loginBtn.disabled = false;
@@ -700,17 +793,14 @@
       return;
     }
 
-    // Считаем серверы
     const { data: servers } = await supabase
       .from('servers')
       .select('id, moderation_status')
       .eq('owner_id', currentUser.id)
       .is('deleted_at', null);
 
-    serverCount = servers?.length || 0;
     const approvedCount = servers?.filter(s => s.moderation_status === 'approved').length || 0;
 
-    // Проверка на админа
     let isAdmin = false;
     try {
       const { data: isAdminResult } = await supabase.rpc('is_admin');
@@ -725,38 +815,31 @@
     const username = profile.username || 'user';
     const avatar = profile.avatar_url;
 
-    // Аватар
     const avatarEl = document.getElementById('avatar');
     if (avatar) avatarEl.innerHTML = `<img src="${escapeHtml(avatar)}" alt=""><div class="online-dot"></div>`;
     else avatarEl.innerHTML = `${escapeHtml(name[0]?.toUpperCase() || '?')}<div class="online-dot"></div>`;
 
-    // Имя, ID
     document.getElementById('profileName').textContent = name;
     document.getElementById('profileId').textContent = 'Discord ID: ' + (profile.discord_id || currentUser.id);
 
-    // Бейджи
     const badges = [];
     if (isAdmin) badges.push('<span class="badge admin">🛡️ Админ</span>');
     if (approvedCount > 0) badges.push(`<span class="badge owner">✦ Владелец ${approvedCount} серв.</span>`);
     if (!badges.length) badges.push('<span class="badge member">Участник</span>');
     document.getElementById('profileBadges').innerHTML = badges.join('');
 
-    // Дата
     document.getElementById('profileJoined').textContent = 'С нами с ' + formatDate(profile.created_at);
 
-    // «Мы узнали от вас»
     document.getElementById('infoUsername').textContent = username;
     document.getElementById('infoDiscordId').textContent = profile.discord_id || currentUser.id;
     document.getElementById('infoAvatar').textContent = avatar ? 'Загружен из Discord' : 'Нет';
 
-    // Email — маскируем или показываем
     const email = profile.email;
     const hideEmail = profile.hide_email !== false;
     const emailEl = document.getElementById('infoEmail');
 
     if (email) {
       if (hideEmail) {
-        // Маскируем: kir***@gmail.com
         const [local, domain] = email.split('@');
         const masked = local.slice(0, 3) + '***@' + domain;
         emailEl.textContent = masked;
@@ -769,14 +852,16 @@
       emailEl.textContent = 'Не получена';
     }
 
-    // Переключение отображения
     loginView.style.display = 'none';
     profileView.classList.add('show');
   }
 
-  // ===== СКРЫТЬ/ПОКАЗАТЬ ПОЧТУ =====
-  document.getElementById('hideEmailBtn').addEventListener('click', async () => {
+  // ===== СКРЫТЬ/ПОКАЗАТЬ ПОЧТУ (делегирование — фикс бага) =====
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('#hideEmailBtn');
+    if (!btn) return;
     if (!profile || !currentUser) return;
+
     const newValue = !(profile.hide_email !== false);
     const { error } = await supabase
       .from('profiles')
@@ -786,7 +871,7 @@
     if (error) return showToast('Ошибка: ' + error.message, 'error');
 
     profile.hide_email = newValue;
-    // Перерисовываем
+
     const { data: servers } = await supabase
       .from('servers').select('id, moderation_status').eq('owner_id', currentUser.id).is('deleted_at', null);
     const approvedCount = servers?.filter(s => s.moderation_status === 'approved').length || 0;
@@ -802,6 +887,7 @@
   // ===== ВЫХОД =====
   document.getElementById('logoutBtn').addEventListener('click', async () => {
     await supabase.auth.signOut();
+    localStorage.removeItem(SESSION_START_KEY);
     showToast('Вы вышли из аккаунта', 'success');
     setTimeout(() => location.reload(), 500);
   });
@@ -813,22 +899,25 @@
     const hasToken = hash.includes('access_token') || query.includes('code=');
 
     if (hasToken) {
-      // Показываем «загрузка» пока токен обрабатывается
       loginBtn.classList.add('loading');
     }
 
     const { data: { session } } = await supabase.auth.getSession();
 
     if (session?.user) {
+      const valid = await checkSessionAge();
+      if (!valid) return;
       await loadProfile();
       if (hasToken) history.replaceState(null, '', window.location.pathname);
       return;
     }
 
     if (hasToken) {
-      // Токен был, но сессия не создалась — устарел
       history.replaceState(null, '', window.location.pathname);
-      errorBox.textContent = 'Сессия устарела. Войдите заново через Discord.';
+      errorBox.innerHTML = `
+        Сессия устарела. Войдите заново через Discord.
+        <span class="error-code">error: session_expired</span>
+      `;
       errorBox.classList.add('show');
     }
 
@@ -838,6 +927,7 @@
 
   supabase.auth.onAuthStateChange(async (event, session) => {
     if (event === 'SIGNED_IN' && session?.user) {
+      await resetSessionTimer();
       await loadProfile();
       if (location.hash.includes('access_token') || location.search.includes('code=')) {
         history.replaceState(null, '', window.location.pathname);
