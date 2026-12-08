@@ -48,7 +48,6 @@
   h1 { font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
   .sub { font-size: 14px; color: var(--dim); margin-bottom: 28px; line-height: 1.5; }
 
-  /* Статистика */
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
   .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
   .stat-num { font-size: 26px; font-weight: 800; letter-spacing: -1px; }
@@ -57,36 +56,13 @@
   .stat.approved .stat-num { color: var(--success); }
   .stat.rejected .stat-num { color: var(--danger); }
 
-  /* Панель управления */
   .controls { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
-  .search-input {
-    flex: 1 1 240px;
-    padding: 11px 15px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
-    transition: all .2s;
-  }
+  .search-input { flex: 1 1 240px; padding: 11px 15px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; font-family: inherit; outline: none; transition: all .2s; }
   .search-input:focus { border-color: var(--border-hover); }
   .search-input::placeholder { color: var(--dim-2); }
-  .controls select {
-    padding: 11px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 13px;
-    font-family: inherit;
-    outline: none;
-    cursor: pointer;
-  }
+  .controls select { padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; font-family: inherit; outline: none; cursor: pointer; }
   .controls select:focus { border-color: var(--border-hover); }
 
-  /* Табы */
   .tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 5px; }
   .tab { padding: 9px 16px; border-radius: 9px; border: none; background: transparent; color: var(--dim); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; position: relative; }
   .tab:hover { color: var(--text); }
@@ -96,32 +72,10 @@
   .tab.has-pending { color: var(--warning); }
   .tab.has-pending.active { color: var(--accent-text); }
 
-  /* Массовые действия */
-  .bulk-bar {
-    display: none;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent);
-    border-radius: 12px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-  }
+  .bulk-bar { display: none; align-items: center; gap: 12px; padding: 12px 16px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px; margin-bottom: 16px; flex-wrap: wrap; }
   .bulk-bar.show { display: flex; }
   .bulk-bar .bulk-text { font-size: 13px; font-weight: 600; }
-  .bulk-btn {
-    padding: 8px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all .2s;
-  }
+  .bulk-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
   .bulk-btn:hover { border-color: var(--border-hover); background: var(--bg-2); }
   .bulk-btn.approve { color: var(--success); border-color: #bbf7d0; }
   .bulk-btn.approve:hover { background: #f0fdf4; }
@@ -130,37 +84,13 @@
   .bulk-btn.clear { color: var(--dim); }
   .bulk-btn.clear:hover { color: var(--text); }
 
-  /* Чекбоксы в карточках */
-  .card-checkbox {
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
-    border: 1.5px solid var(--border-hover);
-    background: transparent;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: all .2s;
-    margin-right: 12px;
-  }
+  .card-checkbox { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--border-hover); background: transparent; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; transition: all .2s; margin-right: 12px; }
   .card-checkbox.checked { background: var(--accent); border-color: var(--accent); }
   .card-checkbox.checked::after { content: '✓'; color: var(--accent-text); font-size: 12px; font-weight: 800; }
   .card-checkbox:hover { border-color: var(--accent); }
 
-  /* Список серверов */
   .server-list { display: flex; flex-direction: column; gap: 10px; }
-  .server-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: var(--shadow);
-    transition: all .2s;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-  }
+  .server-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); transition: all .2s; display: flex; gap: 12px; align-items: flex-start; }
   .server-card:hover { border-color: var(--border-hover); }
   .server-main { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; flex: 1; min-width: 0; }
   .server-avatar { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; color: var(--text); font-weight: 800; font-size: 22px; flex-shrink: 0; }
@@ -196,35 +126,13 @@
   .action-btn.danger { color: var(--danger); border-color: #fecaca; }
   .action-btn.danger:hover { background: #fef2f2; border-color: var(--danger); }
 
-  /* Пагинация */
-  .pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin-top: 24px;
-    flex-wrap: wrap;
-  }
-  .page-btn {
-    min-width: 36px;
-    height: 36px;
-    padding: 0 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all .2s;
-  }
+  .pagination { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
+  .page-btn { min-width: 36px; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
   .page-btn:hover:not(:disabled) { border-color: var(--border-hover); background: var(--accent-soft); }
   .page-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
   .page-btn:disabled { opacity: .4; cursor: not-allowed; }
   .page-info { font-size: 13px; color: var(--dim); }
 
-  /* Модалки */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; z-index: 100; padding: 20px; overflow-y: auto; }
   .modal-overlay.show { display: block; }
   .modal { background: var(--card); border-radius: 18px; max-width: 560px; margin: 40px auto; padding: 28px; box-shadow: var(--shadow-lg); }
@@ -303,7 +211,6 @@
     <h1>Админ-панель</h1>
     <p class="sub">Модерация серверов, управление каталогом.</p>
 
-    <!-- Статистика -->
     <div class="stats">
       <div class="stat pending">
         <div class="stat-num" id="statPending">—</div>
@@ -323,14 +230,12 @@
       </div>
     </div>
 
-    <!-- Кнопки -->
     <div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn-sm" id="importBtn" style="padding:12px 20px;font-size:14px">📁 Импорт JSON</button>
       <button class="btn-sm" id="templateBtn" style="padding:12px 20px;font-size:14px">📥 Шаблон JSON</button>
       <button class="btn-sm" id="exportBtn" style="padding:12px 20px;font-size:14px">📤 Экспорт CSV</button>
     </div>
 
-    <!-- Поиск и фильтры -->
     <div class="controls">
       <input class="search-input" id="adminSearch" placeholder="🔍 Поиск по названию, владельцу или ID...">
       <select id="ownerFilter">
@@ -345,17 +250,15 @@
       </select>
     </div>
 
-    <!-- Табы -->
     <div class="tabs">
       <button class="tab active" data-tab="pending">Очередь <span class="count" id="countPending">0</span></button>
       <button class="tab" data-tab="approved">Одобренные</button>
       <button class="tab" data-tab="rejected">Отклонённые</button>
       <button class="tab" data-tab="trash">Корзина</button>
       <button class="tab" data-tab="all">Все</button>
-     <button class="tab" data-tab="requests">Запросы данных</button>
+      <button class="tab" data-tab="requests">📩 Запросы данных <span class="count" id="countRequests">0</span></button>
     </div>
 
-    <!-- Массовые действия -->
     <div class="bulk-bar" id="bulkBar">
       <span class="bulk-text" id="bulkText">Выбрано: 0</span>
       <button class="bulk-btn approve" id="bulkApprove">✓ Одобрить выбранные</button>
@@ -363,7 +266,6 @@
       <button class="bulk-btn clear" id="bulkClear">✕ Снять выбор</button>
     </div>
 
-    <!-- Список -->
     <div id="serverList" class="server-list"></div>
     <div id="emptyState" class="empty-state" style="display:none">
       <div class="icon">✅</div>
@@ -371,7 +273,6 @@
       <p id="emptyText">Нет серверов, требующих модерации.</p>
     </div>
 
-    <!-- Пагинация -->
     <div class="pagination" id="pagination"></div>
   </div>
 
@@ -452,7 +353,6 @@
     auth: { detectSessionInUrl: false, persistSession: true, autoRefreshToken: true }
   });
 
-  // Тема
   const themeBtn = document.getElementById('themeBtn');
   const savedTheme = localStorage.getItem('metro_theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
@@ -537,9 +437,10 @@
     noAccess.classList.remove('show');
     adminWrap.style.display = 'block';
     await loadServers();
+    await loadDataRequestsCount();
   }
 
-  // ===== Загрузка =====
+  // ===== Загрузка серверов =====
   async function loadServers() {
     serverList.innerHTML = '<div style="text-align:center;padding:40px;color:var(--dim)">Загрузка...</div>';
 
@@ -557,11 +458,9 @@
     applyFilters();
   }
 
-  // Загрузка имён владельцев
   async function loadOwners() {
     const ownerIds = [...new Set(allServers.map(s => s.owner_id).filter(Boolean))];
     if (!ownerIds.length) return;
-
     try {
       const { data } = await supabase.from('profiles_public').select('id, username').in('id', ownerIds);
       owners.clear();
@@ -584,7 +483,6 @@
     document.getElementById('statRejected').textContent = rejected;
     document.getElementById('statTotal').textContent = notDeleted.length;
     document.getElementById('countPending').textContent = pending;
-
     document.querySelector('.tab[data-tab="pending"]').classList.toggle('has-pending', pending > 0);
   }
 
@@ -601,10 +499,9 @@
     if (currentVal) select.value = currentVal;
   }
 
-  // ===== Фильтрация и сортировка =====
+  // ===== Фильтрация =====
   function applyFilters() {
     let result = allServers.filter(s => {
-      // Таб
       if (currentTab === 'pending') return !s.deleted_at && s.moderation_status === 'pending';
       if (currentTab === 'approved') return !s.deleted_at && s.moderation_status === 'approved';
       if (currentTab === 'rejected') return !s.deleted_at && s.moderation_status === 'rejected';
@@ -612,7 +509,6 @@
       return !s.deleted_at;
     });
 
-    // Поиск
     if (currentSearch) {
       const q = currentSearch.toLowerCase();
       result = result.filter(s => {
@@ -624,12 +520,8 @@
       });
     }
 
-    // Фильтр по владельцу
-    if (currentOwner) {
-      result = result.filter(s => s.owner_id === currentOwner);
-    }
+    if (currentOwner) result = result.filter(s => s.owner_id === currentOwner);
 
-    // Сортировка
     if (currentSort === 'new') result.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     if (currentSort === 'old') result.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
     if (currentSort === 'members-desc') result.sort((a, b) => (b.members || 0) - (a.members || 0));
@@ -644,7 +536,7 @@
     render();
   }
 
-  // ===== Рендер =====
+  // ===== Рендер серверов =====
   function render() {
     if (!filteredServers.length) {
       serverList.innerHTML = '';
@@ -656,8 +548,10 @@
         trash: ['Корзина пуста', 'Нет серверов в корзине.'],
         all: ['Нет серверов', 'В каталоге пока нет серверов.']
       };
-      emptyTitle.textContent = texts[currentTab][0];
-      emptyText.textContent = texts[currentTab][1];
+      if (texts[currentTab]) {
+        emptyTitle.textContent = texts[currentTab][0];
+        emptyText.textContent = texts[currentTab][1];
+      }
       document.getElementById('pagination').innerHTML = '';
       updateBulkBar();
       return;
@@ -824,7 +718,7 @@
     }
   }
 
-  // ===== Массовые действия =====
+  // Массовые действия
   document.getElementById('bulkClear').addEventListener('click', () => {
     selectedIds.clear();
     render();
@@ -879,7 +773,7 @@
     await loadServers();
   });
 
-  // ===== Действия =====
+  // Действия
   async function approveServer(id) {
     let ok = false;
     try {
@@ -961,18 +855,22 @@
     await loadServers();
   });
 
-  // ===== Табы =====
+  // Табы
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
       currentTab = tab.dataset.tab;
       selectedIds.clear();
-      applyFilters();
+      if (currentTab === 'requests') {
+        loadDataRequests();
+      } else {
+        applyFilters();
+      }
     });
   });
 
-  // ===== Поиск и фильтры =====
+  // Поиск и фильтры
   let searchDebounce;
   document.getElementById('adminSearch').addEventListener('input', (e) => {
     currentSearch = e.target.value.trim();
@@ -989,6 +887,110 @@
     currentSort = e.target.value;
     applyFilters();
   });
+
+  // ===== ЗАПРОСЫ ДАННЫХ =====
+  async function loadDataRequestsCount() {
+    try {
+      const { data } = await supabase.from('data_requests').select('status').in('status', ['pending', 'processing']);
+      document.getElementById('countRequests').textContent = data?.length || 0;
+    } catch (e) { console.warn(e); }
+  }
+
+  async function loadDataRequests() {
+    serverList.innerHTML = '<div style="text-align:center;padding:40px;color:var(--dim)">Загрузка запросов...</div>';
+    emptyState.style.display = 'none';
+    document.getElementById('pagination').innerHTML = '';
+    document.getElementById('bulkBar').classList.remove('show');
+
+    const { data, error } = await supabase
+      .from('data_requests')
+      .select('*, profiles_public(username, discord_id)')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      serverList.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><h2>Ошибка</h2><p>${escapeHtml(error.message)}</p></div>`;
+      return;
+    }
+
+    const requests = data || [];
+    const pending = requests.filter(r => r.status === 'pending' || r.status === 'processing').length;
+    document.getElementById('countRequests').textContent = pending;
+
+    if (!requests.length) {
+      serverList.innerHTML = '';
+      emptyState.style.display = 'block';
+      emptyTitle.textContent = 'Запросов нет';
+      emptyText.textContent = 'Пока никто не запрашивал свои данные.';
+      return;
+    }
+
+    const statusMap = {
+      pending: { label: '⏳ В очереди', class: 'pending' },
+      processing: { label: '🔄 Обрабатывается', class: 'pending' },
+      completed: { label: '✅ Готово', class: 'approved' },
+      rejected: { label: '❌ Отклонено', class: 'rejected' }
+    };
+
+    serverList.innerHTML = requests.map(r => {
+      const st = statusMap[r.status] || { label: r.status, class: 'pending' };
+      const username = r.profiles_public?.username || 'Пользователь';
+      const discordId = r.profiles_public?.discord_id || r.user_id.slice(0, 8);
+      const actions = r.status === 'pending' || r.status === 'processing' ? `
+        <button class="action-btn approve" data-req-action="complete" data-req-id="${r.id}">✅ Готово</button>
+        <button class="action-btn reject" data-req-action="reject" data-req-id="${r.id}">❌ Отклонить</button>
+        ${r.status === 'pending' ? `<button class="action-btn" data-req-action="process" data-req-id="${r.id}">🔄 В работу</button>` : ''}
+      ` : `
+        <span style="font-size:12px;color:var(--dim)">Обработан ${r.processed_at ? formatDate(r.processed_at) : '—'}</span>
+      `;
+
+      return `
+        <div class="server-card">
+          <div class="server-main">
+            <div class="server-avatar" style="font-size:20px">📩</div>
+            <div class="server-body">
+              <div class="server-title">
+                <span class="server-name">Запрос #${r.id}</span>
+                <span class="badge ${st.class}">${st.label}</span>
+              </div>
+              <div class="server-desc">
+                <strong>${escapeHtml(username)}</strong> · Discord ID: ${escapeHtml(discordId)}<br>
+                Запрошен: ${formatDate(r.created_at)}
+                ${r.admin_note ? `<br><em>Заметка: ${escapeHtml(r.admin_note)}</em>` : ''}
+              </div>
+              <div class="server-actions">${actions}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    serverList.querySelectorAll('[data-req-action]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const action = btn.dataset.reqAction;
+        const id = parseInt(btn.dataset.reqId);
+        if (action === 'reject') {
+          const note = prompt('Причина отклонения:', 'Не указана');
+          if (note === null) return;
+          await processRequest(id, 'rejected', note);
+        } else if (action === 'complete') {
+          await processRequest(id, 'completed', null);
+        } else if (action === 'process') {
+          await processRequest(id, 'processing', null);
+        }
+      });
+    });
+  }
+
+  async function processRequest(id, status, note) {
+    const { error } = await supabase.rpc('process_data_request', {
+      request_id: id,
+      new_status: status,
+      note: note
+    });
+    if (error) return showToast('Ошибка: ' + error.message, 'error');
+    showToast('Запрос обновлён', 'success');
+    await loadDataRequests();
+  }
 
   // ===== JSON-ИМПОРТ =====
   document.getElementById('importBtn').addEventListener('click', () => {
@@ -1181,14 +1183,6 @@
       adminWrap.style.display = 'none';
     }
   });
-
- if (currentTab === 'requests') {
-  const { data } = await supabase
-    .from('data_requests')
-    .select('*, profiles_public(username, discord_id)')
-    .order('created_at', { ascending: false });
-  // рендер списка с кнопками «Обработать», «Готово», «Отклонить»
-}
 </script>
 </body>
 </html>
