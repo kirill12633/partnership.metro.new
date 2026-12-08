@@ -391,13 +391,9 @@
             <input type="text" id="userEmail" readonly>
             <div class="hint-small">Скрыт от других пользователей. Используется только для модерации.</div>
           </div>
-
-          <div class="danger-zone">
-            <h3>Запросить данные</h3>
-            <p>Вы можете запросить все данные, которые мы о вас храним.</p>
-            <button class="btn-sm" onclick="alert('Запрос отправлен. Ответ придёт на почту в течение 30 дней.')">Запросить данные</button>
-          </div>
-        </div>
+         
+<button class="btn-sm" id="requestDataBtn">Запросить данные</button>
+<div id="requestStatus" style="margin-top:12px;font-size:13px;color:var(--dim);display:none"></div>
 
         <!-- НАСТРОЙКИ -->
         <div class="section" data-section="settings">
@@ -807,6 +803,71 @@
     window.location.href = SITE_URL + '/auth/';
   });
 
+   // ===== ЗАПРОС ДАННЫХ =====
+  document.getElementById('requestDataBtn').addEventListener('click', async () => {
+    if (!currentUser) return;
+    const btn = document.getElementById('requestDataBtn');
+    const status = document.getElementById('requestStatus');
+
+    // Проверяем, нет ли уже активного запроса
+    const { data: existing } = await supabase
+      .from('data_requests')
+      .select('id, status, created_at')
+      .eq('user_id', currentUser.id)
+      .in('status', ['pending', 'processing'])
+      .maybeSingle();
+
+    if (existing) {
+      status.style.display = 'block';
+      status.innerHTML = `⏳ У вас уже есть активный запрос от ${formatDate(existing.created_at)}. Статус: <strong>${existing.status}</strong>`;
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Отправка...';
+
+    const { error } = await supabase.from('data_requests').insert({
+      user_id: currentUser.id,
+      status: 'pending'
+    });
+
+    btn.disabled = false;
+    btn.textContent = 'Запросить данные';
+
+    if (error) {
+      showToast('Ошибка: ' + error.message, 'error');
+      return;
+    }
+
+    status.style.display = 'block';
+    status.innerHTML = `✅ Запрос отправлен. Ответ придёт в течение 30 дней. Мы свяжемся с вами через Discord.`;
+    showToast('Запрос отправлен', 'success');
+  });
+
+  // Загрузка статуса при открытии
+  async function loadDataRequestStatus() {
+    if (!currentUser) return;
+    const { data } = await supabase
+      .from('data_requests')
+      .select('status, created_at')
+      .eq('user_id', currentUser.id)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (data) {
+      const status = document.getElementById('requestStatus');
+      status.style.display = 'block';
+      const statusMap = {
+        pending: '⏳ В очереди',
+        processing: '🔄 Обрабатывается',
+        completed: '✅ Готово',
+        rejected: '❌ Отклонено'
+      };
+      status.innerHTML = `Последний запрос от ${formatDate(data.created_at)}: <strong>${statusMap[data.status] || data.status}</strong>`;
+    }
+  }
+ 
   load();
 </script>
 </body>
