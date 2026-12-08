@@ -352,6 +352,7 @@
       <button class="tab" data-tab="rejected">Отклонённые</button>
       <button class="tab" data-tab="trash">Корзина</button>
       <button class="tab" data-tab="all">Все</button>
+     <button class="tab" data-tab="requests">Запросы данных</button>
     </div>
 
     <!-- Массовые действия -->
@@ -1180,6 +1181,14 @@
       adminWrap.style.display = 'none';
     }
   });
+
+ if (currentTab === 'requests') {
+  const { data } = await supabase
+    .from('data_requests')
+    .select('*, profiles_public(username, discord_id)')
+    .order('created_at', { ascending: false });
+  // рендер списка с кнопками «Обработать», «Готово», «Отклонить»
+}
 </script>
 </body>
 </html>
