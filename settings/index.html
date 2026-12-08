@@ -126,7 +126,6 @@
   input:focus, select:focus { border-color: var(--border-hover); background: var(--card); }
   input[readonly] { background: var(--accent-soft); color: var(--dim); cursor: default; }
 
-  /* Аватар */
   .avatar-upload { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   .avatar-preview {
     width: 80px; height: 80px; border-radius: 50%;
@@ -140,8 +139,8 @@
   .btn-sm:hover { border-color: var(--border-hover); background: var(--accent-soft); }
   .btn-sm.danger { color: var(--danger); border-color: #fecaca; }
   .btn-sm.danger:hover { background: #fef2f2; }
+  .btn-sm:disabled { opacity: .5; cursor: not-allowed; }
 
-  /* Toggle */
   .toggle-row {
     display: flex; align-items: flex-start; justify-content: space-between;
     gap: 16px; padding: 16px 0;
@@ -168,7 +167,6 @@
   .toggle.active { background: var(--success); }
   .toggle.active::after { transform: translateX(20px); }
 
-  /* Тема */
   .theme-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
   .theme-option {
     padding: 20px 16px; border-radius: 14px;
@@ -181,7 +179,6 @@
   .theme-option-icon { font-size: 32px; margin-bottom: 8px; }
   .theme-option-label { font-size: 13px; font-weight: 700; }
 
-  /* Опасная зона */
   .danger-zone { border: 1px solid #fecaca; border-radius: 14px; padding: 20px; background: #fef2f2; margin-top: 24px; }
   [data-theme="dark"] .danger-zone { background: rgba(239,68,68,.08); border-color: rgba(239,68,68,.3); }
   .danger-zone h3 { font-size: 15px; font-weight: 800; color: var(--danger); margin-bottom: 8px; }
@@ -189,10 +186,23 @@
   .btn-danger { padding: 11px 20px; border-radius: 10px; border: none; background: var(--danger); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
   .btn-danger:hover { opacity: .85; }
 
-  /* Кнопки сохранения */
   .save-btn { padding: 12px 24px; border-radius: 10px; border: none; background: var(--accent); color: var(--accent-text); font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .2s; }
   .save-btn:hover:not(:disabled) { opacity: .85; }
   .save-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* Запрос данных */
+  .request-status {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.5;
+    display: none;
+  }
+  .request-status.show { display: block; }
+  .request-status strong { font-weight: 700; }
 
   /* Модалка Metro New */
   .metro-modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(8px); }
@@ -203,6 +213,7 @@
     text-align: center; box-shadow: var(--shadow-lg);
     animation: slideUp .3s cubic-bezier(.32,.72,0,1);
     position: relative;
+    max-height: 90vh; overflow-y: auto;
   }
   @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
   .metro-modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--dim); cursor: pointer; font-size: 18px; display: grid; place-items: center; transition: all .2s; }
@@ -228,13 +239,11 @@
   }
   .metro-modal .links a:hover { border-color: var(--border-hover); background: var(--accent-soft); }
 
-  /* Toast */
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); transition: transform .3s; z-index: 400; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.success { background: var(--success); color: #fff; }
   .toast.error { background: var(--danger); color: #fff; }
 
-  /* Экран входа */
   .auth-required { display: none; text-align: center; padding: 80px 24px; }
   .auth-required.show { display: block; }
   .auth-required .icon { font-size: 48px; margin-bottom: 16px; }
@@ -256,7 +265,6 @@
   <div id="settingsWrap" style="display:none">
     <div class="layout">
 
-      <!-- САЙДБАР -->
       <aside class="sidebar">
         <div class="profile-mini">
           <div class="profile-mini-avatar" id="sidebarAvatar">
@@ -322,7 +330,6 @@
         </div>
       </aside>
 
-      <!-- КОНТЕНТ -->
       <main class="content">
 
         <!-- МОЙ ПРОФИЛЬ -->
@@ -391,9 +398,14 @@
             <input type="text" id="userEmail" readonly>
             <div class="hint-small">Скрыт от других пользователей. Используется только для модерации.</div>
           </div>
-         
-<button class="btn-sm" id="requestDataBtn">Запросить данные</button>
-<div id="requestStatus" style="margin-top:12px;font-size:13px;color:var(--dim);display:none"></div>
+
+          <div class="danger-zone">
+            <h3>Запросить данные</h3>
+            <p>Вы можете запросить все данные, которые мы о вас храним. Ответ придёт в течение 30 дней.</p>
+            <button class="btn-sm" id="requestDataBtn">Запросить данные</button>
+            <div class="request-status" id="requestStatus"></div>
+          </div>
+        </div>
 
         <!-- НАСТРОЙКИ -->
         <div class="section" data-section="settings">
@@ -627,7 +639,7 @@
 
     renderProfile();
     renderToggles();
-    loadDataRequestStatus(); // ← добавить
+    loadDataRequestStatus();
   }
 
   function renderProfile() {
@@ -635,7 +647,6 @@
     const username = profile.username || 'user';
     const avatar = profile.avatar_url;
 
-    // Сайдбар
     const sidebarAvatar = document.getElementById('sidebarAvatar');
     if (avatar) sidebarAvatar.innerHTML = `<img src="${escapeHtml(avatar)}" alt=""><div class="online-dot"></div>`;
     else sidebarAvatar.innerHTML = `${escapeHtml(name[0]?.toUpperCase() || '?')}<div class="online-dot"></div>`;
@@ -644,36 +655,29 @@
     document.getElementById('sidebarUsername').textContent = '@' + username;
     document.getElementById('sidebarJoined').textContent = 'Участник с ' + formatDate(profile.created_at);
 
-    // Статистика
     loadStats();
 
-    // Форма
     document.getElementById('displayName').value = name;
     document.getElementById('username').value = '@' + username;
     document.getElementById('discordId').value = profile.discord_id || currentUser.id;
     document.getElementById('joinedDate').value = formatDate(profile.created_at);
     document.getElementById('publicLink').value = `${SITE_URL}/user/?id=${currentUser.id}`;
 
-    // Аватар в форме
     const avatarPreview = document.getElementById('avatarPreview');
     if (avatar) avatarPreview.innerHTML = `<img src="${escapeHtml(avatar)}" alt="">`;
     else avatarPreview.textContent = name[0]?.toUpperCase() || '?';
 
-    // Личные данные
     document.getElementById('discordUsername').value = profile.username || '—';
     document.getElementById('discordId2').value = profile.discord_id || currentUser.id;
     document.getElementById('userEmail').value = profile.email || '—';
 
-    // Настройки
     document.getElementById('languageSelect').value = profile.language || 'ru';
     document.getElementById('timezoneSelect').value = profile.timezone || 'Europe/Moscow';
 
-    // Приватность
     updateToggle('toggleHideProfile', profile.hide_profile);
     updateToggle('toggleHideServers', profile.hide_servers);
     updateToggle('toggleHideEmail', profile.hide_email !== false);
 
-    // Уведомления
     updateToggle('toggleModeration', profile.notify_moderation !== false);
     updateToggle('togglePartners', profile.notify_partners !== false);
     updateToggle('toggleNews', profile.notify_news !== false);
@@ -693,12 +697,12 @@
 
   function updateToggle(id, active) {
     const el = document.getElementById(id);
+    if (!el) return;
     if (active) el.classList.add('active');
     else el.classList.remove('active');
   }
 
   function renderToggles() {
-    // Переключение toggle
     document.querySelectorAll('.toggle').forEach(t => {
       t.addEventListener('click', async () => {
         t.classList.toggle('active');
@@ -791,26 +795,38 @@
     showToast('Настройки сохранены', 'success');
   });
 
-  // Удаление аккаунта
-  document.getElementById('deleteAccountBtn').addEventListener('click', () => {
-    const confirmText = prompt('Введите "УДАЛИТЬ" для подтверждения. Все ваши серверы и данные будут удалены навсегда.');
-    if (confirmText !== 'УДАЛИТЬ') return showToast('Отменено', 'error');
-    showToast('Функция удаления аккаунта в разработке. Напишите на metro.new.help@gmail.com', 'error');
-  });
+  // ===== ЗАПРОС ДАННЫХ =====
+  async function loadDataRequestStatus() {
+    if (!currentUser) return;
+    const { data } = await supabase
+      .from('data_requests')
+      .select('status, created_at')
+      .eq('user_id', currentUser.id)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
 
-  // Выход
-  document.getElementById('logoutBtn').addEventListener('click', async () => {
-    await supabase.auth.signOut();
-    window.location.href = SITE_URL + '/auth/';
-  });
+    const statusEl = document.getElementById('requestStatus');
+    if (data) {
+      statusEl.classList.add('show');
+      const statusMap = {
+        pending: '⏳ В очереди',
+        processing: '🔄 Обрабатывается',
+        completed: '✅ Готово',
+        rejected: '❌ Отклонено'
+      };
+      statusEl.innerHTML = `Последний запрос от ${formatDate(data.created_at)}: <strong>${statusMap[data.status] || data.status}</strong>`;
+    } else {
+      statusEl.classList.remove('show');
+    }
+  }
 
-   // ===== ЗАПРОС ДАННЫХ =====
   document.getElementById('requestDataBtn').addEventListener('click', async () => {
     if (!currentUser) return;
     const btn = document.getElementById('requestDataBtn');
-    const status = document.getElementById('requestStatus');
+    const statusEl = document.getElementById('requestStatus');
 
-    // Проверяем, нет ли уже активного запроса
+    // Проверяем активный запрос
     const { data: existing } = await supabase
       .from('data_requests')
       .select('id, status, created_at')
@@ -819,8 +835,9 @@
       .maybeSingle();
 
     if (existing) {
-      status.style.display = 'block';
-      status.innerHTML = `⏳ У вас уже есть активный запрос от ${formatDate(existing.created_at)}. Статус: <strong>${existing.status}</strong>`;
+      statusEl.classList.add('show');
+      const statusMap = { pending: '⏳ В очереди', processing: '🔄 Обрабатывается' };
+      statusEl.innerHTML = `У вас уже есть активный запрос от ${formatDate(existing.created_at)}. Статус: <strong>${statusMap[existing.status] || existing.status}</strong>`;
       return;
     }
 
@@ -840,35 +857,24 @@
       return;
     }
 
-    status.style.display = 'block';
-    status.innerHTML = `✅ Запрос отправлен. Ответ придёт в течение 30 дней. Мы свяжемся с вами через Discord.`;
+    statusEl.classList.add('show');
+    statusEl.innerHTML = `✅ Запрос отправлен. Ответ придёт в течение 30 дней. Мы свяжемся с вами через Discord.`;
     showToast('Запрос отправлен', 'success');
   });
 
-  // Загрузка статуса при открытии
-  async function loadDataRequestStatus() {
-    if (!currentUser) return;
-    const { data } = await supabase
-      .from('data_requests')
-      .select('status, created_at')
-      .eq('user_id', currentUser.id)
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle();
+  // Удаление аккаунта
+  document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+    const confirmText = prompt('Введите "УДАЛИТЬ" для подтверждения. Все ваши серверы и данные будут удалены навсегда.');
+    if (confirmText !== 'УДАЛИТЬ') return showToast('Отменено', 'error');
+    showToast('Функция удаления аккаунта в разработке. Напишите на metro.new.help@gmail.com', 'error');
+  });
 
-    if (data) {
-      const status = document.getElementById('requestStatus');
-      status.style.display = 'block';
-      const statusMap = {
-        pending: '⏳ В очереди',
-        processing: '🔄 Обрабатывается',
-        completed: '✅ Готово',
-        rejected: '❌ Отклонено'
-      };
-      status.innerHTML = `Последний запрос от ${formatDate(data.created_at)}: <strong>${statusMap[data.status] || data.status}</strong>`;
-    }
-  }
- 
+  // Выход
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    window.location.href = SITE_URL + '/auth/';
+  });
+
   load();
 </script>
 </body>
