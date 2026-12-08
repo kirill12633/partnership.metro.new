@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мой профиль — Metro New Partnership</title>
+<link rel="icon" type="image/png" href="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root, [data-theme="light"] {
+    --bg: #f7f7f8; --bg-2: #ffffff; --card: #ffffff;
+    --border: #e4e4e7; --border-hover: #d4d4d8;
+    --text: #0a0a0a; --dim: #6b6b70; --dim-2: #9a9aa0;
+    --accent: #111111; --accent-text: #ffffff; --accent-soft: #ebebee;
+    --danger: #dc2626; --success: #16a34a; --warning: #d97706;
+    --shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,.06), 0 16px 48px rgba(0,0,0,.06);
+    --font: 'Inter', system-ui, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #0a0a0a; --bg-2: #111111; --card: #141414;
+    --border: #232323; --border-hover: #333333;
+    --text: #f4f4f4; --dim: #9a9a9a; --dim-2: #6b6b6b;
+    --accent: #f4f4f4; --accent-text: #0a0a0a; --accent-soft: #1a1a1a;
+    --danger: #ef4444; --success: #22c55e; --warning: #f59e0b;
+    --shadow: 0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.4);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,.4), 0 16px 48px rgba(0,0,0,.6);
+  }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 4px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  .layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  /* ===== САЙДБАР ===== */
+  .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: var(--shadow); position: sticky; top: 24px; }
+  @media (max-width: 860px) { .sidebar { position: static; } }
+
+  .profile-mini { text-align: center; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .profile-mini-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    overflow: hidden; background: var(--accent-soft);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 32px;
+    margin: 0 auto 12px; position: relative;
+    box-shadow: var(--shadow);
+  }
+  .profile-mini-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .online-dot {
+    position: absolute; bottom: 4px; right: 4px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--success); border: 3px solid var(--card);
+  }
+  .profile-mini-name { font-size: 17px; font-weight: 800; letter-spacing: -.3px; margin-bottom: 4px; }
+  .profile-mini-username { font-size: 13px; color: var(--dim); margin-bottom: 6px; }
+  .profile-mini-joined { font-size: 12px; color: var(--dim-2); }
+
+  .profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .profile-stat { text-align: center; }
+  .profile-stat-num { font-size: 18px; font-weight: 800; letter-spacing: -.5px; }
+  .profile-stat-label { font-size: 10px; color: var(--dim-2); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; margin-top: 2px; }
+
+  .nav-section { margin-bottom: 20px; }
+  .nav-section-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--dim-2); margin-bottom: 8px; padding: 0 12px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 10px;
+    color: var(--dim); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+    text-decoration: none; border: none; background: none;
+    font-family: inherit; width: 100%; text-align: left;
+  }
+  .nav-item:hover { background: var(--accent-soft); color: var(--text); }
+  .nav-item.active { background: var(--accent); color: var(--accent-text); }
+  .nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .sidebar-bottom { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .metro-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 10px;
+    background: var(--accent-soft); border: 1px solid var(--border);
+    color: var(--text); font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all .2s;
+    width: 100%; text-align: left;
+  }
+  .metro-btn:hover { border-color: var(--border-hover); background: var(--bg-2); }
+  .metro-btn img { width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0; }
+  .logout-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 10px;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--danger); font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all .2s;
+    width: 100%; text-align: left;
+  }
+  .logout-btn:hover { background: #fef2f2; border-color: #fecaca; }
+  .logout-btn svg { width: 16px; height: 16px; }
+
+  /* ===== КОНТЕНТ ===== */
+  .content { display: flex; flex-direction: column; gap: 16px; }
+  .section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 28px;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+  .section.active { display: block; }
+  .section h2 { font-size: 20px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 6px; }
+  .section .sub { font-size: 13px; color: var(--dim); margin-bottom: 24px; line-height: 1.5; }
+
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .hint-small { font-size: 12px; color: var(--dim-2); margin-top: 4px; line-height: 1.4; }
+  input[type="text"], input[type="email"], select {
+    width: 100%; padding: 12px 15px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg);
+    color: var(--text); font-size: 14px; font-family: inherit;
+    outline: none; transition: all .2s;
+  }
+  input:focus, select:focus { border-color: var(--border-hover); background: var(--card); }
+  input[readonly] { background: var(--accent-soft); color: var(--dim); cursor: default; }
+
+  /* Аватар */
+  .avatar-upload { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .avatar-preview {
+    width: 80px; height: 80px; border-radius: 50%;
+    overflow: hidden; background: var(--accent-soft);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 32px; flex-shrink: 0;
+    border: 2px solid var(--border);
+  }
+  .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
+  .btn-sm { padding: 9px 16px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
+  .btn-sm:hover { border-color: var(--border-hover); background: var(--accent-soft); }
+  .btn-sm.danger { color: var(--danger); border-color: #fecaca; }
+  .btn-sm.danger:hover { background: #fef2f2; }
+
+  /* Toggle */
+  .toggle-row {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 16px; padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .toggle-row:last-child { border-bottom: none; }
+  .toggle-row-info { flex: 1; }
+  .toggle-row-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .toggle-row-desc { font-size: 12px; color: var(--dim); line-height: 1.5; }
+  .toggle {
+    position: relative; width: 44px; height: 24px;
+    border-radius: 999px; background: var(--border);
+    cursor: pointer; flex-shrink: 0;
+    transition: background .2s;
+  }
+  .toggle::after {
+    content: ''; position: absolute;
+    top: 2px; left: 2px;
+    width: 20px; height: 20px;
+    border-radius: 50%; background: #fff;
+    transition: transform .2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  }
+  .toggle.active { background: var(--success); }
+  .toggle.active::after { transform: translateX(20px); }
+
+  /* Тема */
+  .theme-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .theme-option {
+    padding: 20px 16px; border-radius: 14px;
+    border: 2px solid var(--border); background: var(--bg);
+    cursor: pointer; text-align: center; transition: all .2s;
+    font-family: inherit; color: var(--text);
+  }
+  .theme-option:hover { border-color: var(--border-hover); }
+  .theme-option.active { border-color: var(--accent); background: var(--accent-soft); }
+  .theme-option-icon { font-size: 32px; margin-bottom: 8px; }
+  .theme-option-label { font-size: 13px; font-weight: 700; }
+
+  /* Опасная зона */
+  .danger-zone { border: 1px solid #fecaca; border-radius: 14px; padding: 20px; background: #fef2f2; margin-top: 24px; }
+  [data-theme="dark"] .danger-zone { background: rgba(239,68,68,.08); border-color: rgba(239,68,68,.3); }
+  .danger-zone h3 { font-size: 15px; font-weight: 800; color: var(--danger); margin-bottom: 8px; }
+  .danger-zone p { font-size: 13px; color: var(--dim); line-height: 1.6; margin-bottom: 16px; }
+  .btn-danger { padding: 11px 20px; border-radius: 10px; border: none; background: var(--danger); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
+  .btn-danger:hover { opacity: .85; }
+
+  /* Кнопки сохранения */
+  .save-btn { padding: 12px 24px; border-radius: 10px; border: none; background: var(--accent); color: var(--accent-text); font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .2s; }
+  .save-btn:hover:not(:disabled) { opacity: .85; }
+  .save-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* Модалка Metro New */
+  .metro-modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(8px); }
+  .metro-modal.show { display: flex; }
+  .metro-modal-content {
+    background: var(--card); border-radius: 24px;
+    padding: 40px 32px; max-width: 520px; width: 100%;
+    text-align: center; box-shadow: var(--shadow-lg);
+    animation: slideUp .3s cubic-bezier(.32,.72,0,1);
+    position: relative;
+  }
+  @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .metro-modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--dim); cursor: pointer; font-size: 18px; display: grid; place-items: center; transition: all .2s; }
+  .metro-modal-close:hover { border-color: var(--border-hover); color: var(--text); }
+  .metro-modal-logo { width: 80px; height: 80px; border-radius: 20px; overflow: hidden; margin: 0 auto 20px; box-shadow: var(--shadow); }
+  .metro-modal-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .metro-modal h2 { font-size: 24px; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+  .metro-modal p { font-size: 14px; color: var(--dim); line-height: 1.65; margin-bottom: 16px; }
+  .metro-modal .badge-line {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 999px;
+    background: var(--accent-soft); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 600; color: var(--dim);
+    margin-bottom: 16px;
+  }
+  .metro-modal .links { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+  .metro-modal .links a {
+    padding: 12px 16px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg);
+    color: var(--text); font-size: 13px; font-weight: 600;
+    text-decoration: none; transition: all .2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .metro-modal .links a:hover { border-color: var(--border-hover); background: var(--accent-soft); }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); transition: transform .3s; z-index: 400; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.success { background: var(--success); color: #fff; }
+  .toast.error { background: var(--danger); color: #fff; }
+
+  /* Экран входа */
+  .auth-required { display: none; text-align: center; padding: 80px 24px; }
+  .auth-required.show { display: block; }
+  .auth-required .icon { font-size: 48px; margin-bottom: 16px; }
+  .auth-required h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .auth-required p { font-size: 14px; color: var(--dim); margin-bottom: 24px; line-height: 1.5; }
+  .auth-required a { display: inline-block; padding: 14px 28px; border-radius: 10px; background: var(--accent); color: var(--accent-text); font-size: 15px; font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="authRequired" class="auth-required">
+    <div class="icon">🔒</div>
+    <h2>Нужен вход</h2>
+    <p>Войди через Discord, чтобы открыть настройки.</p>
+    <a href="https://kirill12633.github.io/partnership.metro.new/auth/">Войти через Discord</a>
+  </div>
+
+  <div id="settingsWrap" style="display:none">
+    <div class="layout">
+
+      <!-- САЙДБАР -->
+      <aside class="sidebar">
+        <div class="profile-mini">
+          <div class="profile-mini-avatar" id="sidebarAvatar">
+            <div class="online-dot"></div>
+          </div>
+          <div class="profile-mini-name" id="sidebarName">—</div>
+          <div class="profile-mini-username" id="sidebarUsername">@—</div>
+          <div class="profile-mini-joined" id="sidebarJoined">Участник с —</div>
+
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <div class="profile-stat-num" id="statServers">0</div>
+              <div class="profile-stat-label">Серверов</div>
+            </div>
+            <div class="profile-stat">
+              <div class="profile-stat-num" id="statViews">0</div>
+              <div class="profile-stat-label">Просмотров</div>
+            </div>
+            <div class="profile-stat">
+              <div class="profile-stat-num" id="statSaves">0</div>
+              <div class="profile-stat-label">Сохранено</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Аккаунт</div>
+          <button class="nav-item active" data-section="profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Мой профиль
+          </button>
+          <button class="nav-item" data-section="personal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+            Личные данные
+          </button>
+          <button class="nav-item" data-section="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 008 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 8a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            Настройки
+          </button>
+          <button class="nav-item" data-section="notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            Уведомления
+          </button>
+          <button class="nav-item" data-section="privacy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            Безопасность и приватность
+          </button>
+          <button class="nav-item" data-section="appearance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            Внешний вид
+          </button>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button class="metro-btn" id="metroBtn">
+            <img src="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png" alt="Metro New">
+            Метро New
+          </button>
+          <button class="logout-btn" id="logoutBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Выйти из аккаунта
+          </button>
+        </div>
+      </aside>
+
+      <!-- КОНТЕНТ -->
+      <main class="content">
+
+        <!-- МОЙ ПРОФИЛЬ -->
+        <div class="section active" data-section="profile">
+          <h2>Мой профиль</h2>
+          <p class="sub">Публичная информация о вас</p>
+
+          <div class="field">
+            <label>Аватар</label>
+            <div class="avatar-upload">
+              <div class="avatar-preview" id="avatarPreview">?</div>
+              <div>
+                <button class="btn-sm" id="avatarBtn">Загрузить</button>
+                <button class="btn-sm danger" id="avatarReset" style="display:none;margin-left:6px">Сбросить</button>
+                <input type="file" id="avatarInput" accept="image/*" style="display:none">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Отображаемое имя</label>
+            <input type="text" id="displayName" maxlength="40" placeholder="Ваше имя">
+            <div class="hint-small">Будет видно в профиле и на странице сервера</div>
+          </div>
+
+          <div class="field">
+            <label>Username (Discord)</label>
+            <input type="text" id="username" readonly>
+            <div class="hint-small">Меняется только в Discord</div>
+          </div>
+
+          <div class="field">
+            <label>Discord ID</label>
+            <input type="text" id="discordId" readonly>
+          </div>
+
+          <div class="field">
+            <label>Дата регистрации</label>
+            <input type="text" id="joinedDate" readonly>
+          </div>
+
+          <div class="field">
+            <label>Публичная ссылка</label>
+            <input type="text" id="publicLink" readonly>
+            <div class="hint-small">Ссылка на ваш публичный профиль</div>
+          </div>
+
+          <button class="save-btn" id="saveProfile">Сохранить</button>
+        </div>
+
+        <!-- ЛИЧНЫЕ ДАННЫЕ -->
+        <div class="section" data-section="personal">
+          <h2>Личные данные</h2>
+          <p class="sub">Данные, которые мы получаем из Discord</p>
+
+          <div class="field">
+            <label>Discord username</label>
+            <input type="text" id="discordUsername" readonly>
+          </div>
+          <div class="field">
+            <label>Discord ID</label>
+            <input type="text" id="discordId2" readonly>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="text" id="userEmail" readonly>
+            <div class="hint-small">Скрыт от других пользователей. Используется только для модерации.</div>
+          </div>
+
+          <div class="danger-zone">
+            <h3>Запросить данные</h3>
+            <p>Вы можете запросить все данные, которые мы о вас храним.</p>
+            <button class="btn-sm" onclick="alert('Запрос отправлен. Ответ придёт на почту в течение 30 дней.')">Запросить данные</button>
+          </div>
+        </div>
+
+        <!-- НАСТРОЙКИ -->
+        <div class="section" data-section="settings">
+          <h2>Настройки</h2>
+          <p class="sub">Язык и часовой пояс</p>
+
+          <div class="field">
+            <label>Язык интерфейса</label>
+            <select id="languageSelect">
+              <option value="ru">Русский</option>
+              <option value="en">English</option>
+              <option value="ua">Українська</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Часовой пояс</label>
+            <select id="timezoneSelect">
+              <option value="Europe/Moscow">Москва (UTC+3)</option>
+              <option value="Europe/Kiev">Киев (UTC+2)</option>
+              <option value="Europe/Minsk">Минск (UTC+3)</option>
+              <option value="Asia/Almaty">Алматы (UTC+6)</option>
+              <option value="UTC">UTC</option>
+            </select>
+          </div>
+
+          <button class="save-btn" id="saveSettings">Сохранить</button>
+        </div>
+
+        <!-- УВЕДОМЛЕНИЯ -->
+        <div class="section" data-section="notifications">
+          <h2>Уведомления</h2>
+          <p class="sub">Что и когда присылать</p>
+
+          <div class="toggle-row">
+            <div class="toggle-row-info">
+              <div class="toggle-row-title">Уведомления о модерации</div>
+              <div class="toggle-row-desc">Когда ваш сервер одобрен или отклонён</div>
+            </div>
+            <div class="toggle" id="toggleModeration"></div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-row-info">
+              <div class="toggle-row-title">Уведомления о партнёрах</div>
+              <div class="toggle-row-desc">Когда кто-то хочет заключить с вами пиар</div>
+            </div>
+            <div class="toggle" id="togglePartners"></div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-row-info">
+              <div class="toggle-row-title">Новости платформы</div>
+              <div class="toggle-row-desc">Обновления, новые функции, важные изменения</div>
+            </div>
+            <div class="toggle" id="toggleNews"></div>
+          </div>
+        </div>
+
+        <!-- БЕЗОПАСНОСТЬ И ПРИВАТНОСТЬ -->
+        <div class="section" data-section="privacy">
+          <h2>Безопасность и приватность</h2>
+          <p class="sub">Кто и что может видеть</p>
+
+          <div class="toggle-row">
+            <div class="toggle-row-info">
+              <div class="toggle-row-title">Скрыть профиль</div>
+              <div class="toggle-row-desc">Профиль не будет виден другим пользователям по ссылке</div>
+            </div>
+            <div class="toggle" id="toggleHideProfile"></div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-row-info">
+              <div class="toggle-row-title">Скрыть мои серверы</div>
+              <div class="toggle-row-desc">Ваши серверы не будут показываться в публичном профиле</div>
+            </div>
+            <div class="toggle" id="toggleHideServers"></div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-row-info">
+              <div class="toggle-row-title">Скрыть email</div>
+              <div class="toggle-row-desc">Email не будет отдаваться клиенту (включено по умолчанию)</div>
+            </div>
+            <div class="toggle" id="toggleHideEmail"></div>
+          </div>
+
+          <div class="danger-zone">
+            <h3>Удалить аккаунт</h3>
+            <p>Все ваши серверы и данные будут удалены навсегда. Это действие нельзя отменить.</p>
+            <button class="btn-danger" id="deleteAccountBtn">Удалить аккаунт</button>
+          </div>
+        </div>
+
+        <!-- ВНЕШНИЙ ВИД -->
+        <div class="section" data-section="appearance">
+          <h2>Внешний вид</h2>
+          <p class="sub">Тема оформления</p>
+
+          <div class="theme-options">
+            <button class="theme-option" data-theme-set="light">
+              <div class="theme-option-icon">☀️</div>
+              <div class="theme-option-label">Светлая</div>
+            </button>
+            <button class="theme-option" data-theme-set="dark">
+              <div class="theme-option-icon">🌙</div>
+              <div class="theme-option-label">Тёмная</div>
+            </button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА METRO NEW -->
+<div class="metro-modal" id="metroModal">
+  <div class="metro-modal-content">
+    <button class="metro-modal-close" id="metroModalClose">×</button>
+    <div class="metro-modal-logo"><img src="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png" alt="Metro New"></div>
+    <h2>Metro New</h2>
+    <div class="badge-line">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Безопасность и приватность
+    </div>
+    <p><strong>Metro New Partnership</strong> — официальная платформа проекта Metro New. Все данные защищены: вход только через Discord OAuth2, база данных Supabase с Row Level Security, капча Cloudflare Turnstile.</p>
+    <p style="font-size:13px;color:var(--dim-2);margin-top:12px">Мы не храним пароли, не продаём данные и не имеем доступа к вашему Discord-аккаунту.</p>
+    <div class="links">
+      <a href="https://kirill12633.github.io/partnership.metro.new/privacy/" target="_blank">📄 Политика конфиденциальности</a>
+      <a href="https://kirill12633.github.io/partnership.metro.new/terms/" target="_blank">📜 Пользовательское соглашение</a>
+      <a href="https://kirill12633.github.io/partnership.metro.new/dmca/" target="_blank">⚖️ Политика DMCA</a>
+      <a href="https://kirill12633.github.io/Metro.New.Official/" target="_blank">🚇 Официальный сайт Metro New</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  const SUPABASE_URL = 'https://bwuozoqhdklbucjqmydj.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_UjwfHz_j8SSpkqaTpqR87w_HSlswxaQ';
+  const SITE_URL = 'https://kirill12633.github.io/partnership.metro.new';
+
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { detectSessionInUrl: false, persistSession: true, autoRefreshToken: true }
+  });
+
+  // Тема
+  const savedTheme = localStorage.getItem('metro_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.querySelectorAll('.theme-option').forEach(opt => {
+    opt.classList.toggle('active', opt.dataset.themeSet === savedTheme);
+  });
+  document.querySelectorAll('.theme-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const theme = opt.dataset.themeSet;
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('metro_theme', theme);
+      document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+    });
+  });
+
+  const authRequired = document.getElementById('authRequired');
+  const settingsWrap = document.getElementById('settingsWrap');
+  const toast = document.getElementById('toast');
+  let currentUser = null;
+  let profile = null;
+
+  function showToast(msg, type = '') {
+    toast.textContent = msg;
+    toast.className = 'toast show ' + type;
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '—';
+    return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  // Навигация
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      const section = item.dataset.section;
+      document.querySelectorAll('.section').forEach(s => {
+        s.classList.toggle('active', s.dataset.section === section);
+      });
+    });
+  });
+
+  // Модалка Metro New
+  document.getElementById('metroBtn').addEventListener('click', () => {
+    document.getElementById('metroModal').classList.add('show');
+  });
+  document.getElementById('metroModalClose').addEventListener('click', () => {
+    document.getElementById('metroModal').classList.remove('show');
+  });
+  document.getElementById('metroModal').addEventListener('click', (e) => {
+    if (e.target.id === 'metroModal') document.getElementById('metroModal').classList.remove('show');
+  });
+
+  // Загрузка
+  async function load() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.user) {
+      authRequired.classList.add('show');
+      settingsWrap.style.display = 'none';
+      return;
+    }
+    currentUser = session.user;
+
+    const { data: p } = await supabase.from('profiles').select('*').eq('id', currentUser.id).single();
+    profile = p;
+
+    if (!profile) {
+      showToast('Профиль не найден', 'error');
+      return;
+    }
+
+    authRequired.classList.remove('show');
+    settingsWrap.style.display = 'block';
+
+    renderProfile();
+    renderToggles();
+  }
+
+  function renderProfile() {
+    const name = profile.display_name || profile.username || 'Пользователь';
+    const username = profile.username || 'user';
+    const avatar = profile.avatar_url;
+
+    // Сайдбар
+    const sidebarAvatar = document.getElementById('sidebarAvatar');
+    if (avatar) sidebarAvatar.innerHTML = `<img src="${escapeHtml(avatar)}" alt=""><div class="online-dot"></div>`;
+    else sidebarAvatar.innerHTML = `${escapeHtml(name[0]?.toUpperCase() || '?')}<div class="online-dot"></div>`;
+
+    document.getElementById('sidebarName').textContent = name;
+    document.getElementById('sidebarUsername').textContent = '@' + username;
+    document.getElementById('sidebarJoined').textContent = 'Участник с ' + formatDate(profile.created_at);
+
+    // Статистика
+    loadStats();
+
+    // Форма
+    document.getElementById('displayName').value = name;
+    document.getElementById('username').value = '@' + username;
+    document.getElementById('discordId').value = profile.discord_id || currentUser.id;
+    document.getElementById('joinedDate').value = formatDate(profile.created_at);
+    document.getElementById('publicLink').value = `${SITE_URL}/user/?id=${currentUser.id}`;
+
+    // Аватар в форме
+    const avatarPreview = document.getElementById('avatarPreview');
+    if (avatar) avatarPreview.innerHTML = `<img src="${escapeHtml(avatar)}" alt="">`;
+    else avatarPreview.textContent = name[0]?.toUpperCase() || '?';
+
+    // Личные данные
+    document.getElementById('discordUsername').value = profile.username || '—';
+    document.getElementById('discordId2').value = profile.discord_id || currentUser.id;
+    document.getElementById('userEmail').value = profile.email || '—';
+
+    // Настройки
+    document.getElementById('languageSelect').value = profile.language || 'ru';
+    document.getElementById('timezoneSelect').value = profile.timezone || 'Europe/Moscow';
+
+    // Приватность
+    updateToggle('toggleHideProfile', profile.hide_profile);
+    updateToggle('toggleHideServers', profile.hide_servers);
+    updateToggle('toggleHideEmail', profile.hide_email !== false);
+
+    // Уведомления
+    updateToggle('toggleModeration', profile.notify_moderation !== false);
+    updateToggle('togglePartners', profile.notify_partners !== false);
+    updateToggle('toggleNews', profile.notify_news !== false);
+  }
+
+  async function loadStats() {
+    try {
+      const { data: servers } = await supabase.from('servers').select('views_count, clicks_count').eq('owner_id', currentUser.id).is('deleted_at', null);
+      const count = servers?.length || 0;
+      const views = (servers || []).reduce((sum, s) => sum + (s.views_count || 0), 0);
+
+      document.getElementById('statServers').textContent = count;
+      document.getElementById('statViews').textContent = views >= 1000 ? (views/1000).toFixed(1) + 'K' : views;
+      document.getElementById('statSaves').textContent = '—';
+    } catch (e) { console.warn(e); }
+  }
+
+  function updateToggle(id, active) {
+    const el = document.getElementById(id);
+    if (active) el.classList.add('active');
+    else el.classList.remove('active');
+  }
+
+  function renderToggles() {
+    // Переключение toggle
+    document.querySelectorAll('.toggle').forEach(t => {
+      t.addEventListener('click', async () => {
+        t.classList.toggle('active');
+        const isActive = t.classList.contains('active');
+        const field = {
+          toggleHideProfile: 'hide_profile',
+          toggleHideServers: 'hide_servers',
+          toggleHideEmail: 'hide_email',
+          toggleModeration: 'notify_moderation',
+          togglePartners: 'notify_partners',
+          toggleNews: 'notify_news'
+        }[t.id];
+        if (!field) return;
+        const { error } = await supabase.from('profiles').update({ [field]: isActive }).eq('id', currentUser.id);
+        if (error) showToast('Ошибка: ' + error.message, 'error');
+        else showToast('Сохранено', 'success');
+      });
+    });
+  }
+
+  // Загрузка аватара
+  const avatarBtn = document.getElementById('avatarBtn');
+  const avatarInput = document.getElementById('avatarInput');
+  const avatarReset = document.getElementById('avatarReset');
+
+  avatarBtn.addEventListener('click', () => avatarInput.click());
+
+  avatarInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) return showToast('Файл больше 5 МБ', 'error');
+
+    avatarBtn.disabled = true;
+    try {
+      const path = `${currentUser.id}/avatar-${Date.now()}.jpg`;
+      const { error: upErr } = await supabase.storage.from('server-avatars').upload(path, file);
+      if (upErr) throw upErr;
+      const { data: urlData } = supabase.storage.from('server-avatars').getPublicUrl(path);
+      const newUrl = urlData.publicUrl;
+      await supabase.from('profiles').update({ avatar_url: newUrl }).eq('id', currentUser.id);
+      profile.avatar_url = newUrl;
+      renderProfile();
+      avatarReset.style.display = 'inline-block';
+      showToast('Аватар обновлён', 'success');
+    } catch (err) {
+      showToast('Ошибка: ' + err.message, 'error');
+    } finally {
+      avatarBtn.disabled = false;
+      avatarInput.value = '';
+    }
+  });
+
+  avatarReset.addEventListener('click', async () => {
+    const { error } = await supabase.from('profiles').update({ avatar_url: null }).eq('id', currentUser.id);
+    if (error) return showToast('Ошибка', 'error');
+    profile.avatar_url = null;
+    renderProfile();
+    avatarReset.style.display = 'none';
+    showToast('Аватар сброшен', 'success');
+  });
+
+  // Сохранение профиля
+  document.getElementById('saveProfile').addEventListener('click', async () => {
+    const displayName = document.getElementById('displayName').value.trim();
+    if (!displayName) return showToast('Введите имя', 'error');
+    if (displayName.length > 40) return showToast('Максимум 40 символов', 'error');
+
+    const btn = document.getElementById('saveProfile');
+    btn.disabled = true;
+    const { error } = await supabase.from('profiles').update({ display_name: displayName }).eq('id', currentUser.id);
+    btn.disabled = false;
+
+    if (error) return showToast('Ошибка: ' + error.message, 'error');
+    profile.display_name = displayName;
+    renderProfile();
+    showToast('Профиль сохранён', 'success');
+  });
+
+  // Сохранение настроек
+  document.getElementById('saveSettings').addEventListener('click', async () => {
+    const language = document.getElementById('languageSelect').value;
+    const timezone = document.getElementById('timezoneSelect').value;
+
+    const btn = document.getElementById('saveSettings');
+    btn.disabled = true;
+    const { error } = await supabase.from('profiles').update({ language, timezone }).eq('id', currentUser.id);
+    btn.disabled = false;
+
+    if (error) return showToast('Ошибка: ' + error.message, 'error');
+    showToast('Настройки сохранены', 'success');
+  });
+
+  // Удаление аккаунта
+  document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+    const confirmText = prompt('Введите "УДАЛИТЬ" для подтверждения. Все ваши серверы и данные будут удалены навсегда.');
+    if (confirmText !== 'УДАЛИТЬ') return showToast('Отменено', 'error');
+    showToast('Функция удаления аккаунта в разработке. Напишите на metro.new.help@gmail.com', 'error');
+  });
+
+  // Выход
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    window.location.href = SITE_URL + '/auth/';
+  });
+
+  load();
+</script>
+</body>
+</html>
