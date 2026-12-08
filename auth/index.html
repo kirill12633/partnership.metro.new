@@ -1,195 +1,609 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Аккаунт — Metro New Partnership</title>
+<title>Вход — Metro New Partnership</title>
 <link rel="icon" type="image/png" href="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f7f7f8">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --bg: #fafafa; --bg-2: #fff; --border: #e8e8ef;
-    --text: #0f0f1a; --dim: #6b6b80; --dim-2: #9a9ab0;
-    --accent: #6366f1; --accent-2: #8b5cf6; --accent-soft: #eef0ff;
-    --shadow-md: 0 4px 16px rgba(15,15,26,.06);
-    --shadow-lg: 0 12px 40px rgba(15,15,26,.08);
+  :root, [data-theme="light"] {
+    --bg: #f7f7f8; --bg-2: #ffffff; --card: rgba(255,255,255,.85);
+    --border: #e4e4e7; --border-hover: #d4d4d8;
+    --text: #0a0a0a; --dim: #6b6b70; --dim-2: #9a9aa0;
+    --accent: #111111; --accent-text: #ffffff; --accent-soft: #ebebee;
+    --danger: #dc2626; --success: #16a34a; --warning: #d97706;
+    --shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,.08);
     --font: 'Inter', system-ui, sans-serif;
+    --glass: rgba(255,255,255,.7);
+    --glass-border: rgba(255,255,255,.5);
   }
+  [data-theme="dark"] {
+    --bg: #0a0a0a; --bg-2: #111111; --card: rgba(20,20,20,.85);
+    --border: #232323; --border-hover: #333333;
+    --text: #f4f4f4; --dim: #9a9a9a; --dim-2: #6b6b6b;
+    --accent: #f4f4f4; --accent-text: #0a0a0a; --accent-soft: #1a1a1a;
+    --danger: #ef4444; --success: #22c55e; --warning: #f59e0b;
+    --shadow: 0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.4);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,.6);
+    --glass: rgba(20,20,20,.7);
+    --glass-border: rgba(255,255,255,.08);
+  }
+  html, body { height: 100%; overflow: hidden; }
   body {
-    font-family: var(--font); background: var(--bg); color: var(--text);
-    min-height: 100vh; display: grid; place-items: center; padding: 20px;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
     -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(circle at 15% 20%, rgba(99,102,241,.10), transparent 45%),
-      radial-gradient(circle at 85% 80%, rgba(139,92,246,.10), transparent 45%);
+    transition: background .3s, color .3s;
+    position: relative;
   }
-  .box {
-    width: 100%; max-width: 440px; background: var(--bg-2);
-    border: 1px solid var(--border); border-radius: 22px;
-    padding: 40px 32px; box-shadow: var(--shadow-lg); text-align: center;
-    animation: fadeUp .5s ease;
+
+  /* ===== АНИМИРОВАННЫЙ ФОН ===== */
+  .bg-blobs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
   }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-  .logo { width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 22px; overflow: hidden; box-shadow: var(--shadow-md); }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .5;
+    will-change: transform;
+  }
+  .blob-1 { width: 400px; height: 400px; background: #8b5cf6; top: -100px; left: -100px; animation: float1 18s ease-in-out infinite; }
+  .blob-2 { width: 350px; height: 350px; background: #6366f1; bottom: -100px; right: -100px; animation: float2 22s ease-in-out infinite; }
+  .blob-3 { width: 300px; height: 300px; background: #ec4899; top: 40%; left: 40%; animation: float3 20s ease-in-out infinite; opacity: .3; }
+  @keyframes float1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(60px,80px) scale(1.1)} }
+  @keyframes float2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-60px,-80px) scale(1.15)} }
+  @keyframes float3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,-60px) scale(1.05)} }
+
+  [data-theme="light"] .blob { opacity: .3; }
+
+  /* ===== ТЕМА ===== */
+  .theme-toggle {
+    position: fixed;
+    top: 20px; right: 20px;
+    z-index: 100;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--text);
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: all .25s;
+    box-shadow: var(--shadow);
+  }
+  .theme-toggle:hover { border-color: var(--border-hover); transform: scale(1.05) rotate(15deg); }
+  .theme-toggle svg { width: 20px; height: 20px; }
+
+  /* ===== КОНТЕЙНЕР ===== */
+  .container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+
+  /* ===== КАРТОЧКА ===== */
+  .card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--glass);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 40px 32px;
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp .6s cubic-bezier(.32,.72,0,1);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Логотип с пульсацией */
+  .logo-wrap {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .logo {
+    width: 80px; height: 80px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 auto 16px;
+    position: relative;
+    animation: pulse-glow 2.5s ease-in-out infinite;
+  }
   .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  h1 { font-size: 23px; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
-  .sub { font-size: 14px; color: var(--dim); line-height: 1.55; margin-bottom: 28px; }
-  .btn-discord {
-    width: 100%; padding: 15px 24px; border-radius: 12px; border: none;
-    background: #5865f2; color: #fff; font-size: 15px; font-weight: 600;
-    cursor: pointer; font-family: inherit; display: flex; align-items: center;
-    justify-content: center; gap: 10px; transition: all .25s;
-    box-shadow: 0 4px 20px rgba(88,101,242,.3);
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(139,92,246,.4), 0 8px 32px rgba(139,92,246,.2); }
+    50% { box-shadow: 0 0 0 12px rgba(139,92,246,0), 0 8px 32px rgba(139,92,246,.4); }
   }
-  .btn-discord:hover { background: #4752c4; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(88,101,242,.4); }
-  .btn-discord svg { width: 20px; height: 20px; }
-  .spinner { width: 20px; height: 20px; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; display: none; }
+  h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    line-height: 1.15;
+  }
+  .sub {
+    font-size: 14px;
+    color: var(--dim);
+    line-height: 1.55;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  /* ===== ВХОД ===== */
+  .login-view { display: block; }
+  .profile-view { display: none; }
+  .profile-view.show { display: block; }
+  .login-view.hide { display: none; }
+
+  .btn-discord {
+    width: 100%;
+    padding: 15px 24px;
+    border-radius: 12px;
+    border: none;
+    background: #5865f2;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all .25s;
+    box-shadow: 0 4px 20px rgba(88,101,242,.35);
+    margin-bottom: 16px;
+  }
+  .btn-discord:hover { background: #4752c4; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(88,101,242,.5); }
+  .btn-discord:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+  .btn-discord svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    display: none;
+  }
   @keyframes spin { to { transform: rotate(360deg); } }
   .loading .spinner { display: block; }
   .loading .btn-text { display: none; }
-  .note { font-size: 12px; color: var(--dim-2); margin-top: 22px; line-height: 1.5; }
-  .note a { color: var(--accent); text-decoration: none; }
-  .error { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; border-radius: 10px; padding: 12px 14px; font-size: 13px; margin-bottom: 20px; display: none; text-align: left; line-height: 1.5; }
+
+  /* Ошибка */
+  .error {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: var(--danger);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    display: none;
+  }
+  [data-theme="dark"] .error { background: rgba(239,68,68,.1); border-color: rgba(239,68,68,.3); }
   .error.show { display: block; }
-  .loading-screen { display: none; padding: 40px 0; }
-  .loading-screen.show { display: block; }
-  .loading-spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px; }
-  .loading-text { font-size: 14px; color: var(--dim); }
-  .profile { display: none; }
-  .profile.show { display: block; }
-  .greeting { font-size: 15px; color: var(--dim); margin-bottom: 6px; }
-  .greeting strong { color: var(--text); }
-  h1.profile-title { margin-bottom: 28px; }
-  .avatar-wrap { position: relative; width: 96px; height: 96px; margin: 0 auto 18px; }
-  .avatar-big { width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: var(--accent-soft); box-shadow: var(--shadow-md); }
-  .avatar-big img { width: 100%; height: 100%; object-fit: cover; }
-  .badge-verified {
-    position: absolute; bottom: -4px; right: -4px;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: #5865f2; border: 3px solid var(--bg-2);
-    display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 700;
+  .error button {
+    margin-top: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--danger);
+    background: transparent;
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
   }
-  .username { font-size: 20px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 4px; }
-  .discord-id { font-size: 12px; color: var(--dim-2); font-family: ui-monospace, monospace; margin-bottom: 6px; }
-  .joined { font-size: 12px; color: var(--dim); margin-bottom: 24px; }
-  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
-  .info-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: left; }
-  .info-item .label { font-size: 11px; color: var(--dim-2); text-transform: uppercase; letter-spacing: .6px; font-weight: 600; margin-bottom: 5px; }
-  .info-item .value { font-size: 14px; font-weight: 700; }
-  .actions { display: flex; flex-direction: column; gap: 10px; }
+
+  .note {
+    font-size: 12px;
+    color: var(--dim-2);
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+  .note a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--text); }
+
+  /* ===== ПРОФИЛЬ ===== */
+  .profile-top {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .avatar {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 16px;
+    background: var(--accent-soft);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 36px;
+    border: 3px solid var(--card);
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .online-dot {
+    position: absolute;
+    bottom: 4px; right: 4px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--success);
+    border: 3px solid var(--card);
+  }
+  .profile-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    margin-bottom: 4px;
+  }
+  .profile-id {
+    font-size: 12px;
+    color: var(--dim-2);
+    font-family: ui-monospace, monospace;
+    margin-bottom: 12px;
+  }
+  .profile-badges {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .badge.owner { background: rgba(139,92,246,.15); color: #8b5cf6; border: 1px solid rgba(139,92,246,.3); }
+  .badge.admin { background: rgba(220,38,38,.15); color: var(--danger); border: 1px solid rgba(220,38,38,.3); }
+  .badge.member { background: var(--accent-soft); color: var(--dim); border: 1px solid var(--border); }
+  [data-theme="dark"] .badge.owner { color: #a78bfa; }
+
+  .profile-joined {
+    font-size: 13px;
+    color: var(--dim);
+    margin-bottom: 24px;
+  }
+
+  /* Кнопки профиля */
+  .profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
   .btn-action {
-    padding: 13px 20px; border-radius: 11px; border: 1px solid var(--border);
-    background: var(--bg-2); color: var(--text); font-size: 14px; font-weight: 600;
-    cursor: pointer; font-family: inherit; text-decoration: none;
-    display: block; transition: all .2s; text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .2s;
+    text-decoration: none;
+    text-align: left;
   }
-  .btn-action:hover { border-color: var(--accent); color: var(--accent); }
-  .btn-action.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .btn-action.primary:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
-  .btn-action.danger { color: #dc2626; }
-  .btn-action.danger:hover { border-color: #dc2626; background: #fef2f2; }
-  .back { display: inline-block; margin-top: 22px; font-size: 13px; color: var(--dim); text-decoration: none; }
-  .back:hover { color: var(--accent); }
-  .email-hint { font-size: 11px; color: var(--dim-2); background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 8px 12px; margin-top: 16px; line-height: 1.45; }
+  .btn-action:hover { border-color: var(--border-hover); background: var(--accent-soft); transform: translateX(2px); }
+  .btn-action.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  .btn-action.primary:hover { opacity: .85; }
+  .btn-action.danger { color: var(--danger); }
+  .btn-action.danger:hover { background: #fef2f2; border-color: #fecaca; }
+  .btn-action svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* ===== «МЫ УЗНАЛИ ОТ ВАС» ===== */
+  .info-block {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  .info-block h3 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--dim-2);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .info-block h3 svg { width: 14px; height: 14px; }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-row:first-of-type { padding-top: 0; }
+  .info-row-label { color: var(--dim); flex-shrink: 0; }
+  .info-row-value {
+    font-weight: 600;
+    text-align: right;
+    word-break: break-word;
+    min-width: 0;
+  }
+  .info-row-value.masked {
+    font-family: ui-monospace, monospace;
+    color: var(--dim-2);
+    letter-spacing: 1px;
+  }
+
+  .hide-email-btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .hide-email-btn:hover { border-color: var(--border-hover); background: var(--bg-2); }
+  .hide-email-btn svg { width: 14px; height: 14px; }
+
+  /* ===== АДАПТАЦИЯ ===== */
+  @media (max-width: 520px) {
+    .container { padding: 0; }
+    .card {
+      max-width: 100%;
+      border-radius: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 32px 24px;
+      border: none;
+      background: var(--bg);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .theme-toggle { top: 16px; right: 16px; width: 40px; height: 40px; }
+    h1 { font-size: 22px; }
+    .logo { width: 64px; height: 64px; }
+    .avatar { width: 80px; height: 80px; font-size: 30px; }
+    .blob { filter: blur(100px); }
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    transition: transform .3s;
+    z-index: 200;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: var(--danger); color: #fff; }
+  .toast.success { background: var(--success); color: #fff; }
 </style>
 </head>
 <body>
-<div class="box">
 
-  <div class="logo"><img src="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png" alt="Metro New"></div>
+<!-- ТЕМА -->
+<button class="theme-toggle" id="themeToggle" title="Переключить тему">
+  <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+  </svg>
+</button>
 
-  <div id="loadingScreen" class="loading-screen">
-    <div class="loading-spinner"></div>
-    <div class="loading-text">Завершаем вход...</div>
-  </div>
-
-  <div id="loginView" style="display:none">
-    <h1>Вход в аккаунт</h1>
-    <p class="sub">Войди через Discord, чтобы управлять своим профилем. Каталог доступен и без входа.</p>
-    <div class="error" id="errorBox"></div>
-    <button class="btn-discord" id="loginBtn">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0016.3 3l-.2.4c1.5.4 2.9 1.1 4.1 2.1a16.4 16.4 0 00-12.4 0c1.2-1 2.6-1.7 4.1-2.1L12 3c-1.4 0-2.8.2-4 .5A19.8 19.8 0 003.7 4.4C1.3 8.1.3 11.9.4 15.7a19.9 19.9 0 006 3c.5-.7.9-1.4 1.2-2.2-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0012 0l.5.4c-.6.4-1.3.7-2 1 .3.8.7 1.5 1.2 2.2a19.8 19.8 0 006-3c.2-4.4-1.2-8.1-4.2-11.3zM8.7 13.5c-.8 0-1.5-.7-1.5-1.6 0-.9.7-1.6 1.5-1.6.8 0 1.5.7 1.5 1.6 0 .9-.7 1.6-1.5 1.6zm6.6 0c-.8 0-1.5-.7-1.5-1.6 0-.9.7-1.6 1.5-1.6.8 0 1.5.7 1.5 1.6 0 .9-.7 1.6-1.5 1.6z"/></svg>
-      <span class="btn-text">Войти через Discord</span>
-      <div class="spinner"></div>
-    </button>
-    <p class="note">Продолжая, ты соглашаешься с <a href="https://kirill12633.github.io/partnership.metro.new/terms/">пользовательским соглашением</a> и <a href="https://kirill12633.github.io/partnership.metro.new/privacy/">политикой конфиденциальности</a>.</p>
-    <a class="back" href="https://kirill12633.github.io/partnership.metro.new/">← Вернуться в каталог</a>
-  </div>
-
-  <div id="profileView" class="profile">
-    <div class="greeting" id="greeting">Добрый день</div>
-    <h1 class="profile-title">Твой аккаунт</h1>
-    <div class="avatar-wrap">
-      <div class="avatar-big" id="userAvatar"></div>
-      <div class="badge-verified" title="Discord подтверждён">✓</div>
-    </div>
-    <div class="username" id="userName">—</div>
-    <div class="discord-id" id="userDiscordId">—</div>
-    <div class="joined" id="userJoined">—</div>
-    <div class="info-grid">
-      <div class="info-item">
-        <div class="label">Способ входа</div>
-        <div class="value">Discord</div>
-      </div>
-      <div class="info-item">
-        <div class="label">Статус</div>
-        <div class="value" id="userStatus">Активен</div>
-      </div>
-    </div>
-    <div class="actions">
-      <a class="btn-action primary" href="https://kirill12633.github.io/partnership.metro.new/dashboard/">Мои серверы</a>
-      <a class="btn-action" href="https://kirill12633.github.io/partnership.metro.new/add/">Добавить сервер</a>
-      <a class="btn-action" href="https://kirill12633.github.io/partnership.metro.new/">Открыть каталог</a>
-      <button class="btn-action danger" id="logoutBtn">Выйти из аккаунта</button>
-    </div>
-    <div class="email-hint">
-      📧 Email из Discord не отображается на сайте. Он хранится только для служебных целей администрации.
-    </div>
-    <a class="back" href="https://kirill12633.github.io/partnership.metro.new/">← На главную</a>
-  </div>
-
+<!-- ФОН -->
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
 </div>
+
+<div class="container">
+  <div class="card">
+
+    <!-- ЛОГО -->
+    <div class="logo-wrap">
+      <div class="logo"><img src="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png" alt="Metro New"></div>
+    </div>
+
+    <!-- ВХОД -->
+    <div class="login-view" id="loginView">
+      <h1 style="text-align:center">Вход в аккаунт</h1>
+      <p class="sub" style="text-align:center;margin-bottom:28px">Войди через Discord, чтобы управлять профилем и серверами. Каталог доступен и без входа.</p>
+
+      <div class="error" id="errorBox"></div>
+
+      <button class="btn-discord" id="loginBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0016.3 3l-.2.4c1.5.4 2.9 1.1 4.1 2.1a16.4 16.4 0 00-12.4 0c1.2-1 2.6-1.7 4.1-2.1L12 3c-1.4 0-2.8.2-4 .5A19.8 19.8 0 003.7 4.4C1.3 8.1.3 11.9.4 15.7a19.9 19.9 0 006 3c.5-.7.9-1.4 1.2-2.2-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0012 0l.5.4c-.6.4-1.3.7-2 1 .3.8.7 1.5 1.2 2.2a19.8 19.8 0 006-3c.2-4.4-1.2-8.1-4.2-11.3zM8.7 13.5c-.8 0-1.5-.7-1.5-1.6 0-.9.7-1.6 1.5-1.6.8 0 1.5.7 1.5 1.6 0 .9-.7 1.6-1.5 1.6zm6.6 0c-.8 0-1.5-.7-1.5-1.6 0-.9.7-1.6 1.5-1.6.8 0 1.5.7 1.5 1.6 0 .9-.7 1.6-1.5 1.6z"/></svg>
+        <span class="btn-text">Войти через Discord</span>
+        <div class="spinner"></div>
+      </button>
+
+      <p class="note">Продолжая, ты соглашаешься с <a href="https://kirill12633.github.io/partnership.metro.new/terms/">соглашением</a> и <a href="https://kirill12633.github.io/partnership.metro.new/privacy/">политикой конфиденциальности</a>.</p>
+      <a class="back-link" href="https://kirill12633.github.io/partnership.metro.new/">← Вернуться в каталог</a>
+    </div>
+
+    <!-- ПРОФИЛЬ -->
+    <div class="profile-view" id="profileView">
+      <div class="profile-top">
+        <div class="avatar" id="avatar"><div class="online-dot"></div></div>
+        <div class="profile-name" id="profileName">—</div>
+        <div class="profile-id" id="profileId">—</div>
+        <div class="profile-badges" id="profileBadges"></div>
+        <div class="profile-joined" id="profileJoined">—</div>
+      </div>
+
+      <!-- МЫ УЗНАЛИ ОТ ВАС -->
+      <div class="info-block">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Мы узнали от вас
+        </h3>
+        <div class="info-row">
+          <span class="info-row-label">Ник</span>
+          <span class="info-row-value" id="infoUsername">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">Discord ID</span>
+          <span class="info-row-value" id="infoDiscordId">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">Аватар</span>
+          <span class="info-row-value" id="infoAvatar">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">Почта</span>
+          <span class="info-row-value masked" id="infoEmail">—</span>
+        </div>
+        <button class="hide-email-btn" id="hideEmailBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          <span id="hideEmailText">Скрыть почту</span>
+        </button>
+      </div>
+
+      <!-- КНОПКИ -->
+      <div class="profile-actions">
+        <a class="btn-action primary" href="https://kirill12633.github.io/partnership.metro.new/dashboard/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Мои серверы
+        </a>
+        <a class="btn-action" href="https://kirill12633.github.io/partnership.metro.new/settings/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 008 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 8a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Настройки
+        </a>
+        <a class="btn-action" href="https://kirill12633.github.io/partnership.metro.new/add/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Добавить сервер
+        </a>
+        <a class="btn-action" href="https://kirill12633.github.io/partnership.metro.new/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Открыть каталог
+        </a>
+        <button class="btn-action danger" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Выйти из аккаунта
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script type="module">
   const SUPABASE_URL = 'https://bwuozoqhdklbucjqmydj.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_UjwfHz_j8SSpkqaTpqR87w_HSlswxaQ';
+  const SITE_URL = 'https://kirill12633.github.io/partnership.metro.new';
 
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
   const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: {
-      detectSessionInUrl: true,
-      persistSession: true,
-      autoRefreshToken: true,
-      flowType: 'implicit'
-    }
+    auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, flowType: 'implicit' }
   });
 
-  const loadingScreen = document.getElementById('loadingScreen');
+  // ===== ТЕМА =====
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const savedTheme = localStorage.getItem('metro_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeIcon(savedTheme);
+
+  function updateThemeIcon(theme) {
+    if (theme === 'dark') {
+      themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+    } else {
+      themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+    }
+  }
+
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('metro_theme', next);
+    updateThemeIcon(next);
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#0a0a0a' : '#f7f7f8');
+  });
+
+  // ===== ЭЛЕМЕНТЫ =====
   const loginView = document.getElementById('loginView');
   const profileView = document.getElementById('profileView');
   const loginBtn = document.getElementById('loginBtn');
   const errorBox = document.getElementById('errorBox');
+  const toast = document.getElementById('toast');
 
-  const params = new URLSearchParams(location.search);
-  const err = params.get('error');
-  if (err) {
-    const map = {
-      access_denied: 'Вы отменили вход через Discord. Попробуйте снова.',
-      redirect_uri_mismatch: 'Настройки входа временно недоступны.',
-      server_error: 'Ошибка на стороне Discord.'
-    };
-    errorBox.textContent = map[err] || 'Не удалось войти: ' + (params.get('error_description') || err);
-    errorBox.classList.add('show');
+  let currentUser = null;
+  let profile = null;
+  let serverCount = 0;
+
+  function showToast(msg, type = '') {
+    toast.textContent = msg;
+    toast.className = 'toast show ' + type;
+    setTimeout(() => toast.classList.remove('show'), 2500);
   }
 
-  function getGreeting() {
-    const h = new Date().getHours();
-    if (h >= 5 && h < 12) return 'Доброе утро';
-    if (h >= 12 && h < 18) return 'Добрый день';
-    if (h >= 18 && h < 23) return 'Добрый вечер';
-    return 'Доброй ночи';
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   }
 
   function formatDate(iso) {
@@ -197,18 +611,53 @@
     return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
-  function showScreen(name) {
-    loadingScreen.classList.remove('show');
-    loginView.style.display = 'none';
-    profileView.classList.remove('show');
-    if (name === 'loading') loadingScreen.classList.add('show');
-    if (name === 'login') loginView.style.display = 'block';
-    if (name === 'profile') profileView.classList.add('show');
+  // ===== ОШИБКИ =====
+  const params = new URLSearchParams(location.search);
+  const err = params.get('error');
+  const errDesc = params.get('error_description');
+
+  if (err) {
+    const errorMap = {
+      redirect_uri_mismatch: 'Настройки входа временно недоступны. Сообщите администратору.',
+      access_denied: 'Вы отменили вход через Discord.',
+      server_error: 'Ошибка на стороне Discord. Попробуйте позже.',
+      temporarily_unavailable: 'Discord временно недоступен. Попробуйте через минуту.',
+      invalid_request: 'Неверный запрос. Обновите страницу и попробуйте снова.'
+    };
+    const msg = errorMap[err] || ('Не удалось войти: ' + (errDesc || err));
+    errorBox.innerHTML = `
+      ${escapeHtml(msg)}
+      <br><button onclick="location.href=location.pathname">Попробовать снова</button>
+    `;
+    errorBox.classList.add('show');
+    if (err === 'access_denied') {
+      setTimeout(() => location.href = location.pathname, 3000);
+    }
   }
 
+  // Сеть
+  window.addEventListener('offline', () => {
+    errorBox.textContent = 'Нет соединения. Проверьте интернет.';
+    errorBox.classList.add('show');
+  });
+  window.addEventListener('online', () => {
+    errorBox.classList.remove('show');
+  });
+
+  // ===== ВХОД =====
   loginBtn.addEventListener('click', async () => {
     loginBtn.classList.add('loading');
+    loginBtn.disabled = true;
     errorBox.classList.remove('show');
+
+    if (!navigator.onLine) {
+      errorBox.textContent = 'Нет соединения. Проверьте интернет.';
+      errorBox.classList.add('show');
+      loginBtn.classList.remove('loading');
+      loginBtn.disabled = false;
+      return;
+    }
+
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'discord',
       options: {
@@ -216,77 +665,188 @@
         scopes: 'identify guilds'
       }
     });
+
     if (error) {
       errorBox.textContent = 'Не удалось подключиться к Discord: ' + error.message;
       errorBox.classList.add('show');
       loginBtn.classList.remove('loading');
+      loginBtn.disabled = false;
     }
   });
 
-  async function loadProfile(user) {
-    const { data: profile } = await supabase
-      .from('profiles_public')
-      .select('username, avatar_url, discord_id, created_at')
-      .eq('id', user.id)
+  // ===== ЗАГРУЗКА ПРОФИЛЯ =====
+  async function loadProfile() {
+    const { data: { session } } = await supabase.auth.getSession();
+
+    if (!session?.user) {
+      loginView.style.display = 'block';
+      profileView.classList.remove('show');
+      return;
+    }
+
+    currentUser = session.user;
+
+    const { data: p } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', currentUser.id)
       .single();
 
-    const name = profile?.username || user.user_metadata?.full_name || 'Пользователь';
-    const avatar = profile?.avatar_url || user.user_metadata?.avatar_url || 'https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png';
-    const discordId = profile?.discord_id || user.user_metadata?.provider_id || user.id.slice(0, 8);
-    const joined = profile?.created_at || user.created_at;
+    profile = p;
 
-    document.getElementById('greeting').innerHTML =
-      `${getGreeting()}, <strong>${escapeHtml(name)}</strong>`;
-    document.getElementById('userAvatar').innerHTML = `<img src="${avatar}" alt="">`;
-    document.getElementById('userName').textContent = name;
-    document.getElementById('userDiscordId').textContent = 'Discord ID: ' + discordId;
-    document.getElementById('userJoined').textContent = 'С нами с ' + formatDate(joined);
+    if (!profile) {
+      loginView.style.display = 'block';
+      profileView.classList.remove('show');
+      return;
+    }
 
-    showScreen('profile');
+    // Считаем серверы
+    const { data: servers } = await supabase
+      .from('servers')
+      .select('id, moderation_status')
+      .eq('owner_id', currentUser.id)
+      .is('deleted_at', null);
+
+    serverCount = servers?.length || 0;
+    const approvedCount = servers?.filter(s => s.moderation_status === 'approved').length || 0;
+
+    // Проверка на админа
+    let isAdmin = false;
+    try {
+      const { data: isAdminResult } = await supabase.rpc('is_admin');
+      isAdmin = isAdminResult === true;
+    } catch {}
+
+    renderProfile(approvedCount, isAdmin);
   }
 
-  document.getElementById('logoutBtn').addEventListener('click', async () => {
-    await supabase.auth.signOut();
-    location.href = window.location.pathname;
+  function renderProfile(approvedCount, isAdmin) {
+    const name = profile.display_name || profile.username || 'Пользователь';
+    const username = profile.username || 'user';
+    const avatar = profile.avatar_url;
+
+    // Аватар
+    const avatarEl = document.getElementById('avatar');
+    if (avatar) avatarEl.innerHTML = `<img src="${escapeHtml(avatar)}" alt=""><div class="online-dot"></div>`;
+    else avatarEl.innerHTML = `${escapeHtml(name[0]?.toUpperCase() || '?')}<div class="online-dot"></div>`;
+
+    // Имя, ID
+    document.getElementById('profileName').textContent = name;
+    document.getElementById('profileId').textContent = 'Discord ID: ' + (profile.discord_id || currentUser.id);
+
+    // Бейджи
+    const badges = [];
+    if (isAdmin) badges.push('<span class="badge admin">🛡️ Админ</span>');
+    if (approvedCount > 0) badges.push(`<span class="badge owner">✦ Владелец ${approvedCount} серв.</span>`);
+    if (!badges.length) badges.push('<span class="badge member">Участник</span>');
+    document.getElementById('profileBadges').innerHTML = badges.join('');
+
+    // Дата
+    document.getElementById('profileJoined').textContent = 'С нами с ' + formatDate(profile.created_at);
+
+    // «Мы узнали от вас»
+    document.getElementById('infoUsername').textContent = username;
+    document.getElementById('infoDiscordId').textContent = profile.discord_id || currentUser.id;
+    document.getElementById('infoAvatar').textContent = avatar ? 'Загружен из Discord' : 'Нет';
+
+    // Email — маскируем или показываем
+    const email = profile.email;
+    const hideEmail = profile.hide_email !== false;
+    const emailEl = document.getElementById('infoEmail');
+
+    if (email) {
+      if (hideEmail) {
+        // Маскируем: kir***@gmail.com
+        const [local, domain] = email.split('@');
+        const masked = local.slice(0, 3) + '***@' + domain;
+        emailEl.textContent = masked;
+        document.getElementById('hideEmailText').textContent = 'Показать почту';
+      } else {
+        emailEl.textContent = email;
+        document.getElementById('hideEmailText').textContent = 'Скрыть почту';
+      }
+    } else {
+      emailEl.textContent = 'Не получена';
+    }
+
+    // Переключение отображения
+    loginView.style.display = 'none';
+    profileView.classList.add('show');
+  }
+
+  // ===== СКРЫТЬ/ПОКАЗАТЬ ПОЧТУ =====
+  document.getElementById('hideEmailBtn').addEventListener('click', async () => {
+    if (!profile || !currentUser) return;
+    const newValue = !(profile.hide_email !== false);
+    const { error } = await supabase
+      .from('profiles')
+      .update({ hide_email: newValue })
+      .eq('id', currentUser.id);
+
+    if (error) return showToast('Ошибка: ' + error.message, 'error');
+
+    profile.hide_email = newValue;
+    // Перерисовываем
+    const { data: servers } = await supabase
+      .from('servers').select('id, moderation_status').eq('owner_id', currentUser.id).is('deleted_at', null);
+    const approvedCount = servers?.filter(s => s.moderation_status === 'approved').length || 0;
+    let isAdmin = false;
+    try {
+      const { data: isAdminResult } = await supabase.rpc('is_admin');
+      isAdmin = isAdminResult === true;
+    } catch {}
+    renderProfile(approvedCount, isAdmin);
+    showToast(newValue ? 'Почта скрыта' : 'Почта показана', 'success');
   });
 
-  function escapeHtml(s) {
-    return String(s || '').replace(/[&<>"']/g, c => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-    }[c]));
-  }
+  // ===== ВЫХОД =====
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    showToast('Вы вышли из аккаунта', 'success');
+    setTimeout(() => location.reload(), 500);
+  });
 
+  // ===== СТАРТ =====
   async function init() {
     const hash = location.hash || '';
     const query = location.search || '';
     const hasToken = hash.includes('access_token') || query.includes('code=');
 
-    if (hasToken) showScreen('loading');
+    if (hasToken) {
+      // Показываем «загрузка» пока токен обрабатывается
+      loginBtn.classList.add('loading');
+    }
 
     const { data: { session } } = await supabase.auth.getSession();
 
     if (session?.user) {
-      await loadProfile(session.user);
+      await loadProfile();
       if (hasToken) history.replaceState(null, '', window.location.pathname);
       return;
     }
 
     if (hasToken) {
+      // Токен был, но сессия не создалась — устарел
       history.replaceState(null, '', window.location.pathname);
       errorBox.textContent = 'Сессия устарела. Войдите заново через Discord.';
       errorBox.classList.add('show');
     }
-    showScreen('login');
+
+    loginView.style.display = 'block';
+    profileView.classList.remove('show');
   }
 
   supabase.auth.onAuthStateChange(async (event, session) => {
     if (event === 'SIGNED_IN' && session?.user) {
-      await loadProfile(session.user);
+      await loadProfile();
       if (location.hash.includes('access_token') || location.search.includes('code=')) {
         history.replaceState(null, '', window.location.pathname);
       }
     }
-    if (event === 'SIGNED_OUT') showScreen('login');
+    if (event === 'SIGNED_OUT') {
+      loginView.style.display = 'block';
+      profileView.classList.remove('show');
+    }
   });
 
   init();
