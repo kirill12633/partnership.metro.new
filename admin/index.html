@@ -27,6 +27,7 @@
     --danger: #ef4444; --success: #22c55e; --warning: #f59e0b;
     --shadow: 0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.4);
     --shadow-lg: 0 4px 12px rgba(0,0,0,.4), 0 16px 48px rgba(0,0,0,.6);
+    --font: 'Inter', system-ui, sans-serif;
   }
   body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -175,6 +176,90 @@
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.success { background: var(--success); color: #fff; }
   .toast.error { background: var(--danger); color: #fff; }
+
+  /* ===== ГРАФИК ===== */
+  .chart-container { display: flex; align-items: flex-end; gap: 3px; height: 200px; padding: 10px 0; border-bottom: 1px solid var(--border); margin-bottom: 12px; overflow-x: auto; }
+  .chart-bar { flex: 1; min-width: 10px; display: flex; flex-direction: column-reverse; gap: 1px; position: relative; cursor: pointer; transition: opacity .2s; height: 100%; justify-content: flex-start; }
+  .chart-bar:hover { opacity: .7; }
+  .chart-bar-seg { width: 100%; border-radius: 2px; transition: height .3s; }
+  .chart-bar-seg.approved { background: var(--success); }
+  .chart-bar-seg.pending { background: var(--warning); }
+  .chart-bar-seg.rejected { background: var(--danger); }
+  .chart-bar-tooltip {
+    position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: var(--bg); padding: 6px 10px; border-radius: 6px;
+    font-size: 11px; white-space: nowrap; opacity: 0; pointer-events: none;
+    transition: opacity .2s; z-index: 10; margin-bottom: 6px;
+  }
+  .chart-bar:hover .chart-bar-tooltip { opacity: 1; }
+  .chart-legend { display: flex; gap: 16px; font-size: 12px; color: var(--dim); flex-wrap: wrap; }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+  /* ===== ЛОГИ МОДЕРАЦИИ ===== */
+  .log-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 14px;
+    transition: all .2s;
+  }
+  .log-item:hover { border-color: var(--border-hover); }
+  .log-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: grid; place-items: center; font-size: 16px; flex-shrink: 0;
+  }
+  .log-icon.approved { background: rgba(34,197,94,.12); color: var(--success); }
+  .log-icon.rejected { background: rgba(239,68,68,.12); color: var(--danger); }
+  .log-icon.deleted { background: rgba(107,107,112,.12); color: var(--dim); }
+  .log-icon.edited { background: rgba(245,158,11,.12); color: var(--warning); }
+  .log-body { flex: 1; min-width: 0; }
+  .log-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .log-meta { font-size: 12px; color: var(--dim); line-height: 1.5; }
+  .log-reason { font-size: 12px; color: var(--danger); margin-top: 6px; padding: 6px 10px; background: #fef2f2; border-radius: 6px; }
+
+  /* ===== ТОП ВЛАДЕЛЬЦЕВ ===== */
+  .owner-row {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 8px; display: flex; align-items: center; gap: 14px;
+    transition: all .2s;
+  }
+  .owner-row:hover { border-color: var(--border-hover); }
+  .owner-rank {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--accent-soft); color: var(--text);
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; flex-shrink: 0;
+  }
+  .owner-rank.top-1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0a0a0a; }
+  .owner-rank.top-2 { background: linear-gradient(135deg, #d1d5db, #9ca3af); color: #0a0a0a; }
+  .owner-rank.top-3 { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; }
+  .owner-avatar-row {
+    width: 40px; height: 40px; border-radius: 50%;
+    overflow: hidden; background: var(--accent-soft);
+    display: grid; place-items: center; font-weight: 700; font-size: 16px; flex-shrink: 0;
+  }
+  .owner-avatar-row img { width: 100%; height: 100%; object-fit: cover; }
+  .owner-info-row { flex: 1; min-width: 0; }
+  .owner-name-row { font-size: 14px; font-weight: 700; }
+  .owner-meta-row { font-size: 12px; color: var(--dim); margin-top: 2px; }
+  .owner-count {
+    text-align: right; flex-shrink: 0;
+  }
+  .owner-count-num { font-size: 20px; font-weight: 800; letter-spacing: -.5px; }
+  .owner-count-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .5px; }
+
+  /* ===== КАТЕГОРИИ ===== */
+  .category-row {
+    display: flex; align-items: center; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .category-row:last-child { border-bottom: none; }
+  .category-name { font-size: 14px; font-weight: 600; width: 120px; flex-shrink: 0; }
+  .category-bar-wrap { flex: 1; background: var(--bg); border-radius: 6px; height: 24px; overflow: hidden; position: relative; }
+  .category-bar { height: 100%; background: var(--accent); border-radius: 6px; transition: width .5s; min-width: 2px; }
+  .category-count { font-size: 13px; font-weight: 700; width: 60px; text-align: right; flex-shrink: 0; }
+  .category-members { font-size: 11px; color: var(--dim); width: 100px; text-align: right; flex-shrink: 0; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
 </style>
 </head>
 <body>
@@ -257,23 +342,81 @@
       <button class="tab" data-tab="trash">Корзина</button>
       <button class="tab" data-tab="all">Все</button>
       <button class="tab" data-tab="requests">📩 Запросы данных <span class="count" id="countRequests">0</span></button>
+      <button class="tab" data-tab="stats">📊 Аналитика</button>
+      <button class="tab" data-tab="modlog">📜 Логи модерации</button>
+      <button class="tab" data-tab="owners">👑 Топ владельцев</button>
     </div>
 
-    <div class="bulk-bar" id="bulkBar">
-      <span class="bulk-text" id="bulkText">Выбрано: 0</span>
-      <button class="bulk-btn approve" id="bulkApprove">✓ Одобрить выбранные</button>
-      <button class="bulk-btn reject" id="bulkReject">✕ Отклонить выбранные</button>
-      <button class="bulk-btn clear" id="bulkClear">✕ Снять выбор</button>
+    <!-- ===== КАТАЛОГ СЕРВЕРОВ ===== -->
+    <div id="catalogPanel">
+      <div class="bulk-bar" id="bulkBar">
+        <span class="bulk-text" id="bulkText">Выбрано: 0</span>
+        <button class="bulk-btn approve" id="bulkApprove">✓ Одобрить выбранные</button>
+        <button class="bulk-btn reject" id="bulkReject">✕ Отклонить выбранные</button>
+        <button class="bulk-btn clear" id="bulkClear">✕ Снять выбор</button>
+      </div>
+
+      <div id="serverList" class="server-list"></div>
+      <div id="emptyState" class="empty-state" style="display:none">
+        <div class="icon">✅</div>
+        <h2 id="emptyTitle">Очередь пуста</h2>
+        <p id="emptyText">Нет серверов, требующих модерации.</p>
+      </div>
+      <div class="pagination" id="pagination"></div>
     </div>
 
-    <div id="serverList" class="server-list"></div>
-    <div id="emptyState" class="empty-state" style="display:none">
-      <div class="icon">✅</div>
-      <h2 id="emptyTitle">Очередь пуста</h2>
-      <p id="emptyText">Нет серверов, требующих модерации.</p>
+    <!-- ===== ЗАПРОСЫ ДАННЫХ ===== -->
+    <div id="requestsPanel" style="display:none">
+      <div id="requestsList"></div>
     </div>
 
-    <div class="pagination" id="pagination"></div>
+    <!-- ===== АНАЛИТИКА ===== -->
+    <div id="statsPanel" style="display:none">
+      <div class="stats" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom: 24px">
+        <div class="stat">
+          <div class="stat-num" id="statAvgModeration">—</div>
+          <div class="stat-label">Ср. время модерации</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statTotalAdded">—</div>
+          <div class="stat-label">Добавлено за 30 дней</div>
+        </div>
+        <div class="stat approved">
+          <div class="stat-num" id="statTotalApproved">—</div>
+          <div class="stat-label">Одобрено</div>
+        </div>
+        <div class="stat rejected">
+          <div class="stat-num" id="statTotalRejected">—</div>
+          <div class="stat-label">Отклонено</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📈 Активность по дням (30 дней)</h3>
+        <div class="chart-container" id="dailyChart"></div>
+        <div class="chart-legend">
+          <span><span class="dot" style="background:var(--success)"></span>Одобрено</span>
+          <span><span class="dot" style="background:var(--warning)"></span>В ожидании</span>
+          <span><span class="dot" style="background:var(--danger)"></span>Отклонено</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📁 Популярные категории</h3>
+        <div id="categoryStats"></div>
+      </div>
+    </div>
+
+    <!-- ===== ЛОГИ МОДЕРАЦИИ ===== -->
+    <div id="modlogPanel" style="display:none">
+      <div id="modlogList"></div>
+    </div>
+
+    <!-- ===== ТОП ВЛАДЕЛЬЦЕВ ===== -->
+    <div id="ownersPanel" style="display:none">
+      <div id="ownersList"></div>
+    </div>
+
   </div>
 
 </div>
@@ -318,14 +461,14 @@
 <div class="modal-overlay" id="importModal">
   <div class="modal" style="max-width:640px">
     <h3>Импорт серверов из JSON</h3>
-    <p class="hint">Загрузи JSON-файл со списком серверов. Каждый сервер должен содержать: name, description, category, language, members, invite_link.</p>
+    <p class="hint">Загрузи JSON-файл со списком серверов. Каждый сервер должен содержать: name, description, category, language, members.</p>
     <div class="field">
       <label>JSON-файл</label>
       <input type="file" id="importFile" accept=".json,application/json">
     </div>
     <div class="field">
       <label>Или вставь JSON вручную</label>
-      <textarea id="importText" placeholder='[{"name":"Metro New","description":"...","category":"Игры","language":"ru","members":1000,"invite_link":"https://discord.gg/..."}]' style="min-height:180px;font-family:monospace;font-size:12px"></textarea>
+      <textarea id="importText" placeholder='[{"name":"Metro New","description":"...","category":"Игры","language":"ru","members":1000}]' style="min-height:180px;font-family:monospace;font-size:12px"></textarea>
     </div>
     <div class="field">
       <label class="checkbox-chip" id="importApprovedChip">
@@ -368,6 +511,11 @@
   const authRequired = document.getElementById('authRequired');
   const noAccess = document.getElementById('noAccess');
   const adminWrap = document.getElementById('adminWrap');
+  const catalogPanel = document.getElementById('catalogPanel');
+  const requestsPanel = document.getElementById('requestsPanel');
+  const statsPanel = document.getElementById('statsPanel');
+  const modlogPanel = document.getElementById('modlogPanel');
+  const ownersPanel = document.getElementById('ownersPanel');
   const serverList = document.getElementById('serverList');
   const emptyState = document.getElementById('emptyState');
   const emptyTitle = document.getElementById('emptyTitle');
@@ -403,7 +551,12 @@
     return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
-  // ===== Проверка админа =====
+  function formatDateTime(iso) {
+    if (!iso) return '—';
+    return new Date(iso).toLocaleString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  // ===== ПРОВЕРКА АДМИНА =====
   async function checkAdmin() {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session?.user) {
@@ -415,15 +568,14 @@
 
     let isAdmin = false;
     try {
-      const { data: rpcResult, error: rpcErr } = await supabase.rpc('is_admin');
-      if (!rpcErr && rpcResult === true) isAdmin = true;
+      const { data: rpcResult } = await supabase.rpc('is_admin');
+      if (rpcResult === true) isAdmin = true;
     } catch (e) { console.warn(e); }
 
     if (!isAdmin) {
       try {
-        const { data: adminRow, error: adminErr } = await supabase
-          .from('admins').select('user_id').eq('user_id', currentUser.id).maybeSingle();
-        if (!adminErr && adminRow) isAdmin = true;
+        const { data: adminRow } = await supabase.from('admins').select('user_id').eq('user_id', currentUser.id).maybeSingle();
+        if (adminRow) isAdmin = true;
       } catch (e) { console.warn(e); }
     }
 
@@ -440,7 +592,7 @@
     await loadDataRequestsCount();
   }
 
-  // ===== Загрузка серверов =====
+  // ===== ЗАГРУЗКА СЕРВЕРОВ =====
   async function loadServers() {
     serverList.innerHTML = '<div style="text-align:center;padding:40px;color:var(--dim)">Загрузка...</div>';
 
@@ -499,7 +651,7 @@
     if (currentVal) select.value = currentVal;
   }
 
-  // ===== Фильтрация =====
+  // ===== ФИЛЬТРАЦИЯ =====
   function applyFilters() {
     let result = allServers.filter(s => {
       if (currentTab === 'pending') return !s.deleted_at && s.moderation_status === 'pending';
@@ -536,7 +688,7 @@
     render();
   }
 
-  // ===== Рендер серверов =====
+  // ===== РЕНДЕР СЕРВЕРОВ =====
   function render() {
     if (!filteredServers.length) {
       serverList.innerHTML = '';
@@ -671,7 +823,6 @@
     html += `<span class="page-info">${filteredServers.length} серверов</span>`;
 
     pag.innerHTML = html;
-
     pag.querySelectorAll('[data-page]').forEach(btn => {
       btn.addEventListener('click', () => {
         currentPage = parseInt(btn.dataset.page);
@@ -718,7 +869,7 @@
     }
   }
 
-  // Массовые действия
+  // ===== МАССОВЫЕ ДЕЙСТВИЯ =====
   document.getElementById('bulkClear').addEventListener('click', () => {
     selectedIds.clear();
     render();
@@ -732,9 +883,7 @@
     let ok = 0, errors = 0;
     for (const id of selectedIds) {
       try {
-        const { error } = await supabase.rpc('moderate_server', {
-          server_id_input: id, new_status: 'approved', note: null
-        });
+        const { error } = await supabase.rpc('moderate_server', { server_id_input: id, new_status: 'approved', note: null });
         if (!error) ok++;
         else {
           const { error: updateErr } = await supabase.from('servers').update({ moderation_status: 'approved', moderation_note: null }).eq('id', id);
@@ -757,9 +906,7 @@
     let ok = 0, errors = 0;
     for (const id of selectedIds) {
       try {
-        const { error } = await supabase.rpc('moderate_server', {
-          server_id_input: id, new_status: 'rejected', note: reason
-        });
+        const { error } = await supabase.rpc('moderate_server', { server_id_input: id, new_status: 'rejected', note: reason });
         if (!error) ok++;
         else {
           const { error: updateErr } = await supabase.from('servers').update({ moderation_status: 'rejected', moderation_note: reason }).eq('id', id);
@@ -773,13 +920,11 @@
     await loadServers();
   });
 
-  // Действия
+  // ===== ДЕЙСТВИЯ =====
   async function approveServer(id) {
     let ok = false;
     try {
-      const { error } = await supabase.rpc('moderate_server', {
-        server_id_input: id, new_status: 'approved', note: null
-      });
+      const { error } = await supabase.rpc('moderate_server', { server_id_input: id, new_status: 'approved', note: null });
       if (!error) ok = true;
     } catch (e) { console.warn(e); }
 
@@ -816,9 +961,7 @@
     btn.disabled = true;
     let ok = false;
     try {
-      const { error } = await supabase.rpc('moderate_server', {
-        server_id_input: rejectingServer.id, new_status: 'rejected', note: reason
-      });
+      const { error } = await supabase.rpc('moderate_server', { server_id_input: rejectingServer.id, new_status: 'rejected', note: reason });
       if (!error) ok = true;
     } catch (e) { console.warn(e); }
     if (!ok) {
@@ -855,22 +998,40 @@
     await loadServers();
   });
 
-  // Табы
+  // ===== ТАБЫ =====
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
       currentTab = tab.dataset.tab;
       selectedIds.clear();
+
+      catalogPanel.style.display = 'none';
+      requestsPanel.style.display = 'none';
+      statsPanel.style.display = 'none';
+      modlogPanel.style.display = 'none';
+      ownersPanel.style.display = 'none';
+
       if (currentTab === 'requests') {
+        requestsPanel.style.display = 'block';
         loadDataRequests();
+      } else if (currentTab === 'stats') {
+        statsPanel.style.display = 'block';
+        loadStats();
+      } else if (currentTab === 'modlog') {
+        modlogPanel.style.display = 'block';
+        loadModlog();
+      } else if (currentTab === 'owners') {
+        ownersPanel.style.display = 'block';
+        loadTopOwners();
       } else {
+        catalogPanel.style.display = 'block';
         applyFilters();
       }
     });
   });
 
-  // Поиск и фильтры
+  // ===== ПОИСК И ФИЛЬТРЫ =====
   let searchDebounce;
   document.getElementById('adminSearch').addEventListener('input', (e) => {
     currentSearch = e.target.value.trim();
@@ -897,10 +1058,8 @@
   }
 
   async function loadDataRequests() {
-    serverList.innerHTML = '<div style="text-align:center;padding:40px;color:var(--dim)">Загрузка запросов...</div>';
-    emptyState.style.display = 'none';
-    document.getElementById('pagination').innerHTML = '';
-    document.getElementById('bulkBar').classList.remove('show');
+    requestsList = document.getElementById('requestsList');
+    requestsList.innerHTML = '<div style="text-align:center;padding:40px;color:var(--dim)">Загрузка...</div>';
 
     const { data, error } = await supabase
       .from('data_requests')
@@ -908,7 +1067,7 @@
       .order('created_at', { ascending: false });
 
     if (error) {
-      serverList.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><h2>Ошибка</h2><p>${escapeHtml(error.message)}</p></div>`;
+      requestsList.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><h2>Ошибка</h2><p>${escapeHtml(error.message)}</p></div>`;
       return;
     }
 
@@ -917,10 +1076,7 @@
     document.getElementById('countRequests').textContent = pending;
 
     if (!requests.length) {
-      serverList.innerHTML = '';
-      emptyState.style.display = 'block';
-      emptyTitle.textContent = 'Запросов нет';
-      emptyText.textContent = 'Пока никто не запрашивал свои данные.';
+      requestsList.innerHTML = '<div class="empty-state"><div class="icon">📭</div><h2>Запросов нет</h2><p>Пока никто не запрашивал свои данные.</p></div>';
       return;
     }
 
@@ -931,7 +1087,7 @@
       rejected: { label: '❌ Отклонено', class: 'rejected' }
     };
 
-    serverList.innerHTML = requests.map(r => {
+    requestsList.innerHTML = requests.map(r => {
       const st = statusMap[r.status] || { label: r.status, class: 'pending' };
       const username = r.profiles_public?.username || 'Пользователь';
       const discordId = r.profiles_public?.discord_id || r.user_id.slice(0, 8);
@@ -939,9 +1095,7 @@
         <button class="action-btn approve" data-req-action="complete" data-req-id="${r.id}">✅ Готово</button>
         <button class="action-btn reject" data-req-action="reject" data-req-id="${r.id}">❌ Отклонить</button>
         ${r.status === 'pending' ? `<button class="action-btn" data-req-action="process" data-req-id="${r.id}">🔄 В работу</button>` : ''}
-      ` : `
-        <span style="font-size:12px;color:var(--dim)">Обработан ${r.processed_at ? formatDate(r.processed_at) : '—'}</span>
-      `;
+      ` : `<span style="font-size:12px;color:var(--dim)">Обработан ${r.processed_at ? formatDate(r.processed_at) : '—'}</span>`;
 
       return `
         <div class="server-card">
@@ -954,7 +1108,7 @@
               </div>
               <div class="server-desc">
                 <strong>${escapeHtml(username)}</strong> · Discord ID: ${escapeHtml(discordId)}<br>
-                Запрошен: ${formatDate(r.created_at)}
+                Запрошен: ${formatDateTime(r.created_at)}
                 ${r.admin_note ? `<br><em>Заметка: ${escapeHtml(r.admin_note)}</em>` : ''}
               </div>
               <div class="server-actions">${actions}</div>
@@ -964,7 +1118,7 @@
       `;
     }).join('');
 
-    serverList.querySelectorAll('[data-req-action]').forEach(btn => {
+    requestsList.querySelectorAll('[data-req-action]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const action = btn.dataset.reqAction;
         const id = parseInt(btn.dataset.reqId);
@@ -982,17 +1136,180 @@
   }
 
   async function processRequest(id, status, note) {
-    const { error } = await supabase.rpc('process_data_request', {
-      request_id: id,
-      new_status: status,
-      note: note
-    });
+    const { error } = await supabase.rpc('process_data_request', { request_id: id, new_status: status, note: note });
     if (error) return showToast('Ошибка: ' + error.message, 'error');
     showToast('Запрос обновлён', 'success');
     await loadDataRequests();
   }
 
-  // ===== JSON-ИМПОРТ =====
+  // ===== АНАЛИТИКА =====
+  async function loadStats() {
+    document.getElementById('statAvgModeration').textContent = '—';
+    document.getElementById('statTotalAdded').textContent = '—';
+    document.getElementById('statTotalApproved').textContent = '—';
+    document.getElementById('statTotalRejected').textContent = '—';
+    document.getElementById('dailyChart').innerHTML = '<div style="text-align:center;color:var(--dim);width:100%;padding:40px 0">Загрузка...</div>';
+    document.getElementById('categoryStats').innerHTML = '<div style="text-align:center;color:var(--dim);padding:20px 0">Загрузка...</div>';
+
+    // Среднее время модерации
+    try {
+      const { data } = await supabase.rpc('get_moderation_time');
+      if (data && data[0]) {
+        const avg = data[0].avg_hours;
+        document.getElementById('statAvgModeration').textContent = avg ? avg + ' ч' : '—';
+      }
+    } catch (e) { console.warn(e); }
+
+    // Статистика по дням
+    try {
+      const { data } = await supabase.rpc('get_daily_stats', { days_input: 30 });
+      const days = data || [];
+      let totalAdded = 0, totalApproved = 0, totalRejected = 0;
+      days.forEach(d => {
+        totalAdded += parseInt(d.added) || 0;
+        totalApproved += parseInt(d.approved) || 0;
+        totalRejected += parseInt(d.rejected) || 0;
+      });
+      document.getElementById('statTotalAdded').textContent = totalAdded;
+      document.getElementById('statTotalApproved').textContent = totalApproved;
+      document.getElementById('statTotalRejected').textContent = totalRejected;
+
+      // График
+      const max = Math.max(...days.map(d => (parseInt(d.added) || 0)), 1);
+      const chart = document.getElementById('dailyChart');
+      chart.innerHTML = days.map(d => {
+        const added = parseInt(d.added) || 0;
+        const approved = parseInt(d.approved) || 0;
+        const rejected = parseInt(d.rejected) || 0;
+        const pending = added - approved - rejected;
+        const h = (v) => Math.max(1, Math.round((v / max) * 160));
+        return `
+          <div class="chart-bar">
+            <div class="chart-bar-tooltip">${d.day}: +${added} (${approved}✓ ${rejected}✕)</div>
+            ${approved > 0 ? `<div class="chart-bar-seg approved" style="height:${h(approved)}px"></div>` : ''}
+            ${pending > 0 ? `<div class="chart-bar-seg pending" style="height:${h(pending)}px"></div>` : ''}
+            ${rejected > 0 ? `<div class="chart-bar-seg rejected" style="height:${h(rejected)}px"></div>` : ''}
+          </div>
+        `;
+      }).join('');
+    } catch (e) { console.warn(e); }
+
+    // Категории
+    try {
+      const { data } = await supabase.rpc('get_category_stats');
+      const cats = data || [];
+      if (!cats.length) {
+        document.getElementById('categoryStats').innerHTML = '<div style="text-align:center;color:var(--dim);padding:20px 0">Нет данных</div>';
+      } else {
+        const maxCount = Math.max(...cats.map(c => parseInt(c.server_count) || 0), 1);
+        document.getElementById('categoryStats').innerHTML = cats.map(c => `
+          <div class="category-row">
+            <div class="category-name">${escapeHtml(c.category)}</div>
+            <div class="category-bar-wrap">
+              <div class="category-bar" style="width:${((parseInt(c.server_count) || 0) / maxCount) * 100}%"></div>
+            </div>
+            <div class="category-count">${c.server_count}</div>
+            <div class="category-members">👥 ${parseInt(c.total_members || 0).toLocaleString('ru-RU')}</div>
+          </div>
+        `).join('');
+      }
+    } catch (e) { console.warn(e); }
+  }
+
+  // ===== ЛОГИ МОДЕРАЦИИ =====
+  async function loadModlog() {
+    const modlogList = document.getElementById('modlogList');
+    modlogList.innerHTML = '<div style="text-align:center;padding:40px;color:var(--dim)">Загрузка...</div>';
+
+    const { data, error } = await supabase
+      .from('moderation_log')
+      .select('*, profiles_public(username), servers(name)')
+      .order('created_at', { ascending: false })
+      .limit(100);
+
+    if (error) {
+      modlogList.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><h2>Ошибка</h2><p>${escapeHtml(error.message)}</p></div>`;
+      return;
+    }
+
+    if (!data || !data.length) {
+      modlogList.innerHTML = '<div class="empty-state"><div class="icon">📜</div><h2>Логов нет</h2><p>Пока не было действий модерации.</p></div>';
+      return;
+    }
+
+    const actionMap = {
+      approved: { icon: '✓', label: 'Одобрил', class: 'approved' },
+      rejected: { icon: '✕', label: 'Отклонил', class: 'rejected' },
+      deleted: { icon: '🗑', label: 'Удалил', class: 'deleted' },
+      restored: { icon: '↩', label: 'Восстановил', class: 'approved' },
+      edited: { icon: '✎', label: 'Изменил', class: 'edited' }
+    };
+
+    modlogList.innerHTML = data.map(log => {
+      const action = actionMap[log.action] || { icon: '•', label: log.action, class: 'edited' };
+      const adminName = log.profiles_public?.username || 'Админ';
+      const serverName = log.servers?.name || `#${log.server_id}`;
+      return `
+        <div class="log-item">
+          <div class="log-icon ${action.class}">${action.icon}</div>
+          <div class="log-body">
+            <div class="log-title">
+              <strong>${escapeHtml(adminName)}</strong> ${action.label} сервер
+              <strong>"${escapeHtml(serverName)}"</strong>
+            </div>
+            <div class="log-meta">${formatDateTime(log.created_at)}</div>
+            ${log.reason ? `<div class="log-reason">${escapeHtml(log.reason)}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ===== ТОП ВЛАДЕЛЬЦЕВ =====
+  async function loadTopOwners() {
+    const ownersList = document.getElementById('ownersList');
+    ownersList.innerHTML = '<div style="text-align:center;padding:40px;color:var(--dim)">Загрузка...</div>';
+
+    const { data, error } = await supabase.rpc('get_top_owners', { limit_input: 20 });
+
+    if (error) {
+      ownersList.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><h2>Ошибка</h2><p>${escapeHtml(error.message)}</p></div>`;
+      return;
+    }
+
+    if (!data || !data.length) {
+      ownersList.innerHTML = '<div class="empty-state"><div class="icon">👑</div><h2>Нет владельцев</h2><p>Пока никто не добавил сервер.</p></div>';
+      return;
+    }
+
+    ownersList.innerHTML = data.map((o, i) => {
+      const rank = i + 1;
+      const rankClass = rank === 1 ? 'top-1' : rank === 2 ? 'top-2' : rank === 3 ? 'top-3' : '';
+      const avatar = o.avatar_url
+        ? `<img src="${escapeHtml(o.avatar_url)}" alt="">`
+        : escapeHtml((o.username || '?')[0].toUpperCase());
+      return `
+        <div class="owner-row">
+          <div class="owner-rank ${rankClass}">${rank}</div>
+          <div class="owner-avatar-row">${avatar}</div>
+          <div class="owner-info-row">
+            <div class="owner-name-row">${escapeHtml(o.username || 'Пользователь')}</div>
+            <div class="owner-meta-row">ID: ${escapeHtml(o.owner_id.slice(0, 8))}...</div>
+          </div>
+          <div class="owner-count">
+            <div class="owner-count-num">${o.server_count}</div>
+            <div class="owner-count-label">серверов</div>
+          </div>
+          <div class="owner-count" style="margin-left:16px">
+            <div class="owner-count-num" style="font-size:16px">${parseInt(o.total_members || 0).toLocaleString('ru-RU')}</div>
+            <div class="owner-count-label">участников</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ===== ИМПОРТ JSON =====
   document.getElementById('importBtn').addEventListener('click', () => {
     document.getElementById('importModal').classList.add('show');
   });
@@ -1072,11 +1389,11 @@
         members: parseInt(s.members) || 0,
         invite_link: s.invite_link || null,
         avatar_url: s.avatar_url || null,
-        gallery: s.gallery || null,
+        gallery: s.gallery && s.gallery.length ? s.gallery : null,
         partner_min_members: s.partner_min_members || null,
         partner_min_online: s.partner_min_online || null,
-        partner_categories: s.partner_categories || null,
-        partner_conditions: s.partner_conditions || null,
+        partner_categories: s.partner_categories && s.partner_categories.length ? s.partner_categories : null,
+        partner_conditions: s.partner_conditions && s.partner_conditions.length ? s.partner_conditions : null,
         partner_notes: s.partner_notes || null,
         is_nsfw: s.is_nsfw || false,
         owner_id: currentUser.id,
@@ -1084,31 +1401,47 @@
         moderation_status: approved ? 'approved' : 'pending'
       };
 
-      const { data: server, error } = await supabase.from('servers').insert(serverData).select('id').single();
-      if (error) { errors++; continue; }
+      try {
+        const { error } = await supabase.from('servers').insert(serverData);
+        if (error) { errors++; continue; }
 
-      if (s.tags && Array.isArray(s.tags)) {
-        for (const tagName of s.tags) {
-          const t = String(tagName).trim().toLowerCase();
-          if (!t) continue;
-          const { data: existingTag } = await supabase.from('tags').select('id').eq('name', t).maybeSingle();
-          let tagId = existingTag?.id;
-          if (!tagId) {
-            const { data: newTag } = await supabase.from('tags').insert({ name: t }).select('id').single();
-            tagId = newTag?.id;
+        if (s.tags && Array.isArray(s.tags)) {
+          for (const tagName of s.tags) {
+            const t = String(tagName).trim().toLowerCase();
+            if (!t) continue;
+            const { data: existingTag } = await supabase.from('tags').select('id').eq('name', t).maybeSingle();
+            let tagId = existingTag?.id;
+            if (!tagId) {
+              const { data: newTag } = await supabase.from('tags').insert({ name: t }).select('id').single();
+              tagId = newTag?.id;
+            }
+            if (tagId) {
+              const { data: insertedServer } = await supabase
+                .from('servers').select('id')
+                .eq('owner_id', currentUser.id).eq('name', s.name)
+                .order('created_at', { ascending: false }).limit(1).single();
+              if (insertedServer) {
+                await supabase.from('server_tags').insert({ server_id: insertedServer.id, tag_id: tagId });
+              }
+            }
           }
-          if (tagId) await supabase.from('server_tags').insert({ server_id: server.id, tag_id: tagId });
         }
-      }
 
-      if (s.contacts && Array.isArray(s.contacts)) {
-        const contactsData = s.contacts
-          .filter(c => c.contact_type && c.contact_value)
-          .map(c => ({ server_id: server.id, contact_type: c.contact_type, contact_value: c.contact_value }));
-        if (contactsData.length) await supabase.from('partnership_contacts').insert(contactsData);
-      }
+        if (s.contacts && Array.isArray(s.contacts)) {
+          const { data: insertedServer } = await supabase
+            .from('servers').select('id')
+            .eq('owner_id', currentUser.id).eq('name', s.name)
+            .order('created_at', { ascending: false }).limit(1).single();
+          if (insertedServer) {
+            const contactsData = s.contacts
+              .filter(c => c.contact_type && c.contact_value)
+              .map(c => ({ server_id: insertedServer.id, contact_type: c.contact_type, contact_value: c.contact_value }));
+            if (contactsData.length) await supabase.from('partnership_contacts').insert(contactsData);
+          }
+        }
 
-      imported++;
+        imported++;
+      } catch { errors++; }
     }
 
     btn.disabled = false;
