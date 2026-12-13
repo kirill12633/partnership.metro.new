@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Блог — Metro New Partnership</title>
+<link rel="icon" type="image/png" href="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Гайды по Discord-серверам: как найти партнёров, как оформить сервер, как продвигать сообщество.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root, [data-theme="light"] {
+    --bg: #f7f7f8; --card: #fff; --border: #e4e4e7;
+    --text: #0a0a0a; --dim: #6b6b70; --accent: #111;
+    --shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  [data-theme="dark"] {
+    --bg: #0a0a0a; --card: #141414; --border: #232323;
+    --text: #f4f4f4; --dim: #9a9a9a; --accent: #f4f4f4;
+    --shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 32px 20px 80px; transition: background .3s, color .3s; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; text-decoration: none; color: var(--text); }
+  .logo-mark { width: 28px; height: 28px; border-radius: 7px; overflow: hidden; }
+  .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+  .back-link { font-size: 13px; color: var(--dim); text-decoration: none; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); }
+  .back-link:hover { color: var(--text); }
+  h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -1.5px; margin-bottom: 12px; }
+  .sub { font-size: 15px; color: var(--dim); margin-bottom: 40px; line-height: 1.6; }
+  .articles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .article-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px; text-decoration: none; color: var(--text);
+    transition: all .25s; box-shadow: var(--shadow);
+  }
+  .article-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .article-tag { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 700; display: inline-block; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .5px; }
+  .article-card h2 { font-size: 19px; font-weight: 800; letter-spacing: -.3px; margin-bottom: 10px; line-height: 1.3; }
+  .article-card p { font-size: 13.5px; color: var(--dim); line-height: 1.6; }
+  .article-meta { font-size: 12px; color: var(--dim); margin-top: 16px; }
+  .footer-note { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <a class="logo" href="https://kirill12633.github.io/partnership.metro.new/">
+      <div class="logo-mark"><img src="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png" alt="Metro New"></div>
+      Metro New Partnership
+    </a>
+    <a class="back-link" href="https://kirill12633.github.io/partnership.metro.new/">← На главную</a>
+  </div>
+
+  <h1>Блог</h1>
+  <p class="sub">Гайды по Discord-серверам: как найти партнёров, как оформить сервер, как продвигать сообщество.</p>
+
+  <div class="articles">
+    <a class="article-card" href="https://kirill12633.github.io/partnership.metro.new/blog/find-partners/">
+      <span class="article-tag">Гайд</span>
+      <h2>Как найти партнёров для Discord-сервера</h2>
+      <p>Пошаговое руководство: где искать, как писать, что предлагать, как не получить бан.</p>
+      <div class="article-meta">📖 8 мин чтения</div>
+    </a>
+    <a class="article-card" href="https://kirill12633.github.io/partnership.metro.new/blog/server-design/">
+      <span class="article-tag">Гайд</span>
+      <h2>10 советов по оформлению сервера</h2>
+      <p>Иконка, баннер, описание, каналы, роли — что сделать, чтобы сервер выглядел дорого и его добавляли.</p>
+      <div class="article-meta">📖 6 мин чтения</div>
+    </a>
+  </div>
+
+  <div class="footer-note">
+    © 2026 Metro New Partnership. Все права защищены.
+  </div>
+</div>
+</body>
+</html>
