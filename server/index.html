@@ -51,7 +51,6 @@
   .theme-btn:hover { border-color: var(--border-hover); background: var(--accent-soft); }
   .theme-btn svg { width: 16px; height: 16px; }
 
-  /* Загрузка / ошибка */
   .loading-state, .error-state { text-align: center; padding: 80px 24px; }
   .loading-spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--text); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -61,51 +60,16 @@
   .error-state h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
   .error-state a { display: inline-block; margin-top: 20px; padding: 13px 26px; border-radius: 10px; background: var(--accent); color: var(--accent-text); font-size: 14px; font-weight: 600; text-decoration: none; }
 
-  /* Обложка */
-  .banner {
-    position: relative;
-    height: 220px;
-    border-radius: 20px 20px 0 0;
-    overflow: hidden;
-    background: linear-gradient(135deg, #2d1b4e 0%, #1a1a2e 100%);
-    margin-bottom: -40px;
-    animation: fadeUp .5s ease;
-  }
+  .banner { position: relative; height: 220px; border-radius: 20px 20px 0 0; overflow: hidden; background: linear-gradient(135deg, #2d1b4e 0%, #1a1a2e 100%); margin-bottom: -40px; animation: fadeUp .5s ease; }
   .banner img { width: 100%; height: 100%; object-fit: cover; }
-  .banner::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(10,10,10,.2) 0%, rgba(10,10,10,.5) 100%);
-  }
-  @media (max-width: 600px) { .banner { height: 150px; border-radius: 16px 16px 0 0; } }
+  .banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.2) 0%, rgba(10,10,10,.5) 100%); }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Шапка сервера */
-  .server-hero {
-    position: relative; z-index: 2;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 0 0 20px 20px; padding: 0 32px 32px;
-    box-shadow: var(--shadow); margin-bottom: 20px;
-    animation: fadeUp .5s ease .05s both;
-  }
-  @media (max-width: 600px) { .server-hero { padding: 0 20px 24px; } }
+  .server-hero { position: relative; z-index: 2; background: var(--card); border: 1px solid var(--border); border-radius: 0 0 20px 20px; padding: 0 32px 32px; box-shadow: var(--shadow); margin-bottom: 20px; animation: fadeUp .5s ease .05s both; }
 
   .hero-top { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 20px; }
-  .hero-avatar {
-    width: 100px; height: 100px; border-radius: 22px;
-    overflow: hidden; background: var(--card);
-    border: 4px solid var(--card);
-    display: grid; place-items: center;
-    color: var(--text); font-weight: 800; font-size: 40px;
-    flex-shrink: 0;
-    box-shadow: var(--shadow-lg);
-    position: relative; z-index: 3;
-    margin-top: -50px;
-  }
-  @media (max-width: 600px) { .hero-avatar { width: 80px; height: 80px; font-size: 32px; margin-top: -40px; } }
+  .hero-avatar { width: 100px; height: 100px; border-radius: 22px; overflow: hidden; background: var(--card); border: 4px solid var(--card); display: grid; place-items: center; color: var(--text); font-weight: 800; font-size: 40px; flex-shrink: 0; box-shadow: var(--shadow-lg); position: relative; z-index: 3; margin-top: -50px; }
   .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
   .hero-info { flex: 1; min-width: 220px; padding-top: 16px; }
@@ -136,9 +100,7 @@
   .btn-share.active { color: var(--danger); border-color: var(--danger); }
   .btn-share.active svg { fill: var(--danger); }
 
-  /* Контент */
   .content-grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
-  @media (max-width: 760px) { .content-grid { grid-template-columns: 1fr; } }
 
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 16px; animation: fadeUp .5s ease .1s both; }
   .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
@@ -149,26 +111,21 @@
   .card p code { background: var(--bg); padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 13px; }
   .card p ul, .card p ol { margin: 8px 0 8px 20px; }
 
-  /* Видео */
   .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; }
   .video-wrap iframe, .video-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 
-  /* Галерея */
   .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
   .gallery-item { aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: var(--bg); border: 1px solid var(--border); cursor: pointer; transition: all .2s; }
   .gallery-item:hover { border-color: var(--border-hover); transform: scale(1.02); }
   .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* Правила */
   .rules-content { font-size: 14px; line-height: 1.7; color: var(--text); white-space: pre-wrap; }
   .rules-content ol, .rules-content ul { margin: 8px 0 8px 20px; }
 
-  /* Теги */
   .tags-list { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag-pill { font-size: 12px; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--text); font-weight: 500; text-decoration: none; transition: all .2s; cursor: pointer; }
   .tag-pill:hover { background: var(--border-hover); }
 
-  /* Требования */
   .req-list { display: flex; flex-direction: column; gap: 10px; }
   .req-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
   .req-item:last-child { border-bottom: none; }
@@ -177,7 +134,6 @@
   .req-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .req-note { background: var(--bg); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--dim); line-height: 1.55; margin-top: 12px; }
 
-  /* Контакты */
   .contact-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); margin-bottom: 8px; transition: all .2s; text-decoration: none; color: var(--text); }
   .contact-item:hover { border-color: var(--border-hover); background: var(--card); }
   .contact-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; flex-shrink: 0; color: var(--text); }
@@ -187,7 +143,6 @@
   .contact-value { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .contact-arrow { color: var(--dim-2); font-size: 16px; }
 
-  /* Владелец */
   .owner-card { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); text-decoration: none; color: var(--text); transition: all .2s; }
   .owner-card:hover { border-color: var(--border-hover); background: var(--card); }
   .owner-avatar { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; color: var(--text); font-weight: 700; font-size: 18px; flex-shrink: 0; }
@@ -196,7 +151,6 @@
   .owner-name { font-size: 14px; font-weight: 700; }
   .owner-meta { font-size: 12px; color: var(--dim); margin-top: 2px; }
 
-  /* Другие серверы владельца */
   .owner-servers { display: flex; flex-direction: column; gap: 8px; }
   .owner-server-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); text-decoration: none; color: var(--text); transition: all .2s; }
   .owner-server-item:hover { border-color: var(--border-hover); background: var(--card); }
@@ -206,7 +160,6 @@
   .owner-server-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .owner-server-meta { font-size: 11px; color: var(--dim); }
 
-  /* Рейтинг и отзывы */
   .rating-summary { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding: 16px; background: var(--bg); border-radius: 12px; }
   .rating-big { font-size: 42px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
   .rating-stars { display: flex; gap: 2px; margin-bottom: 4px; }
@@ -229,7 +182,6 @@
   .add-review-btn { width: 100%; padding: 11px; border-radius: 10px; border: 1px dashed var(--border); background: transparent; color: var(--dim); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
   .add-review-btn:hover { border-color: var(--border-hover); color: var(--text); background: var(--bg); }
 
-  /* Модалка отзыва */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; z-index: 100; padding: 20px; overflow-y: auto; align-items: center; justify-content: center; }
   .modal-overlay.show { display: flex; }
   .modal { background: var(--card); border-radius: 18px; max-width: 480px; width: 100%; padding: 28px; box-shadow: var(--shadow-lg); }
@@ -251,55 +203,102 @@
   .btn-modal.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
   .btn-modal:disabled { opacity: .5; cursor: not-allowed; }
 
-  /* Скелетоны */
-  .skeleton-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
-  .sk-line { height: 12px; border-radius: 6px; background: var(--accent-soft); animation: shimmer 1.4s infinite; margin-bottom: 10px; }
-  @keyframes shimmer { 0%{opacity:.5} 50%{opacity:1} 100%{opacity:.5} }
-
-  /* Sticky-кнопка на мобильном */
-  .mobile-sticky-btn {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    padding: 12px 16px;
-    padding-bottom: calc(12px + env(safe-area-inset-bottom));
-    background: var(--card);
-    border-top: 1px solid var(--border);
-    z-index: 90;
-    display: none;
-    box-shadow: 0 -4px 16px rgba(0,0,0,.1);
-  }
+  .mobile-sticky-btn { position: fixed; bottom: 0; left: 0; right: 0; padding: 12px 16px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--border); z-index: 90; display: none; box-shadow: 0 -4px 16px rgba(0,0,0,.1); }
   .mobile-sticky-btn.show { display: block; }
-  .mobile-sticky-btn a {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 14px; border-radius: 11px;
-    background: var(--accent); color: var(--accent-text);
-    font-size: 15px; font-weight: 700; text-decoration: none;
-  }
+  .mobile-sticky-btn a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; border-radius: 11px; background: var(--accent); color: var(--accent-text); font-size: 15px; font-weight: 700; text-decoration: none; }
   .mobile-sticky-btn svg { width: 18px; height: 18px; }
   @media (min-width: 768px) { .mobile-sticky-btn { display: none !important; } }
 
-  /* Модалка жалобы */
   .report-reasons { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .report-reason { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--dim); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
   .report-reason:hover { border-color: var(--danger); color: var(--danger); }
 
-  /* Lightbox */
   .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 999; display: none; align-items: center; justify-content: center; padding: 20px; }
   .lightbox.show { display: flex; }
   .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 12px; }
   .lightbox-close { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,.2); color: #fff; cursor: pointer; display: grid; place-items: center; }
   .lightbox-close svg { width: 20px; height: 20px; }
 
-  /* Toast */
   .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); transition: transform .3s; z-index: 999; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.success { background: var(--success); color: #fff; }
   .toast.error { background: var(--danger); color: #fff; }
 
-  /* Владелец — статистика */
   .owner-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .owner-stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
   .owner-stat-num { font-size: 22px; font-weight: 800; letter-spacing: -1px; }
   .owner-stat-label { font-size: 11px; color: var(--dim); margin-top: 4px; text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
+
+  /* ===== АДАПТАЦИЯ ПОД ТЕЛЕФОН ===== */
+  @media (max-width: 480px) {
+    .wrap { padding: 0 14px; }
+    .header { padding: 12px 0; margin-bottom: 12px; }
+    .header .logo { font-size: 14px; }
+    .header-actions .btn-sm { padding: 7px 12px; font-size: 12px; }
+    .theme-btn { width: 32px; height: 32px; }
+
+    .banner { height: 120px; border-radius: 14px 14px 0 0; margin-bottom: -30px; }
+
+    .server-hero { padding: 0 16px 20px; border-radius: 0 0 14px 14px; }
+    .hero-top { gap: 12px; margin-bottom: 14px; }
+    .hero-avatar { width: 72px; height: 72px; font-size: 28px; border-radius: 16px; margin-top: -36px; border-width: 3px; }
+    .hero-info { padding-top: 10px; }
+    .hero-badges { gap: 4px; margin-bottom: 8px; }
+    .badge { font-size: 10px; padding: 3px 8px; }
+    .hero-name { font-size: 22px; letter-spacing: -.5px; margin-bottom: 8px; }
+    .hero-meta { gap: 10px; font-size: 12px; }
+    .hero-meta svg { width: 14px; height: 14px; }
+    .hero-actions { gap: 8px; margin-top: 14px; }
+    .btn-join { padding: 11px 18px; font-size: 13px; flex: 1; justify-content: center; }
+    .btn-join svg { width: 16px; height: 16px; }
+    .btn-share { padding: 11px 14px; font-size: 12px; flex: 1; justify-content: center; }
+    .btn-share svg { width: 14px; height: 14px; }
+    .hero-actions .btn-share:nth-child(n+5) { display: none; }
+
+    .content-grid { grid-template-columns: 1fr; gap: 12px; }
+
+    .card { padding: 18px; border-radius: 14px; margin-bottom: 12px; }
+    .card h3 { font-size: 14px; margin-bottom: 12px; }
+    .card h3 svg { width: 16px; height: 16px; }
+    .card p { font-size: 13.5px; line-height: 1.6; }
+
+    .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .rating-summary { padding: 12px; gap: 12px; }
+    .rating-big { font-size: 32px; }
+    .rating-stars svg { width: 14px; height: 14px; }
+
+    .modal { padding: 20px; border-radius: 16px; }
+    .modal h3 { font-size: 16px; }
+    .star-select button { width: 36px; height: 36px; }
+    .star-select button svg { width: 18px; height: 18px; }
+
+    .owner-stats { gap: 8px; }
+    .owner-stat-box { padding: 12px; }
+    .owner-stat-num { font-size: 18px; }
+
+    .contact-value { font-size: 13px; }
+    .review-text { font-size: 13px; }
+
+    .tag-pill { font-size: 11px; padding: 4px 10px; }
+
+    .btn-sm svg { width: 12px; height: 12px; }
+
+    .toast { bottom: 90px; font-size: 12px; padding: 8px 16px; }
+
+    .header-actions .btn-sm span { display: none; }
+    .header-actions .btn-sm { padding: 8px; }
+
+    body { padding-bottom: 90px; }
+  }
+
+  @media (max-width: 360px) {
+    .hero-name { font-size: 20px; }
+    .hero-avatar { width: 64px; height: 64px; font-size: 24px; }
+    .btn-join { font-size: 12px; padding: 10px 14px; }
+    .btn-share { font-size: 11px; padding: 10px 12px; }
+    .card { padding: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -314,7 +313,7 @@
     <div class="header-actions">
       <a class="btn-sm" href="https://kirill12633.github.io/partnership.metro.new/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        Каталог
+        <span>Каталог</span>
       </a>
       <button class="theme-btn" id="themeBtn" title="Тема"></button>
     </div>
@@ -335,10 +334,8 @@
   </div>
 
   <div id="content" style="display:none">
-    <!-- Обложка -->
     <div class="banner" id="banner"></div>
 
-    <!-- Шапка -->
     <div class="server-hero">
       <div class="hero-top">
         <div class="hero-avatar" id="heroAvatar"></div>
@@ -353,37 +350,31 @@
 
     <div class="content-grid">
       <div>
-        <!-- Видео -->
         <div class="card" id="videoCard" style="display:none">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Видео</h3>
           <div class="video-wrap" id="videoWrap"></div>
         </div>
 
-        <!-- Описание -->
         <div class="card">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>О сервере</h3>
           <p id="description"></p>
         </div>
 
-        <!-- Галерея -->
         <div class="card" id="galleryCard" style="display:none">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Скриншоты</h3>
           <div class="gallery" id="gallery"></div>
         </div>
 
-        <!-- Правила -->
         <div class="card" id="rulesCard" style="display:none">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Правила сервера</h3>
           <div class="rules-content" id="rulesContent"></div>
         </div>
 
-        <!-- Теги -->
         <div class="card" id="tagsCard" style="display:none">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>Теги</h3>
           <div class="tags-list" id="tagsList"></div>
         </div>
 
-        <!-- Требования -->
         <div class="card" id="partnersCard" style="display:none">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Требования к партнёрам</h3>
           <div class="req-list" id="reqList"></div>
@@ -391,7 +382,6 @@
           <div class="req-note" id="reqNote" style="display:none"></div>
         </div>
 
-        <!-- Отзывы -->
         <div class="card" id="reviewsCard">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Отзывы и рейтинг</h3>
           <div id="ratingSummary"></div>
@@ -399,7 +389,6 @@
           <button class="add-review-btn" id="addReviewBtn" style="display:none">+ Оставить отзыв</button>
         </div>
 
-        <!-- Контакты -->
         <div class="card" id="contactsCard" style="display:none">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0122 16.92z"/></svg>Контакты для пиара</h3>
           <div id="contactsList"></div>
@@ -407,7 +396,6 @@
       </div>
 
       <div>
-        <!-- Владелец -->
         <div class="card" id="ownerCard" style="display:none">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Владелец</h3>
           <a class="owner-card" id="ownerLink" href="#">
@@ -419,7 +407,6 @@
           </a>
         </div>
 
-        <!-- Статистика -->
         <div class="card">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Статистика</h3>
           <div class="req-list">
@@ -431,7 +418,6 @@
           </div>
         </div>
 
-        <!-- Статистика владельца -->
         <div class="card" id="ownerStatsCard" style="display:none">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Ваша статистика</h3>
           <div class="owner-stats">
@@ -440,19 +426,16 @@
           </div>
         </div>
 
-        <!-- Другие серверы владельца -->
         <div class="card" id="ownerServersCard" style="display:none">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Другие серверы</h3>
           <div class="owner-servers" id="ownerServers"></div>
         </div>
 
-        <!-- Похожие -->
         <div class="card" id="similarCard" style="display:none">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Похожие</h3>
           <div class="owner-servers" id="similarList"></div>
         </div>
 
-        <!-- Жалоба -->
         <div class="card">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Нашли нарушение?</h3>
           <p style="font-size:13px;color:var(--dim);line-height:1.55;margin-bottom:12px">Если сервер нарушает правила, сообщите администрации.</p>
@@ -471,7 +454,6 @@
 
 </div>
 
-<!-- Sticky-кнопка на мобильном -->
 <div class="mobile-sticky-btn" id="mobileStickyBtn">
   <a id="mobileJoinBtn" href="#" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg>
@@ -479,7 +461,6 @@
   </a>
 </div>
 
-<!-- Модалка отзыва -->
 <div class="modal-overlay" id="reviewModal">
   <div class="modal">
     <h3>Оставить отзыв</h3>
@@ -505,7 +486,6 @@
   </div>
 </div>
 
-<!-- Модалка жалобы -->
 <div class="modal-overlay" id="reportModal">
   <div class="modal">
     <h3>Пожаловаться на сервер</h3>
@@ -529,7 +509,6 @@
   </div>
 </div>
 
-<!-- Lightbox -->
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('show')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -547,7 +526,6 @@
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
   const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  // Тема
   const themeBtn = document.getElementById('themeBtn');
   const savedTheme = localStorage.getItem('metro_theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
@@ -605,7 +583,6 @@
     return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
-  // Простой markdown-парсер
   function parseMarkdown(text) {
     if (!text) return '';
     let html = escapeHtml(text);
@@ -619,7 +596,6 @@
     return html;
   }
 
-  // ===== ЗАГРУЗКА =====
   async function loadServer() {
     const params = new URLSearchParams(location.search);
     const id = params.get('id');
@@ -650,15 +626,12 @@
     server = s;
     isOwner = currentUser?.id === s.owner_id;
 
-    // Контакты
     const { data: c } = await supabase.from('partnership_contacts').select('contact_type, contact_value').eq('server_id', id);
     contacts = c || [];
 
-    // Теги
     const { data: t } = await supabase.from('server_tags').select('tag_id, tags(name)').eq('server_id', id);
     tags = (t || []).map(x => x.tags?.name).filter(Boolean);
 
-    // Отзывы
     const { data: r } = await supabase
       .from('reviews')
       .select('*, profiles_public(username, avatar_url)')
@@ -667,13 +640,11 @@
     reviews = r || [];
     userHasReview = reviews.some(rev => rev.user_id === currentUser?.id);
 
-    // Владелец
     try {
       const { data: o } = await supabase.from('profiles_public').select('username, avatar_url, created_at').eq('id', s.owner_id).single();
       owner = o;
     } catch { owner = null; }
 
-    // Просмотры (rate limiting 30 мин)
     if (!isOwner && s.stats_enabled) {
       const key = `view_${s.id}`;
       const lastView = parseInt(localStorage.getItem(key) || '0');
@@ -686,14 +657,12 @@
 
     render();
 
-    // Другие серверы владельца
     const { data: ownerServers } = await supabase.rpc('get_owner_servers', {
       owner_id_input: s.owner_id,
       exclude_id: s.id
     });
     renderOwnerServers(ownerServers || []);
 
-    // Похожие по категории
     const { data: similar } = await supabase
       .from('servers')
       .select('id, name, avatar_url, members, category')
@@ -717,18 +686,11 @@
     errorState.style.display = 'block';
   }
 
-  // ===== РЕНДЕР =====
   function render() {
     const s = server;
 
-    // SEO
     document.title = `${s.name} — Metro New Partnership`;
-    if (s.avatar_url) {
-      const ogImg = document.querySelector('meta[property="og:image"]');
-      if (ogImg) ogImg.setAttribute('content', s.avatar_url);
-    }
 
-    // Обложка
     const bannerEl = document.getElementById('banner');
     if (s.banner_url) {
       bannerEl.innerHTML = `<img src="${escapeHtml(s.banner_url)}" alt="">`;
@@ -736,16 +698,13 @@
       bannerEl.style.backgroundImage = `url('${escapeHtml(s.avatar_url)}')`;
       bannerEl.style.backgroundSize = 'cover';
       bannerEl.style.backgroundPosition = 'center';
-      bannerEl.style.filter = 'blur(0px)';
     }
 
-    // Аватар
     const avatarHtml = s.avatar_url
       ? `<img src="${escapeHtml(s.avatar_url)}" alt="${escapeHtml(s.name)}">`
       : escapeHtml(s.name[0].toUpperCase());
     document.getElementById('heroAvatar').innerHTML = avatarHtml;
 
-    // Бейджи
     const badges = [];
     badges.push(`<span class="badge cat">${escapeHtml(s.category)}</span>`);
 
@@ -765,41 +724,37 @@
     }
     document.getElementById('heroBadges').innerHTML = badges.join('');
 
-    // Название
     document.getElementById('heroName').textContent = s.name;
 
-    // Мета
     const likedKey = `liked_${s.id}`;
     const isLiked = localStorage.getItem(likedKey) === '1';
     document.getElementById('heroMeta').innerHTML = `
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>${(s.members || 0).toLocaleString('ru-RU')} участников</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>${(s.views_count || 0).toLocaleString('ru-RU')} просмотров</span>
-      <span class="likes ${isLiked ? 'liked' : ''}" id="likeBtn" style="cursor:pointer"><svg viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>${(s.likes_count || 0).toLocaleString('ru-RU')}</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>${(s.members || 0).toLocaleString('ru-RU')}</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>${(s.views_count || 0).toLocaleString('ru-RU')}</span>
+      <span class="likes ${isLiked ? 'liked' : ''}" id="likeBtn" style="cursor:pointer"><svg viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span id="likeCount">${(s.likes_count || 0).toLocaleString('ru-RU')}</span></span>
     `;
 
-    // Кнопка лайка
     document.getElementById('likeBtn').addEventListener('click', async () => {
       const key = `liked_${s.id}`;
       const currentlyLiked = localStorage.getItem(key) === '1';
       const likeEl = document.getElementById('likeBtn');
+      const countEl = document.getElementById('likeCount');
 
       if (currentlyLiked) {
         localStorage.removeItem(key);
         likeEl.classList.remove('liked');
         likeEl.querySelector('svg').setAttribute('fill', 'none');
-        await supabase.from('servers').update({ likes_count: Math.max(0, (s.likes_count || 0) - 1) }).eq('id', s.id);
         s.likes_count = Math.max(0, (s.likes_count || 0) - 1);
       } else {
         localStorage.setItem(key, '1');
         likeEl.classList.add('liked');
         likeEl.querySelector('svg').setAttribute('fill', 'currentColor');
-        await supabase.from('servers').update({ likes_count: (s.likes_count || 0) + 1 }).eq('id', s.id);
         s.likes_count = (s.likes_count || 0) + 1;
       }
-      likeEl.childNodes[likeEl.childNodes.length - 1].textContent = (s.likes_count || 0).toLocaleString('ru-RU');
+      countEl.textContent = s.likes_count.toLocaleString('ru-RU');
+      await supabase.from('servers').update({ likes_count: s.likes_count }).eq('id', s.id);
     });
 
-    // Кнопки
     const actions = [];
     if (s.invite_link) {
       actions.push(`<a class="btn-join" id="joinBtn" href="${escapeHtml(s.invite_link)}" target="_blank" rel="noopener">
@@ -808,32 +763,27 @@
       </a>`);
     }
 
-    // Предложить пиар
     if (contacts.length) {
       const dcContact = contacts.find(c => c.contact_type === 'discord_user');
       if (dcContact) {
         const username = dcContact.contact_value.replace('@', '').split('#')[0];
-        const msg = encodeURIComponent(`Привет! Хочу предложить взаимный пиар с сервером "${s.name}".`);
         actions.push(`<a class="btn-share" href="https://discord.com/users/${username}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-          Предложить пиар
+          Пиар
         </a>`);
       }
     }
 
-    // Поделиться
     actions.push(`<button class="btn-share" onclick="copyLink()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-      Скопировать
+      Копировать
     </button>`);
 
-    // QR
     actions.push(`<button class="btn-share" onclick="showQR()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       QR
     </button>`);
 
-    // Редактировать (владелец)
     if (isOwner) {
       actions.push(`<a class="btn-share" href="${SITE_URL}/dashboard/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -847,7 +797,6 @@
 
     document.getElementById('heroActions').innerHTML = actions.join('');
 
-    // Клик = +1
     const joinBtn = document.getElementById('joinBtn');
     if (joinBtn) {
       joinBtn.addEventListener('click', () => {
@@ -855,13 +804,11 @@
       });
     }
 
-    // Sticky-кнопка на мобильном
     if (s.invite_link) {
       document.getElementById('mobileStickyBtn').classList.add('show');
       document.getElementById('mobileJoinBtn').href = s.invite_link;
     }
 
-    // Видео
     if (s.video_url) {
       document.getElementById('videoCard').style.display = 'block';
       const videoWrap = document.getElementById('videoWrap');
@@ -875,10 +822,8 @@
       }
     }
 
-    // Описание (markdown)
     document.getElementById('description').innerHTML = parseMarkdown(s.description || 'Описание отсутствует.');
 
-    // Галерея
     if (s.gallery && Array.isArray(s.gallery) && s.gallery.length) {
       document.getElementById('galleryCard').style.display = 'block';
       document.getElementById('gallery').innerHTML = s.gallery.map(url =>
@@ -886,13 +831,11 @@
       ).join('');
     }
 
-    // Правила
     if (s.rules) {
       document.getElementById('rulesCard').style.display = 'block';
       document.getElementById('rulesContent').innerHTML = parseMarkdown(s.rules);
     }
 
-    // Теги
     if (tags.length) {
       document.getElementById('tagsCard').style.display = 'block';
       document.getElementById('tagsList').innerHTML = tags.map(t =>
@@ -900,7 +843,6 @@
       ).join('');
     }
 
-    // Требования
     const hasReqs = s.partner_min_members || s.partner_min_online || (s.partner_categories && s.partner_categories.length) || s.partner_notes;
     if (hasReqs) {
       document.getElementById('partnersCard').style.display = 'block';
@@ -922,16 +864,13 @@
       }
     }
 
-    // Отзывы
     renderReviews();
 
-    // Контакты
     if (contacts.length) {
       document.getElementById('contactsCard').style.display = 'block';
       document.getElementById('contactsList').innerHTML = contacts.map(c => renderContact(c)).join('');
     }
 
-    // Владелец
     if (owner) {
       document.getElementById('ownerCard').style.display = 'block';
       document.getElementById('ownerLink').href = `${SITE_URL}/user/?id=${s.owner_id}`;
@@ -942,7 +881,6 @@
       document.getElementById('ownerMeta').textContent = 'С нами с ' + formatDate(owner.created_at);
     }
 
-    // Статистика
     document.getElementById('statMembers').textContent = (s.members || 0).toLocaleString('ru-RU');
     document.getElementById('statViews').textContent = s.stats_enabled ? (s.views_count || 0).toLocaleString('ru-RU') : '—';
     document.getElementById('statClicks').textContent = s.stats_enabled ? (s.clicks_count || 0).toLocaleString('ru-RU') : '—';
@@ -1053,7 +991,7 @@
           <div class="owner-server-avatar">${avatar}</div>
           <div class="owner-server-info">
             <div class="owner-server-name">${escapeHtml(s.name)}</div>
-            <div class="owner-server-meta">${(s.members || 0).toLocaleString('ru-RU')} участников</div>
+            <div class="owner-server-meta">${(s.members || 0).toLocaleString('ru-RU')}</div>
           </div>
         </a>
       `;
@@ -1079,7 +1017,6 @@
     }).join('');
   }
 
-  // ===== ФУНКЦИИ =====
   window.copyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -1099,7 +1036,6 @@
     openLightbox(url);
   };
 
-  // ===== ОТЗЫВ =====
   const reviewModal = document.getElementById('reviewModal');
   const starSelect = document.getElementById('starSelect');
   let selectedRating = 0;
@@ -1145,7 +1081,6 @@
     showToast('Отзыв добавлен', 'success');
     userHasReview = true;
 
-    // Перезагружаем отзывы
     const { data: r } = await supabase
       .from('reviews')
       .select('*, profiles_public(username, avatar_url)')
@@ -1155,7 +1090,6 @@
     renderReviews();
   });
 
-  // ===== ЖАЛОБА =====
   const reportModal = document.getElementById('reportModal');
   let selectedReason = '';
 
@@ -1163,14 +1097,22 @@
     if (!currentUser) return showToast('Войдите, чтобы пожаловаться', 'error');
     selectedReason = '';
     document.getElementById('reportDetails').value = '';
-    document.querySelectorAll('.report-reason').forEach(b => b.style.background = '');
+    document.querySelectorAll('.report-reason').forEach(b => {
+      b.style.background = '';
+      b.style.borderColor = '';
+      b.style.color = '';
+    });
     reportModal.classList.add('show');
   });
 
   document.querySelectorAll('.report-reason').forEach(btn => {
     btn.addEventListener('click', () => {
       selectedReason = btn.dataset.reason;
-      document.querySelectorAll('.report-reason').forEach(b => b.style.background = '');
+      document.querySelectorAll('.report-reason').forEach(b => {
+        b.style.background = '';
+        b.style.borderColor = '';
+        b.style.color = '';
+      });
       btn.style.background = 'var(--accent-soft)';
       btn.style.borderColor = 'var(--danger)';
       btn.style.color = 'var(--danger)';
