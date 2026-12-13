@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 советов по оформлению Discord-сервера — Metro New Partnership</title>
+<link rel="icon" type="image/png" href="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="10 советов по оформлению Discord-сервера: иконка, баннер, описание, каналы, роли.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root, [data-theme="light"] {
+    --bg: #f7f7f8; --card: #fff; --border: #e4e4e7;
+    --text: #0a0a0a; --dim: #6b6b70; --accent: #111;
+    --shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  [data-theme="dark"] {
+    --bg: #0a0a0a; --card: #141414; --border: #232323;
+    --text: #f4f4f4; --dim: #9a9a9a; --accent: #f4f4f4;
+    --shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 32px 20px 80px; transition: background .3s, color .3s; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; text-decoration: none; color: var(--text); }
+  .logo-mark { width: 28px; height: 28px; border-radius: 7px; overflow: hidden; }
+  .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+  .back-link { font-size: 13px; color: var(--dim); text-decoration: none; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); }
+  .back-link:hover { color: var(--text); }
+  .article { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 40px; box-shadow: var(--shadow); }
+  @media (max-width: 600px) { .article { padding: 24px 20px; } }
+  .article-meta { font-size: 13px; color: var(--dim); margin-bottom: 16px; }
+  .article h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: -1px; line-height: 1.2; margin-bottom: 24px; }
+  .article h2 { font-size: 22px; font-weight: 800; margin: 32px 0 14px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .article h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  .article p { font-size: 15px; line-height: 1.7; margin-bottom: 14px; }
+  .article ul, .article ol { margin: 0 0 16px 0; padding-left: 24px; }
+  .article li { font-size: 15px; line-height: 1.7; margin-bottom: 8px; }
+  .article a { color: var(--accent); text-decoration: underline; }
+  .info-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 20px 0; font-size: 14px; line-height: 1.6; }
+  .cta-box { background: var(--accent); color: var(--bg); border-radius: 14px; padding: 24px; text-align: center; margin: 32px 0; }
+  .cta-box h3 { color: var(--bg); font-size: 18px; margin-bottom: 10px; }
+  .cta-box p { color: var(--bg); opacity: .8; font-size: 14px; margin-bottom: 16px; }
+  .cta-box a { display: inline-block; padding: 12px 24px; border-radius: 10px; background: var(--bg); color: var(--accent); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .footer-note { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <a class="logo" href="https://kirill12633.github.io/partnership.metro.new/">
+      <div class="logo-mark"><img src="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png" alt="Metro New"></div>
+      Metro New Partnership
+    </a>
+    <a class="back-link" href="https://kirill12633.github.io/partnership.metro.new/blog/">← Блог</a>
+  </div>
+
+  <article class="article">
+    <div class="article-meta">📖 6 мин чтения · 13 декабря 2026</div>
+    <h1>10 советов по оформлению Discord-сервера</h1>
+
+    <p>Первое впечатление о сервере — это его оформление. Если иконка размытая, описание пустое, а каналы с непонятными названиями — человек уйдёт через 5 секунд. Вот 10 советов, как сделать сервер привлекательным.</p>
+
+    <h2>1. Иконка — 1024×1024</h2>
+    <p>Discord сжимает иконки, но если загрузить 1024×1024 — она будет чёткой на всех устройствах. Не используйте стоковые картинки — сделайте свою или закажите у дизайнера.</p>
+
+    <h2>2. Баннер — 960×540</h2>
+    <p>Баннер виден в профиле сервера. Используйте его, чтобы показать атмосферу: скриншот из игры, арт, логотип.</p>
+
+    <h2>3. Описание — 2–3 предложения</h2>
+    <p>Что за сервер, для кого, что там делать. Без воды. Пример: «Ролевой сервер по метро. Активное сообщество, ивенты каждую неделю, дружелюбная атмосфера».</p>
+
+    <h2>4. Каналы — с emoji</h2>
+    <p>Emoji в названиях каналов помогают ориентироваться: `#🎮-игры`, `#🎵-музыка`, `#📢-анонсы`. Но не перебарщивайте — 1 emoji на канал.</p>
+
+    <h2>5. Роли — с цветами</h2>
+    <p>Цветные роли выделяют участников. Админ — красный, модератор — синий, участник — серый. Это визуально структурирует сервер.</p>
+
+    <h2>6. Правила — коротко и понятно</h2>
+    <p>Не пишите 50 пунктов. 5–7 правил, каждое — 1–2 предложения. Люди не читают длинные правила.</p>
+
+    <h2>7. Приветствие — автоматическое</h2>
+    <p>Настройте бота, который приветствует новых участников в канале `#👋-приветствие`. Человек чувствует, что его ждали.</p>
+
+    <h2>8. Ивенты — раз в неделю</h2>
+    <p>Регулярные ивенты (турниры, конкурсы, кино-вечера) — причина возвращаться. Анонсируйте их заранее.</p>
+
+    <h2>9. Партнёрства — в описании</h2>
+    <p>Разместите ссылки на партнёрские серверы в описании. Это плюс к карме и к продвижению.</p>
+
+    <h2>10. Активность — главное</h2>
+    <p>Даже самый красивый сервер умрёт, если в нём тихо. Общайтесь, отвечайте на сообщения, создавайте темы для обсуждений.</p>
+
+    <div class="info-box">
+      <strong>Совет:</strong> После оформления — добавьте сервер в <a href="https://kirill12633.github.io/partnership.metro.new/">Metro New Partnership</a>. Владельцы других серверов увидят его и предложат пиар.
+    </div>
+
+    <div class="cta-box">
+      <h3>Добавьте сервер в каталог</h3>
+      <p>Бесплатно. Проверка прав через Discord. Модерация до 24 часов.</p>
+      <a href="https://kirill12633.github.io/partnership.metro.new/add/">Добавить сервер →</a>
+    </div>
+  </article>
+
+  <div class="footer-note">
+    © 2026 Metro New Partnership. Все права защищены.
+  </div>
+</div>
+</body>
+</html>
