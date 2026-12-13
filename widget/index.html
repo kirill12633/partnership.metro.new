@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Виджет «Мы в каталоге» — Metro New Partnership</title>
+<link rel="icon" type="image/png" href="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f7f7f8; color: #0a0a0a; padding: 40px 20px; }
+  .wrap { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
+  .sub { font-size: 14px; color: #6b6b70; margin-bottom: 32px; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .card p { font-size: 13px; color: #6b6b70; line-height: 1.6; margin-bottom: 16px; }
+  .preview { background: #f7f7f8; border: 1px dashed #e4e4e7; border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 16px; }
+  .code-block {
+    background: #0a0a0a; color: #f4f4f5; border-radius: 10px;
+    padding: 16px; font-family: ui-monospace, monospace; font-size: 12px;
+    line-height: 1.6; overflow-x: auto; white-space: pre-wrap;
+    word-break: break-all; margin-bottom: 12px;
+  }
+  .btn {
+    display: inline-block; padding: 10px 20px; border-radius: 9px;
+    background: #111; color: #fff; font-size: 13px; font-weight: 600;
+    text-decoration: none; border: none; cursor: pointer; font-family: inherit;
+    transition: all .2s;
+  }
+  .btn:hover { opacity: .85; transform: translateY(-1px); }
+  .btn-secondary { background: #fff; color: #0a0a0a; border: 1px solid #e4e4e7; }
+  .btn-secondary:hover { border-color: #d4d4d8; background: #f7f7f8; }
+  /* Стили виджета */
+  .metro-widget {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 18px; border-radius: 12px;
+    background: #111; color: #fff; text-decoration: none;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 13px; font-weight: 600;
+    transition: all .2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,.15);
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .metro-widget:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+  .metro-widget img { width: 24px; height: 24px; border-radius: 6px; }
+  .metro-widget .label { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+  .metro-widget .label-top { font-size: 10px; opacity: .7; font-weight: 500; }
+  .metro-widget .label-bottom { font-size: 13px; font-weight: 700; }
+  .metro-widget-light {
+    background: #fff; color: #0a0a0a; border: 1px solid #e4e4e7;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .metro-widget-light .label-top { opacity: .6; }
+  .metro-widget-light:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+  .metro-widget-dark .label-top { opacity: .7; }
+  .back-link { display: inline-block; font-size: 13px; color: #6b6b70; text-decoration: none; margin-bottom: 20px; }
+  .back-link:hover { color: #0a0a0a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back-link" href="https://kirill12633.github.io/partnership.metro.new/">← На главную</a>
+
+  <h1>Виджет «Мы в каталоге»</h1>
+  <p class="sub">Вставьте этот виджет на свой сайт, в Discord-описание или на страницу сервера. Каждый переход — плюс к продвижению.</p>
+
+  <div class="card">
+    <h2>Тёмный виджет</h2>
+    <p>Для тёмных сайтов и Discord-описаний</p>
+    <div class="preview">
+      <a class="metro-widget" href="https://kirill12633.github.io/partnership.metro.new/" target="_blank">
+        <img src="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png" alt="Metro New">
+        <span class="label">
+          <span class="label-top">Мы в каталоге</span>
+          <span class="label-bottom">Metro New Partnership</span>
+        </span>
+      </a>
+    </div>
+    <div class="code-block" id="codeDark">&lt;a class="metro-widget" href="https://kirill12633.github.io/partnership.metro.new/" target="_blank"&gt;
+  &lt;img src="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png" alt="Metro New"&gt;
+  &lt;span class="label"&gt;
+    &lt;span class="label-top"&gt;Мы в каталоге&lt;/span&gt;
+    &lt;span class="label-bottom"&gt;Metro New Partnership&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</div>
+    <button class="btn" onclick="copyCode('codeDark')">📋 Копировать HTML</button>
+  </div>
+
+  <div class="card">
+    <h2>Светлый виджет</h2>
+    <p>Для светлых сайтов и блогов</p>
+    <div class="preview" style="background:#fff;">
+      <a class="metro-widget metro-widget-light" href="https://kirill12633.github.io/partnership.metro.new/" target="_blank">
+        <img src="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png" alt="Metro New">
+        <span class="label">
+          <span class="label-top">Мы в каталоге</span>
+          <span class="label-bottom">Metro New Partnership</span>
+        </span>
+      </a>
+    </div>
+    <div class="code-block" id="codeLight">&lt;a class="metro-widget metro-widget-light" href="https://kirill12633.github.io/partnership.metro.new/" target="_blank"&gt;
+  &lt;img src="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png" alt="Metro New"&gt;
+  &lt;span class="label"&gt;
+    &lt;span class="label-top"&gt;Мы в каталоге&lt;/span&gt;
+    &lt;span class="label-bottom"&gt;Metro New Partnership&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</div>
+    <button class="btn" onclick="copyCode('codeLight')">📋 Копировать HTML</button>
+  </div>
+
+  <div class="card">
+    <h2>CSS для виджета</h2>
+    <p>Вставьте в свой CSS или в &lt;style&gt; на странице</p>
+    <div class="code-block" id="codeCss">.metro-widget {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all .2s;
+  box-shadow: 0 4px 16px rgba(0,0,0,.15);
+  border: 1px solid rgba(255,255,255,.1);
+}
+.metro-widget:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+.metro-widget img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+.metro-widget .label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+.metro-widget .label-top {
+  font-size: 10px;
+  opacity: .7;
+  font-weight: 500;
+}
+.metro-widget .label-bottom {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Светлая версия */
+.metro-widget-light {
+  background: #fff;
+  color: #0a0a0a;
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.metro-widget-light .label-top { opacity: .6; }
+.metro-widget-light:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }</div>
+    <button class="btn" onclick="copyCode('codeCss')">📋 Копировать CSS</button>
+  </div>
+
+  <div class="card">
+    <h2>Для Discord-описания</h2>
+    <p>Скопируйте текст и вставьте в описание сервера в Discord</p>
+    <div class="code-block" id="codeDiscord">🚇 Мы в каталоге Metro New Partnership
+🔗 https://kirill12633.github.io/partnership.metro.new/</div>
+    <button class="btn" onclick="copyCode('codeDiscord')">📋 Копировать</button>
+  </div>
+
+</div>
+
+<script>
+  function copyCode(id) {
+    const el = document.getElementById(id);
+    const text = el.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = event.target;
+      const original = btn.textContent;
+      btn.textContent = '✅ Скопировано!';
+      setTimeout(() => btn.textContent = original, 2000);
+    }).catch(() => {
+      alert('Не удалось скопировать. Выделите и скопируйте вручную.');
+    });
+  }
+</script>
+</body>
+</html>
