@@ -7,28 +7,16 @@
 <link rel="icon" type="image/png" href="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- SEO + OG -->
-<meta name="description" content="Страница Discord-сервера в каталоге Metro New Partnership. Найди партнёров и расти вместе.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Сервер — Metro New Partnership">
-<meta property="og:description" content="Страница Discord-сервера в каталоге Metro New Partnership.">
-<meta property="og:image" content="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png">
-<meta property="og:url" content="https://kirill12633.github.io/partnership.metro.new/server/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Сервер — Metro New Partnership">
-<meta name="twitter:description" content="Страница Discord-сервера в каталоге Metro New Partnership.">
-<meta name="twitter:image" content="https://kirill12633.github.io/Metro.New.Official/ru/images/metro-icon.png">
-<link rel="canonical" href="https://kirill12633.github.io/partnership.metro.new/server/">
-
+<meta name="theme-color" content="#f7f7f8">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root, [data-theme="light"] {
-    --bg: #f7f7f8; --bg-2: #f0f0f2; --card: #ffffff;
+    --bg: #f7f7f8; --bg-2: #ffffff; --card: #ffffff;
     --border: #e4e4e7; --border-hover: #d4d4d8;
     --text: #0a0a0a; --dim: #6b6b70; --dim-2: #9a9aa0;
     --accent: #111111; --accent-text: #ffffff; --accent-soft: #ebebee;
     --danger: #dc2626; --success: #16a34a; --warning: #d97706;
+    --gold: #f59e0b;
     --shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
     --shadow-lg: 0 4px 12px rgba(0,0,0,.06), 0 16px 48px rgba(0,0,0,.06);
     --font: 'Inter', system-ui, sans-serif;
@@ -39,77 +27,148 @@
     --text: #f4f4f4; --dim: #9a9a9a; --dim-2: #6b6b6b;
     --accent: #f4f4f4; --accent-text: #0a0a0a; --accent-soft: #1a1a1a;
     --danger: #ef4444; --success: #22c55e; --warning: #f59e0b;
+    --gold: #fbbf24;
     --shadow: 0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.4);
     --shadow-lg: 0 4px 12px rgba(0,0,0,.4), 0 16px 48px rgba(0,0,0,.6);
+    --font: 'Inter', system-ui, sans-serif;
   }
   html { scroll-behavior: smooth; }
-  body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; padding-bottom: 100px; }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 4px; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
 
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; position: relative; z-index: 10; }
   .logo { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; text-decoration: none; color: var(--text); }
   .logo-mark { width: 28px; height: 28px; border-radius: 7px; overflow: hidden; flex-shrink: 0; }
   .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
   .header-actions { display: flex; gap: 10px; align-items: center; }
   .btn-sm { padding: 9px 16px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all .2s; }
   .btn-sm:hover { border-color: var(--border-hover); background: var(--accent-soft); }
-  .theme-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; display: grid; place-items: center; font-size: 15px; transition: all .2s; }
+  .btn-sm svg { width: 14px; height: 14px; }
+  .theme-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; display: grid; place-items: center; transition: all .2s; }
   .theme-btn:hover { border-color: var(--border-hover); background: var(--accent-soft); }
+  .theme-btn svg { width: 16px; height: 16px; }
 
+  /* Загрузка / ошибка */
   .loading-state, .error-state { text-align: center; padding: 80px 24px; }
   .loading-spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--text); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .loading-state p, .error-state p { color: var(--dim); font-size: 15px; }
-  .error-state .icon { font-size: 56px; margin-bottom: 16px; }
+  .error-state .icon { width: 56px; height: 56px; margin: 0 auto 16px; color: var(--dim); }
+  .error-state .icon svg { width: 100%; height: 100%; }
   .error-state h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
   .error-state a { display: inline-block; margin-top: 20px; padding: 13px 26px; border-radius: 10px; background: var(--accent); color: var(--accent-text); font-size: 14px; font-weight: 600; text-decoration: none; }
 
+  /* Обложка */
+  .banner {
+    position: relative;
+    height: 220px;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #2d1b4e 0%, #1a1a2e 100%);
+    margin-bottom: -40px;
+    animation: fadeUp .5s ease;
+  }
+  .banner img { width: 100%; height: 100%; object-fit: cover; }
+  .banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,10,10,.2) 0%, rgba(10,10,10,.5) 100%);
+  }
+  @media (max-width: 600px) { .banner { height: 150px; border-radius: 16px 16px 0 0; } }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   /* Шапка сервера */
-  .server-hero { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .hero-top { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
-  .hero-avatar { width: 96px; height: 96px; border-radius: 20px; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; color: var(--text); font-weight: 800; font-size: 40px; flex-shrink: 0; box-shadow: var(--shadow); }
+  .server-hero {
+    position: relative; z-index: 2;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 0 0 20px 20px; padding: 0 32px 32px;
+    box-shadow: var(--shadow); margin-bottom: 20px;
+    animation: fadeUp .5s ease .05s both;
+  }
+  @media (max-width: 600px) { .server-hero { padding: 0 20px 24px; } }
+
+  .hero-top { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 20px; }
+  .hero-avatar {
+    width: 100px; height: 100px; border-radius: 22px;
+    overflow: hidden; background: var(--card);
+    border: 4px solid var(--card);
+    display: grid; place-items: center;
+    color: var(--text); font-weight: 800; font-size: 40px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-lg);
+    position: relative; z-index: 3;
+    margin-top: -50px;
+  }
+  @media (max-width: 600px) { .hero-avatar { width: 80px; height: 80px; font-size: 32px; margin-top: -40px; } }
   .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-info { flex: 1; min-width: 220px; }
+
+  .hero-info { flex: 1; min-width: 220px; padding-top: 16px; }
   .hero-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .badge { font-size: 11px; padding: 5px 12px; border-radius: 999px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
   .badge.cat { background: var(--accent-soft); color: var(--text); border: 1px solid var(--border); }
   .badge.nsfw { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
   .badge.lang { background: var(--bg-2); color: var(--dim); border: 1px solid var(--border); }
-  .hero-name { font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; line-height: 1.15; }
+  .badge.verified { background: rgba(34,197,94,.12); color: var(--success); border: 1px solid rgba(34,197,94,.3); }
+  .badge.verified svg { width: 12px; height: 12px; }
+  .badge.top-week { background: rgba(245,158,11,.12); color: var(--gold); border: 1px solid rgba(245,158,11,.3); }
+  .badge svg { width: 12px; height: 12px; }
+
+  .hero-name { font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; line-height: 1.15; }
   .hero-meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--dim); }
   .hero-meta span { display: inline-flex; align-items: center; gap: 5px; }
+  .hero-meta svg { width: 16px; height: 16px; }
+  .hero-meta .likes.liked { color: var(--danger); }
+  .hero-meta .likes.liked svg { fill: var(--danger); }
+
   .hero-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
   .btn-join { padding: 13px 28px; border-radius: 10px; border: none; background: var(--accent); color: var(--accent-text); font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all .2s; }
   .btn-join:hover { opacity: .85; transform: translateY(-1px); }
+  .btn-join svg { width: 18px; height: 18px; }
   .btn-share { padding: 13px 22px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; transition: all .2s; }
   .btn-share:hover { border-color: var(--border-hover); background: var(--accent-soft); }
-  .btn-promote { padding: 13px 22px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; transition: all .2s; }
-  .btn-promote:hover { border-color: var(--border-hover); background: var(--accent-soft); }
-  .btn-edit { padding: 13px 22px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; transition: all .2s; text-decoration: none; }
-  .btn-edit:hover { border-color: var(--border-hover); background: var(--accent-soft); }
+  .btn-share svg { width: 16px; height: 16px; }
+  .btn-share.active { color: var(--danger); border-color: var(--danger); }
+  .btn-share.active svg { fill: var(--danger); }
 
-  .content-grid { display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+  /* Контент */
+  .content-grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
   @media (max-width: 760px) { .content-grid { grid-template-columns: 1fr; } }
 
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 16px; animation: fadeUp .5s ease .1s both; }
   .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-  .card h3 .ico { font-size: 18px; }
-  .card p { font-size: 14px; line-height: 1.65; color: var(--text); white-space: pre-wrap; }
+  .card h3 svg { width: 18px; height: 18px; color: var(--dim); }
+  .card p { font-size: 14px; line-height: 1.7; color: var(--text); white-space: pre-wrap; }
+  .card p a { color: var(--accent); text-decoration: underline; }
+  .card p strong { font-weight: 700; }
+  .card p code { background: var(--bg); padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 13px; }
+  .card p ul, .card p ol { margin: 8px 0 8px 20px; }
+
+  /* Видео */
+  .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; }
+  .video-wrap iframe, .video-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 
   /* Галерея */
-  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
   .gallery-item { aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: var(--bg); border: 1px solid var(--border); cursor: pointer; transition: all .2s; }
   .gallery-item:hover { border-color: var(--border-hover); transform: scale(1.02); }
   .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
-  .gallery-empty { text-align: center; padding: 32px; color: var(--dim-2); font-size: 13px; border: 1px dashed var(--border); border-radius: 10px; }
 
+  /* Правила */
+  .rules-content { font-size: 14px; line-height: 1.7; color: var(--text); white-space: pre-wrap; }
+  .rules-content ol, .rules-content ul { margin: 8px 0 8px 20px; }
+
+  /* Теги */
   .tags-list { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag-pill { font-size: 12px; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--text); font-weight: 500; text-decoration: none; transition: all .2s; cursor: pointer; }
   .tag-pill:hover { background: var(--border-hover); }
 
+  /* Требования */
   .req-list { display: flex; flex-direction: column; gap: 10px; }
   .req-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
   .req-item:last-child { border-bottom: none; }
@@ -118,9 +177,11 @@
   .req-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .req-note { background: var(--bg); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--dim); line-height: 1.55; margin-top: 12px; }
 
+  /* Контакты */
   .contact-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); margin-bottom: 8px; transition: all .2s; text-decoration: none; color: var(--text); }
   .contact-item:hover { border-color: var(--border-hover); background: var(--card); }
-  .contact-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; font-size: 16px; flex-shrink: 0; }
+  .contact-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; flex-shrink: 0; color: var(--text); }
+  .contact-icon svg { width: 18px; height: 18px; }
   .contact-info { flex: 1; min-width: 0; }
   .contact-type { font-size: 11px; color: var(--dim-2); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
   .contact-value { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -135,34 +196,106 @@
   .owner-name { font-size: 14px; font-weight: 700; }
   .owner-meta { font-size: 12px; color: var(--dim); margin-top: 2px; }
 
-  .stat-row { display: flex; justify-content: space-between; padding: 9px 0; font-size: 14px; border-bottom: 1px solid var(--border); }
-  .stat-row:last-child { border-bottom: none; }
-  .stat-row .label { color: var(--dim); }
-  .stat-row .value { font-weight: 700; }
+  /* Другие серверы владельца */
+  .owner-servers { display: flex; flex-direction: column; gap: 8px; }
+  .owner-server-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); text-decoration: none; color: var(--text); transition: all .2s; }
+  .owner-server-item:hover { border-color: var(--border-hover); background: var(--card); }
+  .owner-server-avatar { width: 36px; height: 36px; border-radius: 9px; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; color: var(--text); font-weight: 700; font-size: 14px; flex-shrink: 0; }
+  .owner-server-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .owner-server-info { flex: 1; min-width: 0; }
+  .owner-server-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .owner-server-meta { font-size: 11px; color: var(--dim); }
 
-  .similar-list { display: flex; flex-direction: column; gap: 8px; }
-  .similar-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); text-decoration: none; color: var(--text); transition: all .2s; }
-  .similar-item:hover { border-color: var(--border-hover); background: var(--card); }
-  .similar-avatar { width: 34px; height: 34px; border-radius: 9px; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; color: var(--text); font-weight: 700; font-size: 14px; flex-shrink: 0; }
-  .similar-avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .similar-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .similar-meta { font-size: 11px; color: var(--dim); }
+  /* Рейтинг и отзывы */
+  .rating-summary { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding: 16px; background: var(--bg); border-radius: 12px; }
+  .rating-big { font-size: 42px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+  .rating-stars { display: flex; gap: 2px; margin-bottom: 4px; }
+  .rating-stars svg { width: 16px; height: 16px; color: var(--dim-2); }
+  .rating-stars svg.filled { color: var(--gold); fill: var(--gold); }
+  .rating-count { font-size: 12px; color: var(--dim); }
 
-  /* Соцсети */
-  .social-share { display: flex; flex-wrap: wrap; gap: 8px; }
-  .social-share-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; font-family: inherit; transition: all .2s; }
-  .social-share-btn:hover { border-color: var(--border-hover); background: var(--accent-soft); }
-  .social-share-btn svg { width: 16px; height: 16px; }
+  .review-item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .review-item:last-child { border-bottom: none; }
+  .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .review-avatar { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+  .review-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .review-name { font-size: 13px; font-weight: 700; }
+  .review-date { font-size: 11px; color: var(--dim-2); }
+  .review-stars { display: flex; gap: 2px; margin-left: auto; }
+  .review-stars svg { width: 12px; height: 12px; color: var(--dim-2); }
+  .review-stars svg.filled { color: var(--gold); fill: var(--gold); }
+  .review-text { font-size: 13.5px; color: var(--dim); line-height: 1.55; }
+
+  .add-review-btn { width: 100%; padding: 11px; border-radius: 10px; border: 1px dashed var(--border); background: transparent; color: var(--dim); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
+  .add-review-btn:hover { border-color: var(--border-hover); color: var(--text); background: var(--bg); }
+
+  /* Модалка отзыва */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; z-index: 100; padding: 20px; overflow-y: auto; align-items: center; justify-content: center; }
+  .modal-overlay.show { display: flex; }
+  .modal { background: var(--card); border-radius: 18px; max-width: 480px; width: 100%; padding: 28px; box-shadow: var(--shadow-lg); }
+  .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .modal .hint { font-size: 13px; color: var(--dim); margin-bottom: 20px; line-height: 1.5; }
+  .field { margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  textarea, input[type="text"] { width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; font-family: inherit; outline: none; transition: all .2s; resize: vertical; }
+  textarea:focus, input:focus { border-color: var(--border-hover); background: var(--card); }
+  textarea { min-height: 100px; line-height: 1.5; }
+  .star-select { display: flex; gap: 6px; margin-bottom: 8px; }
+  .star-select button { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; display: grid; place-items: center; transition: all .2s; }
+  .star-select button svg { width: 20px; height: 20px; color: var(--dim-2); }
+  .star-select button.active { border-color: var(--gold); background: rgba(245,158,11,.1); }
+  .star-select button.active svg { color: var(--gold); fill: var(--gold); }
+  .modal-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; flex-wrap: wrap; }
+  .btn-modal { padding: 11px 22px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
+  .btn-modal:hover { border-color: var(--border-hover); background: var(--accent-soft); }
+  .btn-modal.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .btn-modal:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* Скелетоны */
+  .skeleton-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+  .sk-line { height: 12px; border-radius: 6px; background: var(--accent-soft); animation: shimmer 1.4s infinite; margin-bottom: 10px; }
+  @keyframes shimmer { 0%{opacity:.5} 50%{opacity:1} 100%{opacity:.5} }
+
+  /* Sticky-кнопка на мобильном */
+  .mobile-sticky-btn {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    padding: 12px 16px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    z-index: 90;
+    display: none;
+    box-shadow: 0 -4px 16px rgba(0,0,0,.1);
+  }
+  .mobile-sticky-btn.show { display: block; }
+  .mobile-sticky-btn a {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px; border-radius: 11px;
+    background: var(--accent); color: var(--accent-text);
+    font-size: 15px; font-weight: 700; text-decoration: none;
+  }
+  .mobile-sticky-btn svg { width: 18px; height: 18px; }
+  @media (min-width: 768px) { .mobile-sticky-btn { display: none !important; } }
+
+  /* Модалка жалобы */
+  .report-reasons { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .report-reason { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--dim); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
+  .report-reason:hover { border-color: var(--danger); color: var(--danger); }
 
   /* Lightbox */
-  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 999; display: none; align-items: center; justify-content: center; padding: 20px; }
   .lightbox.show { display: flex; }
   .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 12px; }
-  .lightbox-close { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,.2); color: #fff; font-size: 20px; cursor: pointer; }
+  .lightbox-close { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,.2); color: #fff; cursor: pointer; display: grid; place-items: center; }
+  .lightbox-close svg { width: 20px; height: 20px; }
 
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); transition: transform .3s; z-index: 200; }
+  /* Toast */
+  .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); transition: transform .3s; z-index: 999; }
   .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.success { background: var(--success); color: #fff; }
+  .toast.error { background: var(--danger); color: #fff; }
 
+  /* Владелец — статистика */
   .owner-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .owner-stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
   .owner-stat-num { font-size: 22px; font-weight: 800; letter-spacing: -1px; }
@@ -170,7 +303,8 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<div class="wrap" style="padding-top:16px">
 
   <div class="header">
     <a class="logo" href="https://kirill12633.github.io/partnership.metro.new/">
@@ -178,8 +312,11 @@
       Metro New Partnership
     </a>
     <div class="header-actions">
-      <a class="btn-sm" href="https://kirill12633.github.io/partnership.metro.new/">← Каталог</a>
-      <button class="theme-btn" id="themeBtn" title="Тема">🌙</button>
+      <a class="btn-sm" href="https://kirill12633.github.io/partnership.metro.new/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Каталог
+      </a>
+      <button class="theme-btn" id="themeBtn" title="Тема"></button>
     </div>
   </div>
 
@@ -189,13 +326,19 @@
   </div>
 
   <div id="errorState" class="error-state" style="display:none">
-    <div class="icon">😕</div>
+    <div class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2M9 9h.01M15 9h.01"/></svg>
+    </div>
     <h2 id="errorTitle">Сервер не найден</h2>
     <p id="errorText">Возможно, он удалён или ещё не прошёл модерацию.</p>
     <a href="https://kirill12633.github.io/partnership.metro.new/">Вернуться в каталог</a>
   </div>
 
   <div id="content" style="display:none">
+    <!-- Обложка -->
+    <div class="banner" id="banner"></div>
+
+    <!-- Шапка -->
     <div class="server-hero">
       <div class="hero-top">
         <div class="hero-avatar" id="heroAvatar"></div>
@@ -210,42 +353,63 @@
 
     <div class="content-grid">
       <div>
-        <div class="card">
-          <h3><span class="ico">📝</span>Описание</h3>
-          <p id="description">—</p>
+        <!-- Видео -->
+        <div class="card" id="videoCard" style="display:none">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Видео</h3>
+          <div class="video-wrap" id="videoWrap"></div>
         </div>
 
+        <!-- Описание -->
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>О сервере</h3>
+          <p id="description"></p>
+        </div>
+
+        <!-- Галерея -->
         <div class="card" id="galleryCard" style="display:none">
-          <h3><span class="ico">🖼</span>Скриншоты</h3>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Скриншоты</h3>
           <div class="gallery" id="gallery"></div>
         </div>
 
+        <!-- Правила -->
+        <div class="card" id="rulesCard" style="display:none">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Правила сервера</h3>
+          <div class="rules-content" id="rulesContent"></div>
+        </div>
+
+        <!-- Теги -->
         <div class="card" id="tagsCard" style="display:none">
-          <h3><span class="ico">🏷</span>Теги</h3>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>Теги</h3>
           <div class="tags-list" id="tagsList"></div>
         </div>
 
+        <!-- Требования -->
         <div class="card" id="partnersCard" style="display:none">
-          <h3><span class="ico">🤝</span>Требования к партнёрам</h3>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Требования к партнёрам</h3>
           <div class="req-list" id="reqList"></div>
           <div class="req-cats" id="reqCats"></div>
           <div class="req-note" id="reqNote" style="display:none"></div>
         </div>
 
-        <div class="card" id="contactsCard" style="display:none">
-          <h3><span class="ico">📞</span>Контакты для пиара</h3>
-          <div id="contactsList"></div>
+        <!-- Отзывы -->
+        <div class="card" id="reviewsCard">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Отзывы и рейтинг</h3>
+          <div id="ratingSummary"></div>
+          <div id="reviewsList"></div>
+          <button class="add-review-btn" id="addReviewBtn" style="display:none">+ Оставить отзыв</button>
         </div>
 
-        <div class="card">
-          <h3><span class="ico">↗</span>Поделиться</h3>
-          <div class="social-share" id="socialShare"></div>
+        <!-- Контакты -->
+        <div class="card" id="contactsCard" style="display:none">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0122 16.92z"/></svg>Контакты для пиара</h3>
+          <div id="contactsList"></div>
         </div>
       </div>
 
       <div>
+        <!-- Владелец -->
         <div class="card" id="ownerCard" style="display:none">
-          <h3><span class="ico">👤</span>Владелец</h3>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Владелец</h3>
           <a class="owner-card" id="ownerLink" href="#">
             <div class="owner-avatar" id="ownerAvatar"></div>
             <div class="owner-info">
@@ -255,44 +419,51 @@
           </a>
         </div>
 
+        <!-- Статистика -->
         <div class="card">
-          <h3><span class="ico">📊</span>Статистика</h3>
-          <div class="stat-row"><span class="label">Участников</span><span class="value" id="statMembers">—</span></div>
-          <div class="stat-row"><span class="label">Просмотров</span><span class="value" id="statViews">—</span></div>
-          <div class="stat-row"><span class="label">Кликов</span><span class="value" id="statClicks">—</span></div>
-          <div class="stat-row"><span class="label">Добавлен</span><span class="value" id="statDate">—</span></div>
-        </div>
-
-        <div class="card" id="ownerStatsCard" style="display:none">
-          <h3><span class="ico">📈</span>Ваша статистика</h3>
-          <div class="owner-stats">
-            <div class="owner-stat-box">
-              <div class="owner-stat-num" id="ownerViews">0</div>
-              <div class="owner-stat-label">Просмотры</div>
-            </div>
-            <div class="owner-stat-box">
-              <div class="owner-stat-num" id="ownerClicks">0</div>
-              <div class="owner-stat-label">Клики</div>
-            </div>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Статистика</h3>
+          <div class="req-list">
+            <div class="req-item"><span class="label">Участников</span><span class="value" id="statMembers">—</span></div>
+            <div class="req-item"><span class="label">Просмотров</span><span class="value" id="statViews">—</span></div>
+            <div class="req-item"><span class="label">Кликов</span><span class="value" id="statClicks">—</span></div>
+            <div class="req-item"><span class="label">Лайков</span><span class="value" id="statLikes">—</span></div>
+            <div class="req-item"><span class="label">Добавлен</span><span class="value" id="statDate">—</span></div>
           </div>
         </div>
 
-        <div class="card" id="similarCard" style="display:none">
-          <h3><span class="ico">✨</span>Похожие серверы</h3>
-          <div class="similar-list" id="similarList"></div>
+        <!-- Статистика владельца -->
+        <div class="card" id="ownerStatsCard" style="display:none">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Ваша статистика</h3>
+          <div class="owner-stats">
+            <div class="owner-stat-box"><div class="owner-stat-num" id="ownerViews">0</div><div class="owner-stat-label">Просмотры</div></div>
+            <div class="owner-stat-box"><div class="owner-stat-num" id="ownerClicks">0</div><div class="owner-stat-label">Клики</div></div>
+          </div>
         </div>
 
+        <!-- Другие серверы владельца -->
+        <div class="card" id="ownerServersCard" style="display:none">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Другие серверы</h3>
+          <div class="owner-servers" id="ownerServers"></div>
+        </div>
+
+        <!-- Похожие -->
+        <div class="card" id="similarCard" style="display:none">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Похожие</h3>
+          <div class="owner-servers" id="similarList"></div>
+        </div>
+
+        <!-- Жалоба -->
         <div class="card">
-          <h3><span class="ico">⚠️</span>Нашли нарушение?</h3>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Нашли нарушение?</h3>
           <p style="font-size:13px;color:var(--dim);line-height:1.55;margin-bottom:12px">Если сервер нарушает правила, сообщите администрации.</p>
-          <a class="contact-item" id="reportBtn" href="#" style="margin-bottom:0">
-            <div class="contact-icon">🚩</div>
+          <button class="contact-item" id="reportBtn" style="width:100%;cursor:pointer;font-family:inherit;text-align:left">
+            <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
             <div class="contact-info">
               <div class="contact-type">Пожаловаться</div>
-              <div class="contact-value">Написать на почту</div>
+              <div class="contact-value">Сообщить админу</div>
             </div>
-            <span class="contact-arrow">↗</span>
-          </a>
+            <span class="contact-arrow">→</span>
+          </button>
         </div>
       </div>
     </div>
@@ -300,8 +471,69 @@
 
 </div>
 
+<!-- Sticky-кнопка на мобильном -->
+<div class="mobile-sticky-btn" id="mobileStickyBtn">
+  <a id="mobileJoinBtn" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg>
+    Войти в Discord
+  </a>
+</div>
+
+<!-- Модалка отзыва -->
+<div class="modal-overlay" id="reviewModal">
+  <div class="modal">
+    <h3>Оставить отзыв</h3>
+    <p class="hint">Поделитесь опытом партнёрства с этим сервером</p>
+    <div class="field">
+      <label>Оценка</label>
+      <div class="star-select" id="starSelect">
+        <button type="button" data-rating="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" data-rating="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" data-rating="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" data-rating="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button type="button" data-rating="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Комментарий</label>
+      <textarea id="reviewComment" placeholder="Расскажите о партнёрстве..." maxlength="500"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal" id="cancelReview">Отмена</button>
+      <button class="btn-modal primary" id="submitReview">Отправить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка жалобы -->
+<div class="modal-overlay" id="reportModal">
+  <div class="modal">
+    <h3>Пожаловаться на сервер</h3>
+    <p class="hint">Укажите причину — администрация рассмотрит жалобу</p>
+    <div class="report-reasons" id="reportReasons">
+      <button type="button" class="report-reason" data-reason="Ссылка не работает">Ссылка не работает</button>
+      <button type="button" class="report-reason" data-reason="Запрещённый контент">Запрещённый контент</button>
+      <button type="button" class="report-reason" data-reason="Спам / скам">Спам / скам</button>
+      <button type="button" class="report-reason" data-reason="NSFW без маркировки">NSFW без маркировки</button>
+      <button type="button" class="report-reason" data-reason="Нарушение авторских прав">Нарушение авторских прав</button>
+      <button type="button" class="report-reason" data-reason="Другое">Другое</button>
+    </div>
+    <div class="field">
+      <label>Подробности</label>
+      <textarea id="reportDetails" placeholder="Опишите нарушение..." maxlength="300"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal" id="cancelReport">Отмена</button>
+      <button class="btn-modal primary" id="submitReport">Отправить жалобу</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
 <div class="lightbox" id="lightbox">
-  <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('show')">×</button>
+  <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('show')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
   <img id="lightboxImg" src="" alt="">
 </div>
 
@@ -310,7 +542,6 @@
 <script type="module">
   const SUPABASE_URL = 'https://bwuozoqhdklbucjqmydj.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_UjwfHz_j8SSpkqaTpqR87w_HSlswxaQ';
-  const REPORT_EMAIL = 'metro.new.help@gmail.com';
   const SITE_URL = 'https://kirill12633.github.io/partnership.metro.new';
 
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -320,13 +551,22 @@
   const themeBtn = document.getElementById('themeBtn');
   const savedTheme = localStorage.getItem('metro_theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
-  themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  updateThemeIcon(savedTheme);
+
+  function updateThemeIcon(theme) {
+    if (theme === 'dark') {
+      themeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+    } else {
+      themeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+    }
+  }
+
   themeBtn.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme');
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('metro_theme', next);
-    themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+    updateThemeIcon(next);
   });
 
   const loadingState = document.getElementById('loadingState');
@@ -339,13 +579,15 @@
   let server = null;
   let contacts = [];
   let tags = [];
-  let photos = [];
+  let reviews = [];
   let owner = null;
   let isOwner = false;
+  let currentUser = null;
+  let userHasReview = false;
 
-  function showToast(msg) {
+  function showToast(msg, type = '') {
     toast.textContent = msg;
-    toast.classList.add('show');
+    toast.className = 'toast show ' + type;
     setTimeout(() => toast.classList.remove('show'), 2500);
   }
 
@@ -358,39 +600,55 @@
     return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
+  function formatDateShort(iso) {
+    if (!iso) return '—';
+    return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  // Простой markdown-парсер
+  function parseMarkdown(text) {
+    if (!text) return '';
+    let html = escapeHtml(text);
+    html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    html = html.replace(/`(.+?)`/g, '<code>$1</code>');
+    html = html.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
+    html = html.replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
+    html = html.replace(/\n/g, '<br>');
+    return html;
+  }
+
+  // ===== ЗАГРУЗКА =====
   async function loadServer() {
     const params = new URLSearchParams(location.search);
     const id = params.get('id');
+    if (!id) return showError('Не указан ID', 'Откройте сервер из каталога.');
 
-    if (!id) return showError('Не указан ID сервера', 'Откройте сервер из каталога или личного кабинета.');
+    const { data: { session } } = await supabase.auth.getSession();
+    currentUser = session?.user;
 
-    // Используем RPC для строгой проверки (approved + не в корзине + активен)
-    const { data: arr, error } = await supabase.rpc('get_public_server', { server_id_input: id });
-    const s = arr && arr[0];
+    let { data: arr, error } = await supabase.rpc('get_public_server', { server_id_input: id });
+    let s = arr && arr[0];
 
-    // Если RPC не сработал (нет функции) — fallback на обычный select
-    if (error) {
+    if (error || !s) {
       const { data: fallback } = await supabase.from('servers').select('*').eq('id', id).maybeSingle();
       if (!fallback) return showError('Сервер не найден', 'Возможно, он удалён или ещё не прошёл модерацию.');
 
-      const { data: { session } } = await supabase.auth.getSession();
-      isOwner = session?.user?.id === fallback.owner_id;
-
-      // Строгая проверка: только approved + не в корзине + активен
+      const isOwnerCheck = currentUser?.id === fallback.owner_id;
       const isVisible = fallback.moderation_status === 'approved' && !fallback.deleted_at && fallback.status === 'active';
-      if (!isVisible) {
+
+      if (!isVisible && !isOwnerCheck) {
         if (fallback.deleted_at) return showError('Сервер в корзине', 'Восстановите его в личном кабинете.');
         if (fallback.moderation_status === 'pending') return showError('Сервер на модерации', 'Мы проверим его в течение 24 часов.');
         if (fallback.moderation_status === 'rejected') return showError('Сервер отклонён', 'Причина указана в личном кабинете.');
         return showError('Сервер недоступен', 'Сервер скрыт владельцем.');
       }
-      server = fallback;
-    } else {
-      if (!s) return showError('Сервер не найден', 'Возможно, он удалён или ещё не прошёл модерацию.');
-      server = s;
-      const { data: { session } } = await supabase.auth.getSession();
-      isOwner = session?.user?.id === s.owner_id;
+      s = fallback;
     }
+
+    server = s;
+    isOwner = currentUser?.id === s.owner_id;
 
     // Контакты
     const { data: c } = await supabase.from('partnership_contacts').select('contact_type, contact_value').eq('server_id', id);
@@ -400,43 +658,52 @@
     const { data: t } = await supabase.from('server_tags').select('tag_id, tags(name)').eq('server_id', id);
     tags = (t || []).map(x => x.tags?.name).filter(Boolean);
 
-    // Фото (галерея)
-    try {
-      const { data: p } = await supabase.from('server_photos').select('url').eq('server_id', id).order('created_at');
-      photos = (p || []).map(x => x.url);
-    } catch { photos = []; }
+    // Отзывы
+    const { data: r } = await supabase
+      .from('reviews')
+      .select('*, profiles_public(username, avatar_url)')
+      .eq('server_id', id)
+      .order('created_at', { ascending: false });
+    reviews = r || [];
+    userHasReview = reviews.some(rev => rev.user_id === currentUser?.id);
 
     // Владелец
     try {
-      const { data: o } = await supabase.from('profiles_public').select('username, avatar_url, created_at').eq('id', server.owner_id).single();
+      const { data: o } = await supabase.from('profiles_public').select('username, avatar_url, created_at').eq('id', s.owner_id).single();
       owner = o;
     } catch { owner = null; }
 
-    // Rate limiting на просмотры (1 раз в 30 минут на сервер, через localStorage)
-    if (!isOwner && server.stats_enabled) {
-      const key = `view_${server.id}`;
+    // Просмотры (rate limiting 30 мин)
+    if (!isOwner && s.stats_enabled) {
+      const key = `view_${s.id}`;
       const lastView = parseInt(localStorage.getItem(key) || '0');
       const now = Date.now();
       if (now - lastView > 30 * 60 * 1000) {
         localStorage.setItem(key, now.toString());
-        supabase.rpc('increment_view', { server_id_input: server.id }).catch(() => {});
+        supabase.rpc('increment_view', { server_id_input: s.id }).catch(() => {});
       }
     }
 
     render();
 
-    // Похожие
+    // Другие серверы владельца
+    const { data: ownerServers } = await supabase.rpc('get_owner_servers', {
+      owner_id_input: s.owner_id,
+      exclude_id: s.id
+    });
+    renderOwnerServers(ownerServers || []);
+
+    // Похожие по категории
     const { data: similar } = await supabase
       .from('servers')
       .select('id, name, avatar_url, members, category')
-      .eq('category', server.category)
+      .eq('category', s.category)
       .eq('moderation_status', 'approved')
       .is('deleted_at', null)
       .eq('status', 'active')
-      .neq('id', server.id)
+      .neq('id', s.id)
       .order('members', { ascending: false })
       .limit(5);
-
     renderSimilar(similar || []);
 
     loadingState.style.display = 'none';
@@ -450,52 +717,137 @@
     errorState.style.display = 'block';
   }
 
+  // ===== РЕНДЕР =====
   function render() {
     const s = server;
 
-    // SEO-теги динамически
+    // SEO
     document.title = `${s.name} — Metro New Partnership`;
-    document.querySelector('meta[name="description"]').setAttribute('content', (s.description || '').slice(0, 160));
-    document.querySelector('meta[property="og:title"]').setAttribute('content', `${s.name} — Metro New Partnership`);
-    document.querySelector('meta[property="og:description"]').setAttribute('content', (s.description || '').slice(0, 200));
-    document.querySelector('meta[property="og:url"]').setAttribute('content', `${SITE_URL}/server/?id=${s.id}`);
     if (s.avatar_url) {
-      document.querySelector('meta[property="og:image"]').setAttribute('content', s.avatar_url);
-      document.querySelector('meta[name="twitter:image"]').setAttribute('content', s.avatar_url);
+      const ogImg = document.querySelector('meta[property="og:image"]');
+      if (ogImg) ogImg.setAttribute('content', s.avatar_url);
     }
-    document.querySelector('link[rel="canonical"]').setAttribute('href', `${SITE_URL}/server/?id=${s.id}`);
 
+    // Обложка
+    const bannerEl = document.getElementById('banner');
+    if (s.banner_url) {
+      bannerEl.innerHTML = `<img src="${escapeHtml(s.banner_url)}" alt="">`;
+    } else if (s.avatar_url) {
+      bannerEl.style.backgroundImage = `url('${escapeHtml(s.avatar_url)}')`;
+      bannerEl.style.backgroundSize = 'cover';
+      bannerEl.style.backgroundPosition = 'center';
+      bannerEl.style.filter = 'blur(0px)';
+    }
+
+    // Аватар
     const avatarHtml = s.avatar_url
       ? `<img src="${escapeHtml(s.avatar_url)}" alt="${escapeHtml(s.name)}">`
       : escapeHtml(s.name[0].toUpperCase());
     document.getElementById('heroAvatar').innerHTML = avatarHtml;
 
-    const badges = [
-      `<span class="badge cat">${escapeHtml(s.category)}</span>`,
-      `<span class="badge lang">${escapeHtml((s.language || '').toUpperCase())}</span>`
-    ];
-    if (s.is_nsfw) badges.push('<span class="badge nsfw">18+</span>');
+    // Бейджи
+    const badges = [];
+    badges.push(`<span class="badge cat">${escapeHtml(s.category)}</span>`);
+
+    const languages = s.languages && s.languages.length ? s.languages : (s.language ? [s.language] : []);
+    languages.forEach(l => {
+      badges.push(`<span class="badge lang">${escapeHtml(l.toUpperCase())}</span>`);
+    });
+
+    if (s.is_verified) {
+      badges.push(`<span class="badge verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Проверен</span>`);
+    }
+    if (s.is_top_week) {
+      badges.push(`<span class="badge top-week">Топ недели</span>`);
+    }
+    if (s.is_nsfw) {
+      badges.push(`<span class="badge nsfw">18+</span>`);
+    }
     document.getElementById('heroBadges').innerHTML = badges.join('');
 
+    // Название
     document.getElementById('heroName').textContent = s.name;
 
+    // Мета
+    const likedKey = `liked_${s.id}`;
+    const isLiked = localStorage.getItem(likedKey) === '1';
     document.getElementById('heroMeta').innerHTML = `
-      <span>👥 ${(s.members || 0).toLocaleString('ru-RU')} участников</span>
-      ${s.views_count ? `<span>👁 ${s.views_count.toLocaleString('ru-RU')} просмотров</span>` : ''}
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>${(s.members || 0).toLocaleString('ru-RU')} участников</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>${(s.views_count || 0).toLocaleString('ru-RU')} просмотров</span>
+      <span class="likes ${isLiked ? 'liked' : ''}" id="likeBtn" style="cursor:pointer"><svg viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>${(s.likes_count || 0).toLocaleString('ru-RU')}</span>
     `;
 
-    // Кнопки действий
+    // Кнопка лайка
+    document.getElementById('likeBtn').addEventListener('click', async () => {
+      const key = `liked_${s.id}`;
+      const currentlyLiked = localStorage.getItem(key) === '1';
+      const likeEl = document.getElementById('likeBtn');
+
+      if (currentlyLiked) {
+        localStorage.removeItem(key);
+        likeEl.classList.remove('liked');
+        likeEl.querySelector('svg').setAttribute('fill', 'none');
+        await supabase.from('servers').update({ likes_count: Math.max(0, (s.likes_count || 0) - 1) }).eq('id', s.id);
+        s.likes_count = Math.max(0, (s.likes_count || 0) - 1);
+      } else {
+        localStorage.setItem(key, '1');
+        likeEl.classList.add('liked');
+        likeEl.querySelector('svg').setAttribute('fill', 'currentColor');
+        await supabase.from('servers').update({ likes_count: (s.likes_count || 0) + 1 }).eq('id', s.id);
+        s.likes_count = (s.likes_count || 0) + 1;
+      }
+      likeEl.childNodes[likeEl.childNodes.length - 1].textContent = (s.likes_count || 0).toLocaleString('ru-RU');
+    });
+
+    // Кнопки
     const actions = [];
     if (s.invite_link) {
-      actions.push(`<a class="btn-join" id="joinBtn" href="${escapeHtml(s.invite_link)}" target="_blank" rel="noopener">Войти в Discord ↗</a>`);
+      actions.push(`<a class="btn-join" id="joinBtn" href="${escapeHtml(s.invite_link)}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg>
+        Войти в Discord
+      </a>`);
     }
+
+    // Предложить пиар
+    if (contacts.length) {
+      const dcContact = contacts.find(c => c.contact_type === 'discord_user');
+      if (dcContact) {
+        const username = dcContact.contact_value.replace('@', '').split('#')[0];
+        const msg = encodeURIComponent(`Привет! Хочу предложить взаимный пиар с сервером "${s.name}".`);
+        actions.push(`<a class="btn-share" href="https://discord.com/users/${username}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Предложить пиар
+        </a>`);
+      }
+    }
+
+    // Поделиться
+    actions.push(`<button class="btn-share" onclick="copyLink()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Скопировать
+    </button>`);
+
+    // QR
+    actions.push(`<button class="btn-share" onclick="showQR()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      QR
+    </button>`);
+
+    // Редактировать (владелец)
     if (isOwner) {
-      actions.push(`<a class="btn-edit" href="${SITE_URL}/dashboard/">✎ Редактировать</a>`);
-      actions.push(`<button class="btn-promote" id="promoteBtn">📣 Продвинуть</button>`);
+      actions.push(`<a class="btn-share" href="${SITE_URL}/dashboard/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Редактировать
+      </a>`);
+      actions.push(`<button class="btn-share" onclick="alert('Функция продвижения скоро появится')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        Продвинуть
+      </button>`);
     }
+
     document.getElementById('heroActions').innerHTML = actions.join('');
 
-    // Клик на «Войти» = +1 клик
+    // Клик = +1
     const joinBtn = document.getElementById('joinBtn');
     if (joinBtn) {
       joinBtn.addEventListener('click', () => {
@@ -503,22 +855,41 @@
       });
     }
 
-    // Кнопка «Продвинуть»
-    const promoteBtn = document.getElementById('promoteBtn');
-    if (promoteBtn) {
-      promoteBtn.addEventListener('click', () => {
-        showToast('Функция продвижения скоро появится');
-      });
+    // Sticky-кнопка на мобильном
+    if (s.invite_link) {
+      document.getElementById('mobileStickyBtn').classList.add('show');
+      document.getElementById('mobileJoinBtn').href = s.invite_link;
     }
 
-    document.getElementById('description').textContent = s.description || 'Описание отсутствует.';
+    // Видео
+    if (s.video_url) {
+      document.getElementById('videoCard').style.display = 'block';
+      const videoWrap = document.getElementById('videoWrap');
+      if (s.video_url.includes('youtube.com') || s.video_url.includes('youtu.be')) {
+        const videoId = s.video_url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)/)?.[1];
+        if (videoId) {
+          videoWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}" allowfullscreen></iframe>`;
+        }
+      } else {
+        videoWrap.innerHTML = `<video src="${escapeHtml(s.video_url)}" controls></video>`;
+      }
+    }
+
+    // Описание (markdown)
+    document.getElementById('description').innerHTML = parseMarkdown(s.description || 'Описание отсутствует.');
 
     // Галерея
-    if (photos.length) {
+    if (s.gallery && Array.isArray(s.gallery) && s.gallery.length) {
       document.getElementById('galleryCard').style.display = 'block';
-      document.getElementById('gallery').innerHTML = photos.map(url =>
+      document.getElementById('gallery').innerHTML = s.gallery.map(url =>
         `<div class="gallery-item" onclick="openLightbox('${escapeHtml(url)}')"><img src="${escapeHtml(url)}" alt="" loading="lazy"></div>`
       ).join('');
+    }
+
+    // Правила
+    if (s.rules) {
+      document.getElementById('rulesCard').style.display = 'block';
+      document.getElementById('rulesContent').innerHTML = parseMarkdown(s.rules);
     }
 
     // Теги
@@ -551,6 +922,9 @@
       }
     }
 
+    // Отзывы
+    renderReviews();
+
     // Контакты
     if (contacts.length) {
       document.getElementById('contactsCard').style.display = 'block';
@@ -560,7 +934,7 @@
     // Владелец
     if (owner) {
       document.getElementById('ownerCard').style.display = 'block';
-      document.getElementById('ownerLink').href = `${SITE_URL}/user/?id=${server.owner_id}`;
+      document.getElementById('ownerLink').href = `${SITE_URL}/user/?id=${s.owner_id}`;
       document.getElementById('ownerAvatar').innerHTML = owner.avatar_url
         ? `<img src="${escapeHtml(owner.avatar_url)}" alt="">`
         : escapeHtml((owner.username || '?')[0].toUpperCase());
@@ -572,64 +946,86 @@
     document.getElementById('statMembers').textContent = (s.members || 0).toLocaleString('ru-RU');
     document.getElementById('statViews').textContent = s.stats_enabled ? (s.views_count || 0).toLocaleString('ru-RU') : '—';
     document.getElementById('statClicks').textContent = s.stats_enabled ? (s.clicks_count || 0).toLocaleString('ru-RU') : '—';
+    document.getElementById('statLikes').textContent = (s.likes_count || 0).toLocaleString('ru-RU');
     document.getElementById('statDate').textContent = formatDate(s.created_at);
 
-    // Статистика владельца
     if (isOwner) {
       document.getElementById('ownerStatsCard').style.display = 'block';
       document.getElementById('ownerViews').textContent = (s.views_count || 0).toLocaleString('ru-RU');
       document.getElementById('ownerClicks').textContent = (s.clicks_count || 0).toLocaleString('ru-RU');
     }
+  }
 
-    // Поделиться
-    const url = `${SITE_URL}/server/?id=${s.id}`;
-    const text = encodeURIComponent(`${s.name} — Discord-сервер в каталоге Metro New Partnership`);
-    document.getElementById('socialShare').innerHTML = `
-      <button class="social-share-btn" onclick="copyLink()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-        Скопировать ссылку
-      </button>
-      <a class="social-share-btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${text}" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.9 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0011.9 0zm5.6 8.2l-1.9 8.9c-.1.6-.5.7-.9.5l-2.5-1.9-1.2 1.2c-.1.1-.3.2-.6.2l.2-2.6 4.7-4.2c.2-.2 0-.3-.3-.1l-5.8 3.7-2.5-.8c-.5-.2-.5-.5.1-.8l9.8-3.8c.5-.2.9.1.8.7z"/></svg>
-        Telegram
-      </a>
-      <a class="social-share-btn" href="https://vk.com/share.php?url=${encodeURIComponent(url)}&title=${text}" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 18.4c-6.1 0-9.6-4.2-9.7-11.2h3.1c.1 5.1 2.4 7.3 4.2 7.7V7.2h2.9v4.4c1.8-.2 3.6-2.2 4.2-4.4h2.9c-.5 2.7-2.4 4.7-3.8 5.5 1.4.7 3.6 2.4 4.4 5.7h-3.2c-.6-2-2.2-3.6-4.5-3.8v3.8h-.5z"/></svg>
-        VK
-      </a>
-      <a class="social-share-btn" href="https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${text}" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.7l-8.1 9.2 9.5 12.6h-7.4l-5.8-7.6-6.7 7.6H.3l8.6-9.8L0 1.2h7.6l5.3 7 6-7zm-1.3 19.6h2L6.5 3.2H4.4l13.2 17.6z"/></svg>
-        Twitter
-      </a>
-    `;
+  function renderReviews() {
+    const container = document.getElementById('ratingSummary');
+    const listEl = document.getElementById('reviewsList');
+    const addBtn = document.getElementById('addReviewBtn');
 
-    // Жалоба через почту
-    const reportSubject = encodeURIComponent(`Жалоба на сервер: ${s.name} (ID: ${s.id})`);
-    const reportBody = encodeURIComponent(
-      `Сервер: ${s.name}\n` +
-      `ID: ${s.id}\n` +
-      `Ссылка: ${SITE_URL}/server/?id=${s.id}\n\n` +
-      `Опишите нарушение:\n[введите здесь]\n\n` +
-      `---\n` +
-      `Отправлено со страницы сервера Metro New Partnership`
-    );
-    document.getElementById('reportBtn').href = `mailto:${REPORT_EMAIL}?subject=${reportSubject}&body=${reportBody}`;
+    if (!reviews.length) {
+      container.innerHTML = `<div style="text-align:center;padding:16px 0;color:var(--dim);font-size:13px">Пока нет отзывов</div>`;
+      listEl.innerHTML = '';
+    } else {
+      const avg = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+      const stars = Array(5).fill(0).map((_, i) => 
+        `<svg viewBox="0 0 24 24" fill="${i < Math.round(avg) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" class="${i < Math.round(avg) ? 'filled' : ''}"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+      ).join('');
+      container.innerHTML = `
+        <div class="rating-summary">
+          <div class="rating-big">${avg.toFixed(1)}</div>
+          <div>
+            <div class="rating-stars">${stars}</div>
+            <div class="rating-count">${reviews.length} ${reviews.length === 1 ? 'отзыв' : reviews.length < 5 ? 'отзыва' : 'отзывов'}</div>
+          </div>
+        </div>
+      `;
+
+      listEl.innerHTML = reviews.slice(0, 5).map(r => {
+        const starsHtml = Array(5).fill(0).map((_, i) =>
+          `<svg viewBox="0 0 24 24" fill="${i < r.rating ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" class="${i < r.rating ? 'filled' : ''}"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+        ).join('');
+        const avatar = r.profiles_public?.avatar_url
+          ? `<img src="${escapeHtml(r.profiles_public.avatar_url)}" alt="">`
+          : escapeHtml((r.profiles_public?.username || '?')[0].toUpperCase());
+        return `
+          <div class="review-item">
+            <div class="review-header">
+              <div class="review-avatar">${avatar}</div>
+              <div>
+                <div class="review-name">${escapeHtml(r.profiles_public?.username || 'Пользователь')}</div>
+                <div class="review-date">${formatDateShort(r.created_at)}</div>
+              </div>
+              <div class="review-stars">${starsHtml}</div>
+            </div>
+            ${r.comment ? `<div class="review-text">${escapeHtml(r.comment)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (currentUser && !userHasReview && !isOwner) {
+      addBtn.style.display = 'block';
+    } else {
+      addBtn.style.display = 'none';
+    }
   }
 
   function renderContact(c) {
     const type = c.contact_type;
     const val = c.contact_value;
-    let icon = '💬', label = 'Discord', href = '#';
+    let icon = '', label = '', href = '#';
 
     if (type === 'discord_user') {
-      icon = '💬'; label = 'Discord (юзер)';
+      icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 4.4A19.8 19.8 0 0016.3 3l-.2.4c1.5.4 2.9 1.1 4.1 2.1a16.4 16.4 0 00-12.4 0c1.2-1 2.6-1.7 4.1-2.1L12 3c-1.4 0-2.8.2-4 .5A19.8 19.8 0 003.7 4.4C1.3 8.1.3 11.9.4 15.7a19.9 19.9 0 006 3c.5-.7.9-1.4 1.2-2.2-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0012 0l.5.4c-.6.4-1.3.7-2 1 .3.8.7 1.5 1.2 2.2a19.8 19.8 0 006-3c.2-4.4-1.2-8.1-4.2-11.3z"/></svg>';
+      label = 'Discord';
       const username = val.replace('@', '').split('#')[0];
       href = `https://discord.com/users/${username}`;
     } else if (type === 'discord_server') {
-      icon = '🌐'; label = 'Discord (сервер)';
+      icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>';
+      label = 'Discord-сервер';
       href = val;
     } else if (type === 'email') {
-      icon = '✉️'; label = 'Email';
+      icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>';
+      label = 'Email';
       href = `mailto:${val}`;
     }
 
@@ -645,6 +1041,25 @@
     `;
   }
 
+  function renderOwnerServers(list) {
+    if (!list.length) return;
+    document.getElementById('ownerServersCard').style.display = 'block';
+    document.getElementById('ownerServers').innerHTML = list.map(s => {
+      const avatar = s.avatar_url
+        ? `<img src="${escapeHtml(s.avatar_url)}" alt="">`
+        : escapeHtml(s.name[0].toUpperCase());
+      return `
+        <a class="owner-server-item" href="${SITE_URL}/server/?id=${s.id}">
+          <div class="owner-server-avatar">${avatar}</div>
+          <div class="owner-server-info">
+            <div class="owner-server-name">${escapeHtml(s.name)}</div>
+            <div class="owner-server-meta">${(s.members || 0).toLocaleString('ru-RU')} участников</div>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
   function renderSimilar(list) {
     if (!list.length) return;
     document.getElementById('similarCard').style.display = 'block';
@@ -653,23 +1068,24 @@
         ? `<img src="${escapeHtml(s.avatar_url)}" alt="">`
         : escapeHtml(s.name[0].toUpperCase());
       return `
-        <a class="similar-item" href="?id=${s.id}">
-          <div class="similar-avatar">${avatar}</div>
-          <div style="flex:1;min-width:0">
-            <div class="similar-name">${escapeHtml(s.name)}</div>
-            <div class="similar-meta">👥 ${(s.members || 0).toLocaleString('ru-RU')}</div>
+        <a class="owner-server-item" href="${SITE_URL}/server/?id=${s.id}">
+          <div class="owner-server-avatar">${avatar}</div>
+          <div class="owner-server-info">
+            <div class="owner-server-name">${escapeHtml(s.name)}</div>
+            <div class="owner-server-meta">${(s.members || 0).toLocaleString('ru-RU')} · ${escapeHtml(s.category)}</div>
           </div>
         </a>
       `;
     }).join('');
   }
 
+  // ===== ФУНКЦИИ =====
   window.copyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      showToast('Ссылка скопирована');
+      showToast('Ссылка скопирована', 'success');
     } catch {
-      showToast('Не удалось скопировать');
+      showToast('Не удалось скопировать', 'error');
     }
   };
 
@@ -678,8 +1094,122 @@
     document.getElementById('lightbox').classList.add('show');
   };
 
+  window.showQR = () => {
+    const url = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(window.location.href)}`;
+    openLightbox(url);
+  };
+
+  // ===== ОТЗЫВ =====
+  const reviewModal = document.getElementById('reviewModal');
+  const starSelect = document.getElementById('starSelect');
+  let selectedRating = 0;
+
+  document.getElementById('addReviewBtn').addEventListener('click', () => {
+    selectedRating = 0;
+    starSelect.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    document.getElementById('reviewComment').value = '';
+    reviewModal.classList.add('show');
+  });
+
+  starSelect.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedRating = parseInt(btn.dataset.rating);
+      starSelect.querySelectorAll('button').forEach((b, i) => {
+        b.classList.toggle('active', i < selectedRating);
+      });
+    });
+  });
+
+  document.getElementById('cancelReview').addEventListener('click', () => {
+    reviewModal.classList.remove('show');
+  });
+
+  document.getElementById('submitReview').addEventListener('click', async () => {
+    if (!selectedRating) return showToast('Выберите оценку', 'error');
+    const comment = document.getElementById('reviewComment').value.trim();
+    const btn = document.getElementById('submitReview');
+    btn.disabled = true;
+
+    const { error } = await supabase.from('reviews').insert({
+      server_id: server.id,
+      user_id: currentUser.id,
+      rating: selectedRating,
+      comment: comment || null
+    });
+
+    btn.disabled = false;
+
+    if (error) return showToast('Ошибка: ' + error.message, 'error');
+
+    reviewModal.classList.remove('show');
+    showToast('Отзыв добавлен', 'success');
+    userHasReview = true;
+
+    // Перезагружаем отзывы
+    const { data: r } = await supabase
+      .from('reviews')
+      .select('*, profiles_public(username, avatar_url)')
+      .eq('server_id', server.id)
+      .order('created_at', { ascending: false });
+    reviews = r || [];
+    renderReviews();
+  });
+
+  // ===== ЖАЛОБА =====
+  const reportModal = document.getElementById('reportModal');
+  let selectedReason = '';
+
+  document.getElementById('reportBtn').addEventListener('click', () => {
+    if (!currentUser) return showToast('Войдите, чтобы пожаловаться', 'error');
+    selectedReason = '';
+    document.getElementById('reportDetails').value = '';
+    document.querySelectorAll('.report-reason').forEach(b => b.style.background = '');
+    reportModal.classList.add('show');
+  });
+
+  document.querySelectorAll('.report-reason').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedReason = btn.dataset.reason;
+      document.querySelectorAll('.report-reason').forEach(b => b.style.background = '');
+      btn.style.background = 'var(--accent-soft)';
+      btn.style.borderColor = 'var(--danger)';
+      btn.style.color = 'var(--danger)';
+    });
+  });
+
+  document.getElementById('cancelReport').addEventListener('click', () => {
+    reportModal.classList.remove('show');
+  });
+
+  document.getElementById('submitReport').addEventListener('click', async () => {
+    if (!selectedReason) return showToast('Выберите причину', 'error');
+    const details = document.getElementById('reportDetails').value.trim();
+    const btn = document.getElementById('submitReport');
+    btn.disabled = true;
+
+    const { error } = await supabase.from('reports').insert({
+      server_id: server.id,
+      reporter_id: currentUser.id,
+      reason: selectedReason + (details ? ': ' + details : ''),
+      status: 'pending'
+    });
+
+    btn.disabled = false;
+
+    if (error) return showToast('Ошибка: ' + error.message, 'error');
+
+    reportModal.classList.remove('show');
+    showToast('Жалоба отправлена. Спасибо!', 'success');
+  });
+
   document.getElementById('lightbox').addEventListener('click', (e) => {
     if (e.target.id === 'lightbox') e.target.classList.remove('show');
+  });
+
+  document.querySelectorAll('.modal-overlay').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if (e.target === el) el.classList.remove('show');
+    });
   });
 
   loadServer();
